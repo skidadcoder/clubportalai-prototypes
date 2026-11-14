@@ -1,0 +1,4 @@
+html[data-embedded] .lab,html[data-embedded] .design-note{display:none}
+html[data-embedded] .shell{min-height:calc(100vh - 84px)}
+html[data-embedded] .week .shell{min-height:calc(100vh - 78px)}
+@media(max-width:620px){html[data-embedded] .shell,html[data-embedded] .week .shell{min-height:calc(100vh - 70px)}}

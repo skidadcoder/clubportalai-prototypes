@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Parent Portal · AI Assistant Concepts</title>
+  <meta name="description" content="Review Daily Brief, Weekbook and Courtside with desktop and mobile previews side by side. Synthetic, visual-only AI assistant examples.">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="review.css">
+  <script src="review.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#previews">Skip to previews</a>
+  <main>
+    <header class="review-heading">
+      <div><a class="back" href="../../">← Prototype gallery</a><h1 id="concept-title">Daily Brief + WPVC AI</h1><p id="concept-description">A calm family briefing, with a little help finding the next step.</p></div>
+      <span class="sample">Visual prototype · synthetic data</span>
+    </header>
+    <nav class="concept-tabs" aria-label="Choose homepage concept">
+      <a data-concept="daily" href="?concept=daily" aria-current="page">Daily Brief</a>
+      <a data-concept="week" href="?concept=week">Weekbook</a>
+      <a data-concept="season" href="?concept=season">Courtside</a>
+    </nav>
+    <section class="review-tools" aria-label="Preview controls">
+      <div class="view-field"><label for="view">Show in both previews</label><select id="view"><option value="home">Homepage entry</option><option value="ready">Ready to ask</option><option value="answer">Example answer</option><option value="unavailable">Information unavailable</option></select></div>
+      <button id="reset" type="button">Reset both previews</button>
+      <a id="standalone" href="app.html?concept=daily" target="_blank" rel="noopener">Open full-size prototype ↗</a>
+    </section>
+    <p class="review-note">Compare the same design at two screen sizes. Scroll and explore each preview independently. The AI responses are prewritten examples; the message field is read-only and nothing is sent.</p>
+    <section id="previews" class="preview-grid" aria-label="Desktop and mobile previews" tabindex="-1">
+      <article class="desktop-preview">
+        <div class="preview-heading"><h2>Web</h2><span>1280 × 900 · scaled to fit</span></div>
+        <div class="browser-frame"><div class="browser-bar" aria-hidden="true"><span></span><span></span><span></span><div>WPVC · Parent Portal</div></div><div class="desktop-stage"><iframe id="desktop" title="Daily Brief desktop prototype" width="1280" height="900"></iframe></div></div>
+        <p class="caption">The full desktop layout, including the AI side panel.</p>
+      </article>
+      <article class="mobile-preview">
+        <div class="preview-heading"><h2>Mobile</h2><span>390 × 844 · phone viewport</span></div>
+        <div class="phone-stage"><div class="phone-frame"><iframe id="mobile" title="Daily Brief mobile prototype" width="390" height="844"></iframe></div></div>
+        <p class="caption">The mobile layout, with a full-screen AI assistant.</p>
+      </article>
+    </section>
+    <section class="review-guidance"><div><h2>What to look for</h2><p id="review-focus">Does the assistant feel easy to discover while keeping family priorities prominent?</p></div><div><h2>Included for review</h2><p>Homepage placement, suggested questions, athlete context, illustrative source labels and an honest unavailable-information response. Messages remains the place for conversations with people.</p></div></section>
+    <footer>Disposable design exploration. No live AI service, real family data, payments or messages. Selecting a concept does not approve production implementation. <a href="../validation/">Existing multi-athlete validation prototype ↗</a></footer>
+  </main>
+</body>
+</html>
