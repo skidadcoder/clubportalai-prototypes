@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#191a1d" />
+    <title>Season enrollment · Winter Park Volleyball Club</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="../weekbook-registration/assets/fonts.css" />
+    <link rel="stylesheet" href="../weekbook-registration/registration.css" />
+    <link rel="stylesheet" href="enrollment.css" />
+    <script defer src="../weekbook-registration/icons.js"></script>
+    <script type="module" src="enrollment.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to enrollment</a>
+    <header class="mast">
+      <div class="wrap">
+        <img
+          class="logo"
+          src="../weekbook-registration/assets/wpvc.png"
+          alt="WPVC"
+        />
+        <span class="mast-name">Winter Park Volleyball Club</span
+        ><span id="identity">Family portal</span>
+      </div>
+    </header>
+    <main class="wrap" id="main" tabindex="-1"></main>
+    <footer class="wrap">
+      <span>Interactive prototype · Fictional details only</span>
+      <label
+        >Preview
+        <select id="example">
+          <option value="standard">Accepted offer</option>
+          <option value="invited">Invited second payer</option>
+          <option value="future">Future deposit</option>
+          <option value="reduced">Reduced deposit</option>
+          <option value="fixed">Fixed offer terms</option>
+          <option value="decline">Declined payment</option>
+          <option value="pending">Pending payment</option>
+          <option value="unready">Agreement in preparation</option>
+          <option value="observer">Linked family member</option>
+        </select></label
+      ><button class="link" id="switch-payer" hidden>
+        Preview invited payer</button
+      ><button class="link" id="reset">Restart demo</button>
+    </footer>
+    <dialog id="reader" aria-labelledby="reader-title"></dialog>
+  </body>
+</html>

@@ -1,0 +1,415 @@
+:root {
+  font-variant-numeric: tabular-nums;
+}
+.page-title,
+.placement-head,
+.placement-head span:first-child,
+.athlete,
+.placement-foot,
+.ledger-row,
+.due,
+.doc,
+.confirmation,
+.reader-top {
+  display: flex;
+  align-items: center;
+}
+.page-title,
+.placement-head,
+.placement-foot,
+.ledger-row,
+.due,
+.reader-top {
+  justify-content: space-between;
+  gap: 16px;
+}
+.page-title {
+  margin-bottom: 26px;
+}
+.page-title h1 {
+  font-size: 56px;
+}
+.trail {
+  min-height: 64px;
+}
+.tracker {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 0;
+  margin: 0 0 34px;
+  list-style: none;
+}
+.tracker li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 0 13px;
+  border-bottom: 2px solid var(--line);
+  color: var(--muted);
+  font-size: 15px;
+}
+.tracker li[aria-current] {
+  border-color: var(--rust);
+  color: var(--ink);
+  font-weight: 600;
+}
+.tracker li.past {
+  border-color: #969791;
+}
+.tracker li > span {
+  display: grid;
+  place-items: center;
+  width: 23px;
+  height: 23px;
+  flex: none;
+  border: 1px solid #c8c8c3;
+  border-radius: 50%;
+  font-size: 13px;
+}
+.tracker li[aria-current] > span {
+  background: var(--ink);
+  color: white;
+  border-color: var(--ink);
+}
+.tracker .past span {
+  border: 0;
+}
+.enrollment {
+  grid-template-columns: minmax(0, 1.65fr) minmax(275px, 0.85fr);
+  gap: clamp(32px, 5vw, 72px);
+}
+.work {
+  min-width: 0;
+}
+.work h2,
+.cost h2 {
+  font-size: 34px;
+}
+.work h2:focus {
+  outline: none;
+}
+.lead {
+  font-size: 17px;
+  color: var(--muted);
+  margin: 9px 0 23px;
+  line-height: 1.5;
+}
+.documents {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.doc {
+  background: transparent;
+  border: 0;
+  text-align: left;
+  width: 100%;
+  gap: 15px;
+  padding: 18px 19px;
+}
+.doc + .doc {
+  border-top: 1px solid var(--line);
+}
+.doc:hover {
+  background: #f8f7f3;
+}
+.doc:focus-visible {
+  outline-offset: -4px;
+}
+.doc b,
+.doc small,
+.option b,
+.option small {
+  display: block;
+}
+.doc b,
+.option b {
+  font-weight: 600;
+}
+.doc > svg {
+  margin-left: auto;
+  width: 17px;
+  color: var(--rust);
+}
+.paper-icon {
+  width: 40px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  color: #9a3b14;
+  background: #fcf0e7;
+  border-radius: 5px;
+  flex: none;
+}
+.paper-icon svg {
+  width: 23px;
+  height: 25px;
+}
+.doc small,
+.option small {
+  margin-top: 4px;
+}
+.documents + .actions {
+  border: 0;
+  padding: 0;
+  margin-top: 19px;
+}
+.placement {
+  background: #222327;
+  color: white;
+  padding: 21px 24px 17px;
+  border-radius: 13px;
+}
+.placement-head,
+.placement-foot {
+  font-size: 14px;
+}
+.placement-head {
+  color: #d7d6d8;
+  border-bottom: 1px solid #4d4e52;
+  padding-bottom: 13px;
+}
+.placement-head span:first-child {
+  gap: 8px;
+  font-weight: 600;
+  color: #ffac79;
+}
+.placement-head svg {
+  width: 17px;
+}
+.athlete {
+  gap: 15px;
+  padding: 19px 0;
+}
+.athlete img {
+  width: 58px;
+  height: 64px;
+  border-radius: 7px;
+  object-fit: cover;
+}
+.athlete h2 {
+  font-size: 30px;
+}
+.athlete p {
+  color: #eeeeef;
+  margin-top: 4px;
+}
+.placement-foot {
+  justify-content: flex-start;
+  gap: 10px;
+  color: #d7d6d8;
+}
+.placement-foot span + span::before {
+  content: "·";
+  margin-right: 10px;
+}
+.cost {
+  padding: 23px 2px 0;
+}
+.cost h2 {
+  font-size: 26px;
+  margin-bottom: 10px;
+}
+.cost .sub {
+  margin-top: 12px;
+}
+.ledger-row {
+  border-top: 1px solid var(--line);
+  padding: 11px 0;
+  line-height: 1.4;
+}
+.ledger-row b {
+  text-align: right;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.due,
+.payment-slip {
+  background: var(--warm);
+  padding: 13px 16px;
+  border-radius: 7px;
+  margin: 8px 0;
+}
+.due b,
+.payment-slip b {
+  font: 600 30px/1 var(--display);
+}
+.work fieldset {
+  border: 0;
+  padding: 0;
+  min-width: 0;
+  margin: 22px 0 16px;
+}
+.work legend {
+  font: 600 23px/1.2 var(--display);
+  margin-bottom: 9px;
+  padding: 0;
+}
+.tiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.option {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 13px;
+  border-radius: 7px;
+  border: 1px solid #c9c9c4;
+  background: white;
+  cursor: pointer;
+}
+.option:has(input:checked) {
+  border-color: #a54113;
+  background: #fff3eb;
+}
+.option input {
+  margin: 3px 0 0;
+  accent-color: var(--rust);
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+.split {
+  margin: 16px 0;
+  border-block: 1px solid var(--line);
+}
+.split .sub,
+.sample-entry .sub {
+  margin: 10px 0 14px;
+}
+.item b {
+  margin-left: auto;
+}
+.item small {
+  margin-left: 4px;
+}
+.inline-amount .ledger-row {
+  border-top: 0;
+}
+.schedule summary,
+details > summary {
+  min-height: 40px;
+}
+.method-list {
+  display: grid;
+  gap: 8px;
+}
+.sample-entry {
+  margin: 15px 0;
+}
+.sample-entry input {
+  background: #f3f3ef;
+}
+.work .field + p.sub {
+  margin-top: 5px;
+}
+.work .check {
+  align-items: flex-start;
+}
+.payment-slip {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.confirmation {
+  gap: 10px;
+  background: #eaf0e8;
+  color: #2b5331;
+  border-radius: 7px;
+  padding: 14px;
+  margin: 15px 0;
+}
+.reader-top {
+  color: var(--muted);
+  font-size: 14px;
+}
+.mobile-cost {
+  display: none;
+}
+#reader {
+  width: min(600px, calc(100% - 28px));
+  max-height: 88dvh;
+}
+#reader h3 {
+  margin-top: 22px;
+}
+#reader p {
+  margin-top: 7px;
+}
+#reader .actions {
+  margin-bottom: 0;
+}
+@media (max-width: 760px) {
+  .page-title {
+    margin-bottom: 18px;
+    gap: 6px;
+  }
+  .page-title h1 {
+    font-size: 39px;
+  }
+  .page-title .link {
+    font-size: 14px;
+  }
+  .tracker {
+    margin-bottom: 21px;
+  }
+  .tracker li {
+    font-size: 12px;
+    gap: 4px;
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .enrollment {
+    gap: 24px;
+  }
+  .mobile-cost {
+    display: block;
+    margin: -8px 0 22px;
+    border-bottom: 1px solid var(--line);
+  }
+  .mobile-cost[open] {
+    padding-bottom: 12px;
+  }
+  .mobile-cost .cost {
+    padding-top: 14px;
+  }
+  .mobile-cost ~ .enrollment > .aside {
+    display: none;
+  }
+  .work h2 {
+    font-size: 30px;
+  }
+  .doc {
+    padding: 13px 11px;
+    gap: 10px;
+  }
+  .lead {
+    font-size: 16px;
+    margin-bottom: 17px;
+  }
+  .paper-icon {
+    width: 32px;
+    height: 39px;
+  }
+  .aside {
+    border-top: 1px solid var(--line);
+    padding-top: 20px;
+  }
+  .placement {
+    padding: 16px 19px;
+  }
+  .placement .athlete {
+    padding: 10px 0;
+  }
+  .tiles .option {
+    padding: 10px 8px;
+    gap: 6px;
+  }
+  .work .actions {
+    justify-content: space-between;
+  }
+}
