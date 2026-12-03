@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#212322" />
+    <title>Practice scheduler · ClubPortalAI</title>
+    <link rel="icon" href="assets/wpvc.png" />
+    <link rel="stylesheet" href="assets/fonts.css" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <svg
+      style="display: none"
+      aria-hidden="true"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <symbol id="CalendarDays" viewBox="0 0 24 24">
+        <path d="M8 2v4"></path>
+        <path d="M16 2v4"></path>
+        <rect width="18" height="18" x="3" y="4" rx="2"></rect>
+        <path d="M3 10h18"></path>
+        <path d="M8 14h.01"></path>
+        <path d="M12 14h.01"></path>
+        <path d="M16 14h.01"></path>
+        <path d="M8 18h.01"></path>
+        <path d="M12 18h.01"></path>
+        <path d="M16 18h.01"></path>
+      </symbol>
+      <symbol id="CalendarRange" viewBox="0 0 24 24">
+        <rect width="18" height="18" x="3" y="4" rx="2"></rect>
+        <path d="M16 2v4"></path>
+        <path d="M3 10h18"></path>
+        <path d="M8 2v4"></path>
+        <path d="M17 14h-6"></path>
+        <path d="M13 18H7"></path>
+        <path d="M7 14h.01"></path>
+        <path d="M17 18h.01"></path>
+      </symbol>
+      <symbol id="CalendarCheck2" viewBox="0 0 24 24">
+        <path d="M8 2v4"></path>
+        <path d="M16 2v4"></path>
+        <path
+          d="M21 14V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8"
+        ></path>
+        <path d="M3 10h18"></path>
+        <path d="m16 20 2 2 4-4"></path>
+      </symbol>
+      <symbol id="CalendarX2" viewBox="0 0 24 24">
+        <path d="M8 2v4"></path>
+        <path d="M16 2v4"></path>
+        <path
+          d="M21 13V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8"
+        ></path>
+        <path d="M3 10h18"></path>
+        <path d="m17 22 5-5"></path>
+        <path d="m17 17 5 5"></path>
+      </symbol>
+      <symbol id="ClipboardPaste" viewBox="0 0 24 24">
+        <path
+          d="M15 2H9a1 1 0 0 0-1 1v2c0 .6.4 1 1 1h6c.6 0 1-.4 1-1V3c0-.6-.4-1-1-1Z"
+        ></path>
+        <path
+          d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2M16 4h2a2 2 0 0 1 2 2v2M11 14h10"
+        ></path>
+        <path d="m17 10 4 4-4 4"></path>
+      </symbol>
+      <symbol id="ArrowRight" viewBox="0 0 24 24">
+        <path d="M5 12h14"></path>
+        <path d="m12 5 7 7-7 7"></path>
+      </symbol>
+      <symbol id="ChevronRight" viewBox="0 0 24 24">
+        <path d="m9 18 6-6-6-6"></path>
+      </symbol>
+      <symbol id="ChevronDown" viewBox="0 0 24 24">
+        <path d="m6 9 6 6 6-6"></path>
+      </symbol>
+      <symbol id="CircleCheck" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10"></circle>
+        <path d="m9 12 2 2 4-4"></path>
+      </symbol>
+      <symbol id="TriangleAlert" viewBox="0 0 24 24">
+        <path
+          d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"
+        ></path>
+        <path d="M12 9v4"></path>
+        <path d="M12 17h.01"></path>
+      </symbol>
+      <symbol id="SlidersHorizontal" viewBox="0 0 24 24">
+        <line x1="21" x2="14" y1="4" y2="4"></line>
+        <line x1="10" x2="3" y1="4" y2="4"></line>
+        <line x1="21" x2="12" y1="12" y2="12"></line>
+        <line x1="8" x2="3" y1="12" y2="12"></line>
+        <line x1="21" x2="16" y1="20" y2="20"></line>
+        <line x1="12" x2="3" y1="20" y2="20"></line>
+        <line x1="14" x2="14" y1="2" y2="6"></line>
+        <line x1="8" x2="8" y1="10" y2="14"></line>
+        <line x1="16" x2="16" y1="18" y2="22"></line>
+      </symbol>
+      <symbol id="PanelsTopLeft" viewBox="0 0 24 24">
+        <rect width="18" height="18" x="3" y="3" rx="2"></rect>
+        <path d="M3 9h18"></path>
+        <path d="M9 21V9"></path>
+      </symbol>
+      <symbol id="Table2" viewBox="0 0 24 24">
+        <path
+          d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2V9M9 21H5a2 2 0 0 1-2-2V9m0 0h18"
+        ></path>
+      </symbol>
+      <symbol id="Search" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="8"></circle>
+        <path d="m21 21-4.3-4.3"></path>
+      </symbol>
+      <symbol id="UsersRound" viewBox="0 0 24 24">
+        <path d="M18 21a8 8 0 0 0-16 0"></path>
+        <circle cx="10" cy="8" r="5"></circle>
+        <path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"></path>
+      </symbol>
+      <symbol id="UserRound" viewBox="0 0 24 24">
+        <circle cx="12" cy="8" r="5"></circle>
+        <path d="M20 21a8 8 0 0 0-16 0"></path>
+      </symbol>
+      <symbol id="Clock3" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10"></circle>
+        <polyline points="12 6 12 12 16.5 12"></polyline>
+      </symbol>
+      <symbol id="MapPin" viewBox="0 0 24 24">
+        <path
+          d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"
+        ></path>
+        <circle cx="12" cy="10" r="3"></circle>
+      </symbol>
+      <symbol id="Building2" viewBox="0 0 24 24">
+        <path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"></path>
+        <path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"></path>
+        <path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"></path>
+        <path d="M10 6h4"></path>
+        <path d="M10 10h4"></path>
+        <path d="M10 14h4"></path>
+        <path d="M10 18h4"></path>
+      </symbol>
+      <symbol id="Plus" viewBox="0 0 24 24">
+        <path d="M5 12h14"></path>
+        <path d="M12 5v14"></path>
+      </symbol>
+      <symbol id="X" viewBox="0 0 24 24">
+        <path d="M18 6 6 18"></path>
+        <path d="m6 6 12 12"></path>
+      </symbol>
+      <symbol id="Undo2" viewBox="0 0 24 24">
+        <path d="M9 14 4 9l5-5"></path>
+        <path
+          d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"
+        ></path>
+      </symbol>
+      <symbol id="Settings2" viewBox="0 0 24 24">
+        <path d="M20 7h-9"></path>
+        <path d="M14 17H5"></path>
+        <circle cx="17" cy="17" r="3"></circle>
+        <circle cx="7" cy="7" r="3"></circle>
+      </symbol>
+      <symbol id="Layers3" viewBox="0 0 24 24">
+        <path
+          d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"
+        ></path>
+        <path
+          d="m6.08 9.5-3.5 1.6a1 1 0 0 0 0 1.81l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9a1 1 0 0 0 0-1.83l-3.5-1.59"
+        ></path>
+        <path
+          d="m6.08 14.5-3.5 1.6a1 1 0 0 0 0 1.81l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9a1 1 0 0 0 0-1.83l-3.5-1.59"
+        ></path>
+      </symbol>
+      <symbol id="CircleHelp" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10"></circle>
+        <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+        <path d="M12 17h.01"></path>
+      </symbol>
+      <symbol id="ClipboardCheck" viewBox="0 0 24 24">
+        <rect width="8" height="4" x="8" y="2" rx="1" ry="1"></rect>
+        <path
+          d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"
+        ></path>
+        <path d="m9 14 2 2 4-4"></path>
+      </symbol>
+      <symbol id="Check" viewBox="0 0 24 24">
+        <path d="M20 6 9 17l-5-5"></path>
+      </symbol>
+      <symbol id="CheckCheck" viewBox="0 0 24 24">
+        <path d="M18 6 7 17l-5-5"></path>
+        <path d="m22 10-7.5 7.5L13 16"></path>
+      </symbol>
+      <symbol id="Copy" viewBox="0 0 24 24">
+        <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+        <path
+          d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"
+        ></path>
+      </symbol>
+      <symbol id="Trash2" viewBox="0 0 24 24">
+        <path d="M3 6h18"></path>
+        <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path>
+        <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path>
+        <line x1="10" x2="10" y1="11" y2="17"></line>
+        <line x1="14" x2="14" y1="11" y2="17"></line>
+      </symbol>
+      <symbol id="Pencil" viewBox="0 0 24 24">
+        <path
+          d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"
+        ></path>
+        <path d="m15 5 4 4"></path>
+      </symbol>
+      <symbol id="EllipsisVertical" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="1"></circle>
+        <circle cx="12" cy="5" r="1"></circle>
+        <circle cx="12" cy="19" r="1"></circle>
+      </symbol>
+      <symbol id="ListFilter" viewBox="0 0 24 24">
+        <path d="M3 6h18"></path>
+        <path d="M7 12h10"></path>
+        <path d="M10 18h4"></path>
+      </symbol>
+      <symbol id="WandSparkles" viewBox="0 0 24 24">
+        <path
+          d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72"
+        ></path>
+        <path d="m14 7 3 3"></path>
+        <path d="M5 6v4"></path>
+        <path d="M19 14v4"></path>
+        <path d="M10 2v2"></path>
+        <path d="M7 8H3"></path>
+        <path d="M21 16h-4"></path>
+        <path d="M11 3H9"></path>
+      </symbol>
+      <symbol id="Ban" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10"></circle>
+        <path d="m4.9 4.9 14.2 14.2"></path>
+      </symbol>
+      <symbol id="LockKeyhole" viewBox="0 0 24 24">
+        <circle cx="12" cy="16" r="1"></circle>
+        <rect x="3" y="10" width="18" height="12" rx="2"></rect>
+        <path d="M7 10V7a5 5 0 0 1 10 0v3"></path>
+      </symbol>
+      <symbol id="Flag" viewBox="0 0 24 24">
+        <path
+          d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"
+        ></path>
+        <line x1="4" x2="4" y1="22" y2="15"></line>
+      </symbol>
+      <symbol id="CornerDownRight" viewBox="0 0 24 24">
+        <polyline points="15 10 20 15 15 20"></polyline>
+        <path d="M4 4v7a4 4 0 0 0 4 4h12"></path>
+      </symbol>
+      <symbol id="Volleyball" viewBox="0 0 24 24">
+        <path d="M11.1 7.1a16.55 16.55 0 0 1 10.9 4"></path>
+        <path d="M12 12a12.6 12.6 0 0 1-8.7 5"></path>
+        <path d="M16.8 13.6a16.55 16.55 0 0 1-9 7.5"></path>
+        <path d="M20.7 17a12.8 12.8 0 0 0-8.7-5 13.3 13.3 0 0 1 0-10"></path>
+        <path d="M6.3 3.8a16.55 16.55 0 0 0 1.9 11.5"></path>
+        <circle cx="12" cy="12" r="10"></circle>
+      </symbol>
+      <symbol id="RotateCcw" viewBox="0 0 24 24">
+        <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+        <path d="M3 3v5h5"></path>
+      </symbol>
+      <symbol id="CheckSquare2" viewBox="0 0 24 24">
+        <rect width="18" height="18" x="3" y="3" rx="2"></rect>
+        <path d="m9 12 2 2 4-4"></path>
+      </symbol>
+      <symbol id="Square" viewBox="0 0 24 24">
+        <rect width="18" height="18" x="3" y="3" rx="2"></rect>
+      </symbol>
+      <symbol id="Menu" viewBox="0 0 24 24">
+        <line x1="4" x2="20" y1="12" y2="12"></line>
+        <line x1="4" x2="20" y1="6" y2="6"></line>
+        <line x1="4" x2="20" y1="18" y2="18"></line>
+      </symbol>
+      <symbol id="ArrowLeft" viewBox="0 0 24 24">
+        <path d="m12 19-7-7 7-7"></path>
+        <path d="M19 12H5"></path>
+      </symbol>
+      <symbol id="ListChecks" viewBox="0 0 24 24">
+        <path d="m3 17 2 2 4-4"></path>
+        <path d="m3 7 2 2 4-4"></path>
+        <path d="M13 6h8"></path>
+        <path d="M13 12h8"></path>
+        <path d="M13 18h8"></path>
+      </symbol>
+      <symbol id="Download" viewBox="0 0 24 24">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+        <polyline points="7 10 12 15 17 10"></polyline>
+        <line x1="12" x2="12" y1="15" y2="3"></line>
+      </symbol>
+    </svg>
+    <header class="mast">
+      <div class="brand">
+        <img src="assets/wpvc.png" alt="WPVC" /><span class="brandline"></span
+        ><b>ClubPortal<span>AI</span></b>
+      </div>
+      <span class="workspace-tag">Staff workspace</span
+      ><span class="mast-spacer"></span
+      ><span class="club-name">Winter Park Volleyball Club</span
+      ><span class="avatar" aria-label="Demo staff member">JD</span>
+    </header>
+    <main id="app"></main>
+    <footer>
+      <span
+        >ClubPortalAI <span aria-hidden="true">·</span> Scheduling
+        prototype</span
+      ><button data-action="demo">Demo settings</button>
+    </footer>
+    <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <script src="model.js"></script>
+    <script src="app.js"></script>
+    <script src="editors.js"></script>
+    <script src="review.js"></script>
+    <script src="import.js"></script>
+    <script>
+      render();
+    </script>
+  </body>
+</html>
