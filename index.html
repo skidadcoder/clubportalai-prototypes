@@ -13,6 +13,7 @@ h1{font-size:42px;line-height:1.05;margin:10px 0 12px}p{color:var(--muted);line-
 .notice{background:#fff7ed;border:1px solid #fed7aa;border-radius:14px;padding:14px 16px;margin:26px 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:24px}
 .card{display:flex;flex-direction:column;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;text-decoration:none;color:inherit;box-shadow:0 10px 30px rgba(0,0,0,.04)}
+.card time{font-size:13px;color:var(--muted)}
 .card:hover{border-color:#c9c5bc;transform:translateY(-1px)}
 .badge{align-self:flex-start;font-size:12px;font-weight:700;background:#f1efe9;border-radius:999px;padding:5px 9px}
 .card h2{font-size:24px;margin:0}.arrow{margin-top:auto;font-weight:700;color:var(--accent)}
@@ -26,139 +27,168 @@ footer{margin-top:34px;padding-top:20px;border-top:1px solid var(--line);font-si
 <p>Current concepts for staff review. These are prototypes only, use sample data, and are not connected to production.</p>
 <div class="notice"><strong>Feedback:</strong> use the prototype, then reply to the review email with anything confusing, missing, or harder than it should be.</div>
 <div class="grid">
+<a class="card" href="./weekbook-connected/">
+<span class="badge">Family walkthrough</span>
+<h2>Weekbook · Connected Parent Portal</h2>
+<time datetime="2026-12-04">Added Dec 4, 2026</time>
+<p>Explore a family’s tournament week, complete season enrollment, and register an athlete for tryouts.</p>
+<span class="arrow">Open Weekbook →</span>
+</a>
 <a class="card" href="./person-workspace/">
 <span class="badge">Staff review</span>
 <h2>Person Workspace</h2>
+<time datetime="2026-12-03">Added Dec 3, 2026</time>
 <p>Look up a parent or player, see what needs attention, and review enrollment, agreements, and billing.</p>
 <span class="arrow">Open prototype →</span>
 </a>
 <a class="card" href="./player-workspace/">
 <span class="badge">Staff review · Design C</span>
 <h2>Player Workspace</h2>
+<time datetime="2026-12-03">Added Dec 3, 2026</time>
 <p>Review a player's family contacts, participation, notes, activity, and each payer's billing.</p>
 <span class="arrow">Open prototype →</span>
 </a>
 <a class="card" href="./account-billing/preview/">
 <span class="badge">Staff review · V4</span>
 <h2>Account Billing V4</h2>
+<time datetime="2026-12-03">Added Dec 3, 2026</time>
 <p>Review balances and installment history, trace refunds to original receipts, and check payments that are still unconfirmed.</p>
 <span class="arrow">Open prototype →</span>
 </a>
 <a class="card" href="./season-practice-scheduler/">
 <span class="badge">Staff review</span>
 <h2>Season Practice Scheduler</h2>
+<time datetime="2026-12-02">Added Dec 2, 2026</time>
 <p>Plan a week of practices by court or team, resolve conflicts, and create dated practices for the season.</p>
 <span class="arrow">Open prototype →</span>
 </a>
-<a class="card" href="./notes/">
-<span class="badge">Staff review · #833</span>
-<h2>Account &amp; Player Notes</h2>
-<p>Linked Account and Player history in a split view, clear ownership labels, and focused filtering. Synthetic data only.</p>
-<span class="arrow">Open prototype →</span>
-</a>
-<a class="card" href="./group-messaging/">
-<span class="badge">MVP review · #523</span>
-<h2>Group Messaging</h2>
-<p>Official audiences, Custom invitations, conversations, announcements, Staff alerts and moderator review. Synthetic data; no messages or alerts are sent.</p>
-<span class="arrow">Open prototype →</span>
-</a>
-<a class="card" href="./staff-notices/">
-<span class="badge">Staff review · #293</span>
-<h2>Staff Notices</h2>
-<p>Compose and target announcements, select email and SMS independently, review delivery and views, and send corrections. Synthetic simulation only.</p>
-<span class="arrow">Open prototype →</span>
-</a>
-<a class="card" href="./midseason-offers/">
-<span class="badge">Staff console · #406</span>
-<h2>Midseason Team Offers</h2>
-<p>Review adjusted Dues, payment schedules, Deposit and Season Extras, then send fixed offer terms. Staff console only; parent enrollment retains its existing experience.</p>
-<span class="arrow">Open prototype →</span>
-</a>
-<a class="card" href="./events/">
-<span class="badge">Product lab</span>
-<h2>Parent Portal · Brand Studio</h2>
-<p>A sporty parent experience with a live brand color picker. Try single-athlete and multi-athlete journeys, enrollment, billing recovery, and registered events. Published at the stable Events link.</p>
-<span class="arrow">Open prototype →</span>
-</a>
-<a class="card" href="./tryouts/">
-<span class="badge">Product lab</span>
-<h2>Tryouts</h2>
-<p>Standalone Tryout list and Create Tryout flow using the shared Event foundation with Season, preferences, Sessions, registration, pricing, and Team Offer timing.</p>
-<span class="arrow">Open prototype →</span>
-</a>
-<a class="card" href="./private-lessons/">
-<span class="badge">Exploration</span>
-<h2>Private Lessons</h2>
-<p>Exploratory list and Create Lesson Offering flow for Coach availability, locations, pricing, and future booking-driven Sessions.</p>
-<span class="arrow">Open prototype →</span>
-</a>
-<a class="card" href="./billing-adjustments/">
-<span class="badge">Staff review · #932</span>
-<h2>Billing Adjustments</h2>
-<p>Edit unpaid installments and reconcile changes to the bill total. Includes partially paid installments and reusable adjustment reasons. Synthetic data only.</p>
-<span class="arrow">Open prototype →</span>
-</a>
-<a class="card" href="./account-billing_v2/">
-<span class="badge">Staff review · #752</span>
-<h2>Account Billing · V2</h2>
-<p>A simpler billing overview with balances, attention items, contextual investigation, and simulated payment and adjustment workflows. Synthetic data only.</p>
-<span class="arrow">Open prototype →</span>
-</a>
-<a class="card" href="./account-billing/">
-<span class="badge">Staff review</span>
-<h2>Account Billing Workspace</h2>
-<p>A desktop, ledger-style account workspace with fake data and clickable billing workflows, including payments, charges, refunds, installments, payment methods, split payers, ACH returns, and reconciliation.</p>
-<span class="arrow">Open prototype →</span>
-</a>
-<a class="card" href="./parent-portal/">
-<span class="badge">Staff review</span>
-<h2>Parent Portal</h2>
-<p>WPVC parent redesign with Updates, shared announcement history, corrections, athletes, schedule, and existing finance journeys.</p>
-<span class="arrow">Open prototype →</span>
-</a>
-<a class="card" href="./parent-portal/validation/">
-<span class="badge">Validation lab</span>
-<h2>Parent Portal · Multi-athlete</h2>
-<p>An intentionally overloaded family used to exercise edge cases such as split payers, failed payments, enrollment, events, and financial aid.</p>
-<span class="arrow">Open validation prototype →</span>
-</a>
-<a class="card" href="./parent-portal/ai-concepts/?concept=daily">
-<span class="badge">AI concept · Web + mobile</span>
-<h2>Parent Portal · Daily Brief + AI</h2>
-<p>A calm family briefing with WPVC AI for priorities, recent changes and next steps. Compare desktop and phone views side by side. Prewritten examples only; no AI requests or messages.</p>
-<span class="arrow">Compare web &amp; mobile →</span>
-</a>
 <a class="card" href="./season-enrollment/">
 <h2>Season Enrollment</h2>
+<time datetime="2026-11-30">Added Nov 30, 2026</time>
 <p>Start with an accepted team offer. Review and sign the season agreements, compare payment plans, and try sharing costs with a second payer. Payments are simulated.</p>
 <span class="arrow">Open prototype →</span>
 </a>
 <a class="card" href="./weekbook-registration/">
 <span class="badge">Family registration · #293</span>
 <h2>Weekbook · Event &amp; Tryout Registration</h2>
+<time datetime="2026-11-30">Added Nov 30, 2026</time>
 <p>Follow a new family from a shared signup link through eligibility, agreements, payment, and a check-in pass. Sample family details and simulated payments.</p>
 <span class="arrow">Open prototype →</span>
 </a>
-<a class="card" href="./weekbook-connected/">
-<span class="badge">Family walkthrough</span>
-<h2>Weekbook · Connected Parent Portal</h2>
-<p>Explore a family’s tournament week, complete season enrollment, and register an athlete for tryouts.</p>
-<span class="arrow">Open Weekbook →</span>
+<a class="card" href="./parent-portal/ai-concepts/?concept=daily">
+<span class="badge">AI concept · Web + mobile</span>
+<h2>Parent Portal · Daily Brief + AI</h2>
+<time datetime="2026-11-14">Added Nov 14, 2026</time>
+<p>A calm family briefing with WPVC AI for priorities, recent changes and next steps. Compare desktop and phone views side by side. Prewritten examples only; no AI requests or messages.</p>
+<span class="arrow">Compare web &amp; mobile →</span>
 </a>
 <a class="card" href="./parent-portal/ai-concepts/?concept=week">
 <span class="badge">AI concept · Web + mobile</span>
 <h2>Parent Portal · Weekbook + AI</h2>
+<time datetime="2026-11-14">Added Nov 14, 2026</time>
 <p>A schedule-led home with WPVC AI for weekend summaries and multi-athlete logistics. Compare desktop and phone views side by side. Prewritten examples only; no AI requests or messages.</p>
 <span class="arrow">Compare web &amp; mobile →</span>
 </a>
 <a class="card" href="./parent-portal/ai-concepts/?concept=season">
 <span class="badge">AI concept · Web + mobile</span>
 <h2>Parent Portal · Courtside + AI</h2>
+<time datetime="2026-11-14">Added Nov 14, 2026</time>
 <p>An athlete-led home with contextual WPVC AI and clear athlete and payer boundaries. Compare desktop and phone views side by side. Prewritten examples only; no AI requests or messages.</p>
 <span class="arrow">Compare web &amp; mobile →</span>
+</a>
+<a class="card" href="./billing-adjustments/">
+<span class="badge">Staff review · #932</span>
+<h2>Billing Adjustments</h2>
+<time datetime="2026-11-08">Added Nov 8, 2026</time>
+<p>Edit unpaid installments and reconcile changes to the bill total. Includes partially paid installments and reusable adjustment reasons. Synthetic data only.</p>
+<span class="arrow">Open prototype →</span>
+</a>
+<a class="card" href="./notes/">
+<span class="badge">Staff review · #833</span>
+<h2>Account &amp; Player Notes</h2>
+<time datetime="2026-10-29">Added Oct 29, 2026</time>
+<p>Linked Account and Player history in a split view, clear ownership labels, and focused filtering. Synthetic data only.</p>
+<span class="arrow">Open prototype →</span>
+</a>
+<a class="card" href="./account-billing_v2/">
+<span class="badge">Staff review · #752</span>
+<h2>Account Billing · V2</h2>
+<time datetime="2026-10-23">Added Oct 23, 2026</time>
+<p>A simpler billing overview with balances, attention items, contextual investigation, and simulated payment and adjustment workflows. Synthetic data only.</p>
+<span class="arrow">Open prototype →</span>
+</a>
+<a class="card" href="./group-messaging/">
+<span class="badge">MVP review · #523</span>
+<h2>Group Messaging</h2>
+<time datetime="2026-10-10">Added Oct 10, 2026</time>
+<p>Official audiences, Custom invitations, conversations, announcements, Staff alerts and moderator review. Synthetic data; no messages or alerts are sent.</p>
+<span class="arrow">Open prototype →</span>
+</a>
+<a class="card" href="./staff-notices/">
+<span class="badge">Staff review · #293</span>
+<h2>Staff Notices</h2>
+<time datetime="2026-10-09">Added Oct 9, 2026</time>
+<p>Compose and target announcements, select email and SMS independently, review delivery and views, and send corrections. Synthetic simulation only.</p>
+<span class="arrow">Open prototype →</span>
+</a>
+<a class="card" href="./midseason-offers/">
+<span class="badge">Staff console · #406</span>
+<h2>Midseason Team Offers</h2>
+<time datetime="2026-10-07">Added Oct 7, 2026</time>
+<p>Review adjusted Dues, payment schedules, Deposit and Season Extras, then send fixed offer terms. Staff console only; parent enrollment retains its existing experience.</p>
+<span class="arrow">Open prototype →</span>
+</a>
+<a class="card" href="./events/">
+<span class="badge">Product lab</span>
+<h2>Parent Portal · Brand Studio</h2>
+<time datetime="2026-10-07">Added Oct 7, 2026</time>
+<p>A sporty parent experience with a live brand color picker. Try single-athlete and multi-athlete journeys, enrollment, billing recovery, and registered events. Published at the stable Events link.</p>
+<span class="arrow">Open prototype →</span>
+</a>
+<a class="card" href="./tryouts/">
+<span class="badge">Product lab</span>
+<h2>Tryouts</h2>
+<time datetime="2026-10-06">Added Oct 6, 2026</time>
+<p>Standalone Tryout list and Create Tryout flow using the shared Event foundation with Season, preferences, Sessions, registration, pricing, and Team Offer timing.</p>
+<span class="arrow">Open prototype →</span>
+</a>
+<a class="card" href="./private-lessons/">
+<span class="badge">Exploration</span>
+<h2>Private Lessons</h2>
+<time datetime="2026-10-06">Added Oct 6, 2026</time>
+<p>Exploratory list and Create Lesson Offering flow for Coach availability, locations, pricing, and future booking-driven Sessions.</p>
+<span class="arrow">Open prototype →</span>
+</a>
+<a class="card" href="./account-billing/">
+<span class="badge">Staff review</span>
+<h2>Account Billing Workspace</h2>
+<time datetime="2026-10-05">Added Oct 5, 2026</time>
+<p>A desktop, ledger-style account workspace with fake data and clickable billing workflows, including payments, charges, refunds, installments, payment methods, split payers, ACH returns, and reconciliation.</p>
+<span class="arrow">Open prototype →</span>
+</a>
+<a class="card" href="./parent-portal/">
+<span class="badge">Staff review</span>
+<h2>Parent Portal</h2>
+<time datetime="2026-10-04">Added Oct 4, 2026</time>
+<p>WPVC parent redesign with Updates, shared announcement history, corrections, athletes, schedule, and existing finance journeys.</p>
+<span class="arrow">Open prototype →</span>
+</a>
+<a class="card" href="./parent-portal/validation/">
+<span class="badge">Validation lab</span>
+<h2>Parent Portal · Multi-athlete</h2>
+<time datetime="2026-10-04">Added Oct 4, 2026</time>
+<p>An intentionally overloaded family used to exercise edge cases such as split payers, failed payments, enrollment, events, and financial aid.</p>
+<span class="arrow">Open validation prototype →</span>
 </a>
 </div>
 <footer>Stable links point to the current version under review. Git history preserves previous versions.</footer>
 </main>
+<script>
+const gallery = document.querySelector('.grid');
+const addedDate = card => card.querySelector('time')?.dateTime || '';
+const cards = [...gallery.querySelectorAll('.card')];
+cards.sort((a, b) => addedDate(b).localeCompare(addedDate(a)));
+gallery.append(...cards);
+</script>
 </body>
 </html>
