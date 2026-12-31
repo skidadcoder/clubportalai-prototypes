@@ -125,7 +125,11 @@ window.referenceControls = [
       <label class="demo-row"><input type="radio" name="controls-format" disabled> Private lesson (unavailable)</label>
     </fieldset>
   </div>
-  <label class="demo-row"><input type="checkbox" role="switch" checked> Send schedule updates</label>
+  <label class="billing-switch">
+    <span>Send schedule updates</span>
+    <input class="billing-switch__input" type="checkbox" role="switch" checked>
+    <span class="billing-switch__track" aria-hidden="true"></span>
+  </label>
   <div class="demo-row" role="group" aria-label="Calendar overlays">
     <button type="button" class="btn btn--outline" aria-pressed="true" data-toggle>Practices</button>
     <button type="button" class="btn btn--outline" aria-pressed="false" data-toggle>Matches</button>
@@ -143,6 +147,47 @@ window.referenceControls = [
       { label: "Toggle", path: "src/components/ui/toggle.tsx" },
       { label: "Toggle group", path: "src/components/ui/toggle-group.tsx" },
       { label: "Slider", path: "src/components/ui/slider.tsx" }
+    ]
+  },
+  {
+    id: "billing-switch",
+    title: "Billing switch",
+    group: "Inputs",
+    description: "Use Account Billing V4’s orange and focus outline with the app’s 44 × 24 px switch. This example shows or hides paid charges in a fictional billing view.",
+    covers: ["Billing display preference", "Switch on and off", "Disabled switch", "Keyboard focus", "46 px minimum touch row"],
+    preview: String.raw`
+<section class="panel demo-stack billing-switch-preview" aria-label="Billing display example">
+  <h3 class="demo-title">Charges</h3>
+  <label class="billing-switch">
+    <span>
+      <strong id="billing-paid-label">Show paid charges</strong>
+      <small class="muted" id="billing-paid-help">Include settled charges in this view.</small>
+    </span>
+    <input class="billing-switch__input" type="checkbox" role="switch" aria-labelledby="billing-paid-label" aria-describedby="billing-paid-help" data-billing-display>
+    <span class="billing-switch__track" aria-hidden="true"></span>
+    <span class="billing-switch__state" aria-hidden="true"><span>Off</span><span>On</span></span>
+  </label>
+  <ul class="demo-list" aria-label="Sample charges">
+    <li class="demo-row-item"><span>Season tuition</span><span class="badge">Due</span></li>
+    <li class="demo-row-item billing-switch-preview__paid"><span>Clinic registration</span><span class="badge badge--success">Paid</span></li>
+  </ul>
+  <details class="demo-inset">
+    <summary>Read-only state</summary>
+    <label class="billing-switch">
+      <span>
+        <strong id="billing-locked-label">Show paid charges</strong>
+        <small class="muted" id="billing-locked-help">This view has a fixed display setting.</small>
+      </span>
+      <input class="billing-switch__input" type="checkbox" role="switch" aria-labelledby="billing-locked-label" aria-describedby="billing-locked-help" checked disabled>
+      <span class="billing-switch__track" aria-hidden="true"></span>
+      <span class="billing-switch__state" aria-hidden="true"><span>Off</span><span>On</span></span>
+    </label>
+  </details>
+  <a href="https://skidadcoder.github.io/clubportalai-prototypes/account-billing/preview/">Account Billing V4 visual reference</a>
+</section>`,
+    source: [
+      { label: "App Switch component", path: "src/components/ui/switch.tsx" },
+      { label: "Interaction standards", path: "docs/domain/product.md#interaction-standards" }
     ]
   },
   {

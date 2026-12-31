@@ -84,6 +84,62 @@ button[disabled] { cursor: not-allowed; opacity: .55; }
 .btn--danger-outline { border-color: var(--danger); color: var(--danger); }
 .btn[aria-pressed='true'], .btn[aria-selected='true'] { border-color: var(--rust); background: var(--warm); color: var(--rust); }
 
+.billing-switch {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  column-gap: 8px;
+  min-height: var(--control-height);
+  padding-block: 4px;
+  cursor: pointer;
+}
+.billing-switch small { display: block; }
+.billing-switch__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+}
+.billing-switch__track {
+  position: relative;
+  grid-column: 2;
+  width: 44px;
+  height: 24px;
+  border: 1px solid #526070;
+  border-radius: 999px;
+  background: hsl(220 13% 78%);
+}
+.billing-switch__track::before {
+  position: absolute;
+  top: 1px;
+  left: 1px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--card);
+  box-shadow: 0 0 0 1px #20212526;
+  content: '';
+}
+.billing-switch__input:checked + .billing-switch__track {
+  border-color: #a7440e;
+  background: hsl(18 100% 60%);
+}
+.billing-switch__input:checked + .billing-switch__track::before { transform: translateX(20px); }
+.billing-switch__input:focus-visible + .billing-switch__track { outline: 3px solid #a7440e; outline-offset: 2px; }
+.billing-switch__input:disabled + .billing-switch__track { opacity: .55; }
+.billing-switch:has(.billing-switch__input:disabled) { cursor: not-allowed; }
+.billing-switch__state { min-width: 24px; font-size: 14px; font-weight: 600; }
+.billing-switch__state > :last-child,
+.billing-switch__input:checked ~ .billing-switch__state > :first-child,
+.billing-switch-preview .billing-switch-preview__paid { display: none; }
+.billing-switch__input:checked ~ .billing-switch__state > :last-child { display: inline; }
+.billing-switch-preview:has([data-billing-display]:checked) .billing-switch-preview__paid { display: flex; }
+@media (prefers-reduced-motion: no-preference) {
+  .billing-switch__track::before { transition: transform 150ms ease; }
+}
+
 .reference-section { padding-block: var(--space-8); border-bottom: 1px solid var(--line); }
 .section-heading { display: grid; gap: 6px; margin-bottom: var(--space-4); }
 .section-heading > p { color: var(--muted); }
