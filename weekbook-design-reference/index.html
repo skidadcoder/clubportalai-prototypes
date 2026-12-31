@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#191a1d">
+  <meta name="description" content="Weekbook’s visual foundations, shared controls, and page patterns with measurements and copyable examples.">
+  <title>Design reference · ClubPortalAI</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../weekbook-registration/assets/fonts.css">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="controls.js"></script>
+  <script defer src="feedback.js"></script>
+  <script defer src="patterns.js"></script>
+  <script defer src="catalog.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to reference</a>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="../">ClubPortalAI <span>Prototype gallery</span></a>
+      <nav aria-label="Reference sections">
+        <a href="#foundations">Foundations</a>
+        <a href="#examples">Screens</a>
+        <a href="#catalog">Catalog</a>
+        <a href="https://github.com/skidadcoder/clubportalai-prototypes/tree/main/weekbook-design-reference">Source code</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <header class="intro">
+      <p class="draft-label">Draft reference</p>
+      <h1>Design reference</h1>
+      <p class="lede">Use Weekbook’s visual language for staff, parent, and public screens. Start with the shared measurements, then find a control or page pattern to build from.</p>
+      <form role="search" class="search-form" id="catalog-search" action="#catalog">
+        <label for="find-pattern">Find a component or pattern</label>
+        <div class="search-row">
+          <input class="input" id="find-pattern" type="search" placeholder="Try date picker, payment, or empty results" autocomplete="off">
+          <button class="btn btn--primary" type="submit">Find pattern</button>
+        </div>
+      </form>
+    </header>
+
+    <section class="reference-section" id="foundations" aria-labelledby="foundations-title">
+      <header class="section-heading">
+        <h2 id="foundations-title">Foundations</h2>
+        <p>Prototype measurements use desktop at 1,320 px and mobile at 390 px. Draft shared values resolve differences between the two examples and are ready for design review.</p>
+      </header>
+      <div class="foundation-grid">
+        <section class="foundation">
+          <h3>Typography</h3>
+          <dl class="measurement-list">
+            <div><dt>Everyday title</dt><dd>38 px desktop · 34 px mobile</dd></div>
+            <div><dt>Task title</dt><dd>42 px desktop · 35 px mobile</dd></div>
+            <div><dt>Public landing title</dt><dd>52 px desktop · 40 px mobile</dd></div>
+            <div><dt>Section title</dt><dd>28 px desktop · 26 px mobile <small>Draft shared value</small></dd></div>
+            <div><dt>Body text</dt><dd>16 px / 24 px, regular</dd></div>
+            <div><dt>Quiet supporting text</dt><dd>14 px / 20 px <small>Draft shared value</small></dd></div>
+          </dl>
+          <p>Use <strong>Barlow Condensed 600</strong> for headings and <strong>Barlow 400</strong> for body text. Use Barlow 600 for controls and emphasis.</p>
+        </section>
+        <section class="foundation">
+          <h3>Shape and space</h3>
+          <dl class="measurement-list">
+            <div><dt>Spacing steps</dt><dd>4, 8, 12, 16, 20, 24, 32, 48 px <small>Draft shared values</small></dd></div>
+            <div><dt>Card corner radius</dt><dd>14 px</dd></div>
+            <div><dt>Button and field radius</dt><dd>8 px <small>Draft shared value</small></dd></div>
+            <div><dt>Standard control height</dt><dd>46 px minimum <small>Draft shared value</small></dd></div>
+            <div><dt>Dividers</dt><dd>1 px</dd></div>
+            <div><dt>Keyboard focus</dt><dd>3 px outline · 3 px offset</dd></div>
+          </dl>
+          <p>Start with 16 px between related controls, 24 px within panels, and 32 px between sections. Use 20 px side gutters on narrow screens. These are draft shared values.</p>
+        </section>
+        <section class="foundation">
+          <h3>Color roles</h3>
+          <dl class="measurement-list palette">
+            <div><dt><span style="--sample:#fafaf8"></span>Page</dt><dd><code>#FAFAF8</code></dd></div>
+            <div><dt><span style="--sample:#202125"></span>Text</dt><dd><code>#202125</code></dd></div>
+            <div><dt><span style="--sample:#222327"></span>Featured surface</dt><dd><code>#222327</code></dd></div>
+            <div><dt><span style="--sample:#ff9655"></span>Primary action</dt><dd><code>#FF9655</code></dd></div>
+            <div><dt><span style="--sample:#ad3a0a"></span>Text action</dt><dd><code>#AD3A0A</code></dd></div>
+            <div><dt><span style="--sample:#dededa"></span>Divider</dt><dd><code>#DEDEDA</code></dd></div>
+          </dl>
+          <p>The draft uses Registration’s action colors. Pair orange buttons with dark text <code>#24190F</code> and keep state labels legible in text.</p>
+        </section>
+      </div>
+      <details class="detail-block">
+        <summary>Exact measurements in each prototype</summary>
+        <div class="table-frame" role="region" aria-label="Prototype measurements" tabindex="0">
+          <table class="demo-table comparison">
+            <thead><tr><th scope="col">Measurement</th><th scope="col">Connected Home</th><th scope="col">Registration review</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Page title</th><td>38 / 34 px, line-height 1.08</td><td>42 / 35 px, line-height 1.07</td></tr>
+              <tr><th scope="row">Section title</th><td>27 / 26 px</td><td>29 / 29 px</td></tr>
+              <tr><th scope="row">Primary action</th><td>44 px min · 7 px radius · <code>#FF9359</code></td><td>46 px min · 8 px radius · <code>#FF9655</code></td></tr>
+              <tr><th scope="row">Featured card / event summary</th><td>14 px radius · 28 px desktop padding</td><td>14 px radius · 25 / 19 px padding</td></tr>
+              <tr><th scope="row">Page width and gutters</th><td>1,340 px max · 44 / 20 px gutters</td><td>1,088 px max · 42 / 19 px gutters when constrained</td></tr>
+              <tr><th scope="row">Content spacing</th><td>34 / 28 px schedule-column gap</td><td>66 / 22 px review layout gap</td></tr>
+              <tr><th scope="row">Mobile reflow</th><td>Columns stack at 620 px. The featured card hides and events stay in the schedule.</td><td>Review stacks at 760 px and puts progress above the form.</td></tr>
+              <tr><th scope="row">Form fields</th><td>See the input examples</td><td>45 px min · 7 px radius · 9 × 12 px padding · 15 px label</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+      <p class="source-line"><a href="styles.css">Reference CSS and variables</a> · <a href="https://github.com/clubportalai/club-ops/blob/main/docs/domain/product.md#interaction-standards">App interaction standards</a></p>
+    </section>
+
+    <section class="reference-section" id="examples" aria-labelledby="examples-title">
+      <header class="section-heading"><h2 id="examples-title">Annotated screens</h2><p>Use Connected for everyday work and Registration for guided tasks.</p></header>
+      <div id="screenshot-examples"></div>
+    </section>
+
+    <section class="reference-section" id="catalog" aria-labelledby="catalog-title">
+      <header class="section-heading">
+        <h2 id="catalog-title" tabindex="-1">Component and pattern catalog</h2>
+        <p>Try the examples and copy the preview HTML. Use each app source link for the React component and its application behavior.</p>
+      </header>
+      <p id="catalog-status" role="status"></p>
+      <div class="catalog-layout">
+        <nav class="catalog-nav" aria-label="Catalog groups" id="catalog-nav"></nav>
+        <div id="catalog-content"></div>
+      </div>
+      <noscript>The interactive catalog requires JavaScript. The reference markup and CSS are available on GitHub.</noscript>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="wrap"><a href="../">Prototype gallery</a><a href="https://github.com/skidadcoder/clubportalai-prototypes/tree/main/weekbook-design-reference">Reference source</a><span>Synthetic examples · Draft guidance</span></div></footer>
+  <div id="demo-status" class="demo-message" role="status" hidden></div>
+</body>
+</html>
