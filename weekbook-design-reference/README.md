@@ -1,13 +1,23 @@
 # ClubPortalAI design reference
 
-[Open the reference](https://skidadcoder.github.io/clubportalai-prototypes/weekbook-design-reference/) to find the shared styling defaults and illustrated interaction patterns. The examples use local synthetic data.
+[Open the reference](https://skidadcoder.github.io/clubportalai-prototypes/weekbook-design-reference/) for a working [Weekbook Connected](https://skidadcoder.github.io/clubportalai-prototypes/weekbook-connected/) dashboard with synthetic data. **Pages** returns to the dashboard. **Browse** or the slash key opens the search index. Each page ends with design notes, reusable HTML and links to the other page patterns.
+
+## Start with a whole page
+
+Choose the nearest working example before selecting individual controls. Keep its information order, title scale, section spacing, row alignment, destinations and phone behavior. Keep the page background visible between sections. Use dividers for repeated items and a panel only when it groups a record, isolates a form or highlights the next event.
+
+- [Dashboard](https://skidadcoder.github.io/clubportalai-prototypes/weekbook-design-reference/#dashboard-priority) puts the pending decision above the week. The selected day controls the agenda. The single featured event repeats a schedule destination, so it drops out at 620 px and below.
+- [Athletes](https://skidadcoder.github.io/clubportalai-prototypes/weekbook-design-reference/#family-workspace) keeps the portrait, club, team and chosen athlete together. The schedule link carries that selection forward. Restricted billing stays separate from activity access.
+- [Schedule](https://skidadcoder.github.io/clubportalai-prototypes/weekbook-design-reference/#schedule-and-calendar) uses a compact filter and date-aligned event rows with one destination per row. [Messages](https://skidadcoder.github.io/clubportalai-prototypes/weekbook-design-reference/#inbox-and-thread) keeps the conversation beside the inbox on desktop and opens it with a back action on phones.
+
+The header contains reference navigation. Use the navigation of the destination workspace in the product. Keep the existing orange action, single input focus outline, light and dark palettes, two switch patterns and top-right card menu. The examples use local preview interactions only. No payment, enrollment or message is submitted.
 
 ## Building from a pattern
 
-1. Start with [Foundations](https://skidadcoder.github.io/clubportalai-prototypes/weekbook-design-reference/#foundations). Use its CSS variables for sizing, color, spacing and focus. The Connected and Registration measurements under Screens document the original prototypes.
+1. Check [Foundations](https://skidadcoder.github.io/clubportalai-prototypes/weekbook-design-reference/#foundations). Use its CSS variables for sizing, color, spacing and focus. The Connected and Registration measurements under Screens document the original prototypes.
 2. Use one primary action per task. Use the [segmented switch](https://skidadcoder.github.io/clubportalai-prototypes/weekbook-design-reference/#segmented-switch) to change views inside a section. Use [tabs](https://skidadcoder.github.io/clubportalai-prototypes/weekbook-design-reference/#tabs) for the main sections of a record. Use an [on/off switch](https://skidadcoder.github.io/clubportalai-prototypes/weekbook-design-reference/#billing-switch) for one reversible setting and a checkbox for a choice submitted with a form.
 3. Keep a simple filter inline. Use a centered dialog for several filters, a short edit or a short review. Use a full page for a record or multi-step workflow. Apply the same choices on phones.
-4. Open a control or pattern for its example, rules and source links. Copy HTML copies the sample markup. See [styles.css](styles.css) for presentation and [catalog.js](catalog.js) for local preview behavior. Use the existing React components in the app and follow the owning Issue and app contracts for actual behavior.
+4. Open a control or pattern for its example, rules and source links. Copy HTML copies the sample markup. See [styles.css](styles.css) for presentation, [connected.js](connected.js) for the shared page examples and [catalog.js](catalog.js) for the gallery and control behavior. Use the existing React components in the app and follow the owning Issue and app contracts for actual behavior.
 
 ## Row and card actions
 
@@ -31,7 +41,7 @@ For checkboxes, radios and on/off switches, highlight the containing label. For 
 
 ## Maintaining the reference
 
-The static page uses the Barlow fonts from the sibling Registration prototype. Serve the gallery root when previewing locally.
+The static page uses the Barlow fonts and club mark from the sibling Registration prototype and the same sample portraits as Connected from the parent portal. Serve the gallery root when previewing locally.
 
 Add examples to [controls.js](controls.js), [feedback.js](feedback.js) or [patterns.js](patterns.js). Each entry has a stable ID for direct links, a title, a group, a decision rule, sizing or interaction guidance, search terms, synthetic preview markup and source links. Reuse the existing variables and controls. Keep the gallery easy to search by including common names in the search terms.
 

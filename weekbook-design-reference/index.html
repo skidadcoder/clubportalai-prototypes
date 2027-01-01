@@ -11,6 +11,7 @@
   <script src="theme.js"></script>
   <link rel="stylesheet" href="../weekbook-registration/assets/fonts.css">
   <link rel="stylesheet" href="styles.css">
+  <script defer src="connected.js"></script>
   <script defer src="controls.js"></script>
   <script defer src="feedback.js"></script>
   <script defer src="patterns.js"></script>
@@ -21,28 +22,33 @@
   <a class="skip-link" href="#main">Skip to reference</a>
   <header class="masthead" data-surface="dark">
     <div class="wrap masthead-inner">
-      <a class="brand" href="../">ClubPortalAI <span>Design reference</span></a>
-      <nav aria-label="Sections">
-        <a href="#foundations">Foundations</a>
-        <a href="#buttons">Controls</a>
-        <a href="#staff-workspace">Patterns</a>
-        <a href="#examples">Screens</a>
+      <a class="brand" href="#dashboard-priority" aria-label="Weekbook design reference home">
+        <img src="../weekbook-registration/assets/wpvc.png" alt="Winter Park Volleyball Club" width="128" height="36">
+        <span>Design reference</span>
+      </a>
+      <nav aria-label="Reference sections">
+        <a href="#dashboard-priority" data-icon="home">Pages</a>
+        <a href="#foundations" data-icon="book">Foundations</a>
+        <a href="#buttons" data-icon="controls">Controls</a>
+        <a href="#examples" data-icon="screens">Screens</a>
       </nav>
-      <a class="source-link" href="https://github.com/skidadcoder/clubportalai-prototypes/tree/main/weekbook-design-reference">Source code <span aria-hidden="true">↗</span></a>
-      <fieldset class="view-switch appearance">
-        <legend class="sr-only">Color theme</legend>
-        <label><input class="sr-only" type="radio" name="appearance" value="system" checked>System</label>
-        <label><input class="sr-only" type="radio" name="appearance" value="light">Light</label>
-        <label><input class="sr-only" type="radio" name="appearance" value="dark">Dark</label>
-      </fieldset>
+      <div class="reference-tools">
+        <button type="button" id="all-topics" data-icon="search" aria-expanded="false" aria-controls="reference-index">Browse</button>
+        <fieldset class="view-switch appearance">
+          <legend class="sr-only">Color theme</legend>
+          <label title="System theme" data-icon="screens"><input class="sr-only" type="radio" name="appearance" value="system" checked><span class="sr-only">System</span></label>
+          <label title="Light theme" data-icon="sun"><input class="sr-only" type="radio" name="appearance" value="light"><span class="sr-only">Light</span></label>
+          <label title="Dark theme" data-icon="moon"><input class="sr-only" type="radio" name="appearance" value="dark"><span class="sr-only">Dark</span></label>
+        </fieldset>
+      </div>
     </div>
   </header>
   <div class="wrap workspace">
-    <aside class="index" aria-label="Reference index">
+    <aside class="index" id="reference-index" aria-label="Reference index">
       <div class="find">
         <label for="find-pattern" class="sr-only">Find a component or pattern</label>
         <input id="find-pattern" class="input" type="search" placeholder="Find a pattern" autocomplete="off" aria-controls="catalog-nav">
-        <button type="button" class="browse" aria-expanded="false" aria-controls="catalog-nav">Browse</button>
+        <button type="button" class="browse" aria-label="Close topic index">Close</button>
       </div>
       <div class="sr-only" id="search-state" role="status"></div>
       <nav id="catalog-nav" aria-label="Reference topics"></nav>
@@ -53,7 +59,13 @@
           <h1 id="foundation-title">Foundations</h1>
           <button type="button" class="btn btn--outline" id="copy-tokens">Copy CSS variables</button>
         </div>
-        <p class="lede">Shared defaults for staff, family and public screens.</p>
+        <p class="lede">Build from a complete page. Use these measurements for the details.</p>
+        <nav class="page-links" aria-label="Connected page examples">
+          <a href="#dashboard-priority" data-icon="home">Family dashboard</a>
+          <a href="#family-workspace" data-icon="people">Athletes</a>
+          <a href="#schedule-and-calendar" data-icon="calendar">Schedule</a>
+          <a href="#inbox-and-thread" data-icon="message">Messages</a>
+        </nav>
         <div class="specimen">
           <section>
             <div>
@@ -106,10 +118,13 @@
           <div class="space-scale" aria-label="Spacing scale in pixels"></div>
           <dl class="specs">
             <div><dt>Layout</dt><dd>Use 16 px between related controls, 24 px inside panels and 32 px between sections.</dd></div>
-            <div><dt>Page width</dt><dd>Use a centered 1,340 px maximum for everyday work and 1,088 px for guided tasks. Use 40 px side gutters on desktop and 20 px on mobile.</dd></div>
+            <div><dt>Page width</dt><dd>Use a centered 1,340 px maximum for everyday work and 1,088 px for guided tasks. Use 44 px side gutters on desktop and 20 px on mobile.</dd></div>
             <div><dt>Controls</dt><dd>Buttons and text fields have a 46 px minimum height, 8 px corners and 16 px text. Use a 44 × 24 px switch track and 20 px checkboxes and radio buttons in 46 px rows.</dd></div>
-            <div><dt>Surfaces</dt><dd>Separate rows with 1 px lines. Use a 14 px corner radius for a panel or dialog. Reserve charcoal panels for the featured action.</dd></div>
-            <div><dt>Links</dt><dd>Use ink on light surfaces and primary orange on dark surfaces. On keyboard focus, replace the text underline with one outline 2 px from the link.</dd></div>
+            <div><dt>Page structure</dt><dd>Start with a title and context. Use one thin row for a pending task. Keep schedules, lists and links on the page. Reserve a panel for a record, an isolated form or the next event.</dd></div>
+            <div><dt><a href="#dashboard-priority">Weekly schedule</a></dt><dd>Use 25 px event names and a 70 px time column on desktop. From 621 to 1,000 px, reduce the time column to 48 px. At 620 px and below, use 23 px names, a 55 px time column and a single column of events. The entire event row opens its details.</dd></div>
+            <div><dt><a href="#family-workspace">Identity</a></dt><dd>Use a circular 29 px athlete photo in an event, 48 px in a directory and 78 px beside a profile name. Reduce the profile photo to 60 px at 620 px and below. Keep the athlete’s name visible.</dd></div>
+            <div><dt>Surfaces</dt><dd>Separate rows with 1 px lines. Use a 14 px corner radius for a panel or dialog. Use 28 px of padding and a 36 px title for the single charcoal event panel.</dd></div>
+            <div><dt>Links</dt><dd>Use ink on light surfaces and primary orange on dark surfaces. Use a 14 px semibold label and an orange chevron for a section destination. On keyboard focus, replace the text underline with one outline 2 px from the link.</dd></div>
             <div><dt>Control focus</dt><dd>Use one solid 3 px outline with a −1 px offset so it covers the border. For buttons and menu actions, use the link color. On primary buttons, use the theme’s text color.</dd></div>
             <div><dt>Input focus</dt><dd>Use a soft orange outline and tint for every input, including <a href="#text-fields">text fields</a>, <a href="#selects">dropdowns</a> and <a href="#calendar-otp">date and time pickers</a>. Highlight the whole label for checkboxes, radios and switches. Keep read-only fills unchanged and invalid fields outlined in red.</dd></div>
           </dl>
@@ -154,7 +169,8 @@
       <div id="topic"></div>
       <noscript>Turn on JavaScript to browse examples, measurements and source links.</noscript>
       <footer class="site-footer">
-        <span>Draft design reference · Sample data</span>
+        <span>Weekbook · Design reference · Sample data</span>
+        <a href="../">All prototypes</a>
         <a href="styles.css">Reference CSS</a>
         <a href="https://github.com/skidadcoder/clubportalai-prototypes/tree/main/weekbook-design-reference">Source code</a>
       </footer>

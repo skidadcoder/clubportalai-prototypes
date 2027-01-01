@@ -16,20 +16,29 @@ window.referencePatterns = [
     preview: String.raw`
 <div class="demo-stack">
   <div class="demo-heading">
-    <strong>Northside Volleyball</strong>
+    <strong>Winter Park Volleyball Club</strong>
     <details>
       <summary>Staff workspace</summary>
       <a href="#family-workspace">Family workspace</a>
     </details>
   </div>
-  <nav class="demo-row" aria-label="Staff workspace">
-    <a href="#dashboard-priority">Overview</a>
-    <strong aria-current="page">Teams</strong>
-    <a href="#schedule-and-calendar">Events</a>
+  <nav class="wb-nav" aria-label="Staff workspace">
+    <a href="#dashboard-priority">${connected.icon("home")}Overview</a>
+    <strong aria-current="page">${connected.icon("people")}Teams</strong>
+    <a href="#schedule-and-calendar">${connected.icon("calendar")}Events</a>
   </nav>
   <div class="demo-heading">
-    <div><h3 class="page-title">Teams</h3><p class="muted">Spring 2027</p></div>
+    <div><h1 class="page-title">Teams</h1><p class="muted">Spring 2027</p></div>
     <button type="button" class="btn btn--primary" data-demo="The team form would open.">Add team</button>
+  </div>
+  <div class="wb-staff">
+    <section><div class="wb-section"><h2>Your teams</h2><a class="wb-forward" href="#search-and-lists">All teams ${connected.icon('right')}</a></div>
+      <a class="wb-row" href="#vertical-ellipsis"><strong>14U Silver</strong> ${connected.icon('right')}</a>
+      <a class="wb-row" href="#search-and-lists"><strong>13U Blue</strong> ${connected.icon('right')}</a>
+    </section>
+    <section><div class="wb-section"><h2>Coming up</h2></div>
+      <a class="wb-row" href="#schedule-and-calendar">${connected.icon('calendar')} Family schedule ${connected.icon('right')}</a>
+    </section>
   </div>
 </div>`,
     source: [
@@ -53,29 +62,7 @@ window.referencePatterns = [
       "Athlete context on details, schedules, and eligible billing views",
       "Account-level tasks stay at portal level and navigation adapts to smaller screens",
     ],
-    preview: String.raw`
-<div class="demo-stack">
-  <div class="demo-row demo-inset">
-    <strong>Northside Volleyball</strong>
-    <button type="button" class="btn btn--quiet" data-demo="The account menu would open.">Your account</button>
-  </div>
-  <nav class="demo-row" aria-label="Family workspace example">
-    <button type="button" class="btn btn--quiet" data-demo="Family home would open.">Home</button>
-    <button type="button" class="btn btn--outline" aria-current="page" data-demo="Athletes is the current section.">Athletes</button>
-    <button type="button" class="btn btn--quiet" data-demo="Family schedule would open.">Schedule</button>
-  </nav>
-  <div class="panel demo-stack">
-    <div>
-      <p class="muted">Athlete details</p>
-      <h3 class="demo-title">Avery Lane</h3>
-    </div>
-    <p>14U Silver · Spring 2027</p>
-    <div class="demo-row">
-      <button type="button" class="btn btn--outline" data-demo="Avery’s team would open.">View team</button>
-      <button type="button" class="btn btn--quiet" data-demo="Avery’s schedule would open.">View schedule</button>
-    </div>
-  </div>
-</div>`,
+    preview: connected.family,
     source: [
       { label: "Parent shell", path: "src/layouts/ParentShellLayout.tsx" },
       { label: "Portal shell", path: "src/layouts/PortalShellLayout.tsx" },
@@ -97,17 +84,17 @@ window.referencePatterns = [
       "Visible retry when access cannot be checked and a separate confirmed no-access state",
     ],
     preview: String.raw`
-<div class="demo-grid">
-  <section class="panel demo-stack" aria-label="Public registration entry">
-    <p class="muted">Northside Volleyball</p>
-    <h3 class="landing-title">Spring skills clinic</h3>
+<div class="wb-split">
+  <section class="demo-stack" aria-label="Public registration entry">
+    <p class="muted">Winter Park Volleyball Club</p>
+    <h1 class="landing-title">Spring skills clinic</h1>
     <p>March 14 · 10:00 AM<br>Grades 6–8 · $35 per athlete</p>
     <div>
       <button type="button" class="btn btn--primary" data-demo="The fictional registration journey would open.">Start registration</button>
     </div>
   </section>
   <section class="panel demo-stack" aria-label="Sign-in example">
-    <h3 class="task-title">Continue with email</h3>
+    <h2 class="task-title">Continue with email</h2>
     <p class="muted">Return to the clinic registration after sign-in.</p>
     <label class="field">
       Email address
@@ -128,47 +115,19 @@ window.referencePatterns = [
     id: "dashboard-priority",
     title: "Dashboard",
     group: "Page patterns",
-    description: "Put the outstanding decision first. Reserve a charcoal panel for the featured action.",
+    description: "Start with the family’s week. Put the decision above the schedule and reserve one charcoal panel for the next event.",
     rules: [
       ["Hierarchy", "Use one everyday title, a thin priority row, then section headings. Keep general updates quieter."],
-      ["Responsive", "Stack sections on phones. Keep the next event accessible through the schedule."],
+      ["Schedule", "Use a 70 px time column, a 25 px event title and a 29 px athlete photo. Give the whole row one destination. Reserve the peach note for a scheduling conflict."],
+      ["Desktop", "Use a 1.7 to 1 split with a 34 px gap. Give the next event 28 px padding, a 36 px title and one full-width primary action."],
+      ["Phone", "At 620 px and below, stack sections, use a 55 px time column and 23 px event titles. Hide the duplicate event panel and keep every event accessible by day."],
     ],
     covers: [
-      "Heading, time context, action-needed row, and quiet updates",
+      "Connected home, weekly agenda, time context, action-needed row and quiet updates",
       "Featured panel with one primary action",
       "An authoritative staff attention notice persists until the condition is resolved",
     ],
-    preview: String.raw`
-<div class="demo-stack">
-  <div>
-    <p class="muted">Saturday, March 14</p>
-    <h3 class="page-title">Your weekend</h3>
-  </div>
-  <div class="notice notice--warn demo-row">
-    <div>
-      <strong>1 thing needs you</strong>
-      <p>Review Avery’s team offer</p>
-    </div>
-    <button type="button" class="btn btn--quiet" data-demo="The team offer would open.">Review offer</button>
-  </div>
-  <div class="demo-grid">
-    <div class="demo-stack">
-      <h4>Latest updates</h4>
-      <ul class="demo-list">
-        <li class="demo-row-item">The team shared a new arrival time.</li>
-        <li class="demo-row-item">Spring practice calendar is available.</li>
-      </ul>
-    </div>
-    <div class="demo-stack panel panel--featured">
-      <p class="muted">Next up · Tomorrow</p>
-      <h4 class="demo-title">Spring Rally</h4>
-      <p>Check-in at 8:00 AM · Court 3</p>
-      <div>
-        <button type="button" class="btn btn--primary" data-demo="The competition details would open.">View competition</button>
-      </div>
-    </div>
-  </div>
-</div>`,
+    preview: connected.dashboard,
     source: [
       { label: "Staff attention notice", path: "src/components/ui/staff-attention-notice.tsx" },
       { label: "Priority and attention rules", path: "docs/domain/product.md#interaction-standards" },
@@ -187,7 +146,7 @@ window.referencePatterns = [
     covers: ["Filter dialog","Sort","Search","Chips","Table","Mobile cards","Clear all","Zero results"],
     preview: String.raw`
 <section class="demo-stack" data-teams>
-  <h3 class="page-title">Teams</h3>
+  <h1 class="page-title">Teams</h1>
   <div class="demo-row">
     <input class="input" type="search" aria-label="Search teams" placeholder="Search teams or coaches">
     <button type="button" class="btn btn--outline" data-dialog="team-filters">Filters</button>
@@ -200,7 +159,7 @@ window.referencePatterns = [
   </div>
   <dialog class="demo-dialog" id="team-filters" aria-labelledby="team-filter-title">
     <form method="dialog" class="demo-stack">
-      <h3 id="team-filter-title">Filter teams</h3>
+      <h2 id="team-filter-title">Filter teams</h2>
       <label class="field">Season
         <select name="season" class="input"><option value="">All seasons</option><option>Spring 2027</option><option>Fall 2026</option></select>
       </label>
@@ -259,7 +218,7 @@ window.referencePatterns = [
     preview: String.raw`
 <div class="demo-stack">
   <div class="demo-heading">
-    <h3 class="page-title">Avery Lane</h3><span class="badge badge--success">Enrolled</span>
+    <div class="wb-identity">${connected.portrait(0)}<div><h1 class="page-title">Benji Carter</h1><p class="muted">Boys 16 Armour Black · #12</p></div></div><span class="badge badge--success">Enrolled</span>
   </div>
   <div class="demo-row" role="tablist" aria-label="Player sections">
     <button class="btn" role="tab" id="player-summary" aria-selected="true" aria-controls="player-facts" data-tab="player-facts">Overview</button>
@@ -268,11 +227,11 @@ window.referencePatterns = [
   </div>
   <div id="player-facts" role="tabpanel" aria-labelledby="player-summary">
     <dl class="record-summary demo-grid">
-      <div><dt class="muted">Team</dt><dd>14U Silver</dd></div>
-      <div><dt class="muted">Season</dt><dd>Spring 2027</dd></div>
+      <div><dt class="muted">Team</dt><dd>Boys 16 Armour Black</dd></div>
+      <div><dt class="muted">Season</dt><dd>2026–27</dd></div>
     </dl>
   </div>
-  <div role="tabpanel" id="player-history" aria-labelledby="player-teams" hidden>Joined 14U Silver in January 2027.</div>
+  <div role="tabpanel" id="player-history" aria-labelledby="player-teams" hidden>Joined Boys 16 Armour Black in September 2026.</div>
   <div role="tabpanel" id="player-log" aria-labelledby="player-notes" hidden>No staff notes yet.</div>
 </div>`,
     source: [
@@ -285,44 +244,17 @@ window.referencePatterns = [
     id: "schedule-and-calendar",
     title: "Schedule",
     group: "Page patterns",
-    description: "Group events by date. Show time, title, athlete and location in the same order for each event.",
+    description: "Line up dates at the left. Show the event, check-in time, venue and athlete together.",
     rules: [
       ["Scope", "Keep the week and current athlete filter visible. Label unavailable activities in words."],
-      ["Rows", "Align times in the first column. Let details wrap on mobile without hiding the event action."],
+      ["Rows", "Use one 840 px maximum list with thin dividers. Keep the date and chevron visible as details wrap."],
     ],
     covers: [
       "Period navigation, labeled scope filters, and a readable agenda",
-      "Selected day and activity status are understandable without color",
+      "Date, athlete and count stay visible when filtering",
       "Stack date groups on phones while keeping time, location, context, and access to details",
     ],
-    preview: String.raw`
-<div class="demo-stack">
-  <div class="demo-row">
-    <h3 class="demo-title">March 8–14</h3>
-    <div class="demo-row">
-      <button type="button" class="btn btn--quiet" data-demo="The previous week would open.">Previous week</button>
-      <button type="button" class="btn btn--quiet" data-demo="The next week would open.">Next week</button>
-    </div>
-  </div>
-  <label class="field">Show activities for
-    <select id="activity-scope" class="input"><option>All athletes</option><option>Avery Lane</option><option>Jordan Lane</option></select>
-  </label>
-  <div class="panel demo-stack">
-    <h4>Saturday, March 14</h4>
-    <ul class="demo-list">
-      <li class="demo-row-item demo-row schedule-line">
-        <span class="activity-time">8:00 AM</span>
-        <div><strong>Spring Rally</strong><p class="muted">Avery Lane · Fieldhouse Court 3</p></div>
-        <button type="button" class="btn btn--quiet" data-demo="Spring Rally details would open.">View event</button>
-      </li>
-      <li class="demo-row-item demo-row schedule-line">
-        <span class="activity-time">10:00 AM</span>
-        <div><strong>Skills clinic</strong><p class="muted">Jordan Lane · North Gym</p></div>
-        <button type="button" class="btn btn--quiet" data-demo="Skills clinic details would open.">View clinic</button>
-      </li>
-    </ul>
-  </div>
-</div>`,
+    preview: connected.schedule,
     source: [
       { label: "Date and venue conventions", path: "docs/domain/product.md#setup-and-communication" },
       { label: "Responsive list conventions", path: "docs/domain/product.md#interaction-standards" },
@@ -342,33 +274,7 @@ window.referencePatterns = [
       "Unread appears in text alongside any visual indicator",
       "On a phone, the conversation has a clear way back to the inbox",
     ],
-    preview: String.raw`
-<div class="demo-grid">
-  <section class="panel demo-stack" aria-label="Message list example">
-    <h3 class="demo-title">Messages</h3>
-    <ul class="demo-list">
-      <li class="demo-row-item">
-        <span class="badge">Unread</span>
-        <button type="button" class="btn btn--quiet" data-demo="The arrival time conversation would open.">New arrival time</button>
-        <p class="muted">14U Silver · March 12</p>
-      </li>
-      <li class="demo-row-item">
-        <button type="button" class="btn btn--quiet" data-demo="The welcome conversation would open.">Welcome to spring season</button>
-        <p class="muted">Northside Volleyball · March 3</p>
-      </li>
-    </ul>
-  </section>
-  <section class="panel demo-stack" aria-label="Open conversation example">
-    <button type="button" class="btn btn--quiet" data-demo="The message list would open.">Back to messages</button>
-    <h3 class="demo-title">New arrival time</h3>
-    <p class="muted">Coach Morgan · March 12 at 4:10 PM</p>
-    <p>Please check in at Court 3 by 8:00 AM on Saturday.</p>
-    <label class="field">Reply <textarea class="input" rows="2"></textarea></label>
-    <div>
-      <button type="button" class="btn btn--primary" data-demo="This is a preview. No message was sent.">Send reply</button>
-    </div>
-  </section>
-</div>`,
+    preview: connected.inbox,
     source: [
       { label: "Staff message shell", path: "src/layouts/AppShellLayout.tsx" },
       { label: "Family message shell", path: "src/layouts/PortalShellLayout.tsx" },
@@ -393,11 +299,12 @@ window.referencePatterns = [
     preview: String.raw`
 <div class="demo-stack">
   <p class="muted">Step 2 of 4 · Athlete</p>
-  <h3 class="task-title">Who’s registering?</h3>
+  <h1 class="task-title">Who’s registering?</h1>
   <fieldset class="demo-inset">
     <legend>Choose an athlete</legend>
-    <label><input type="radio" name="reference-athlete" checked> Avery Lane</label>
-    <label><input type="radio" name="reference-athlete"> Jordan Lane</label>
+    <label><input type="radio" name="reference-athlete" checked> Jordan Carter</label>
+    <label><input type="radio" name="reference-athlete"> Benji Carter</label>
+    <label><input type="radio" name="reference-athlete"> Riley Carter</label>
   </fieldset>
   <div class="demo-heading">
     <span id="reference-contact">family@example.test</span>
@@ -410,7 +317,7 @@ window.referencePatterns = [
 </div>
 <dialog id="contact-dialog" class="demo-dialog" aria-labelledby="edit-contact-title">
   <form method="dialog" class="demo-stack">
-    <h3 id="edit-contact-title">Edit contact</h3>
+    <h2 id="edit-contact-title">Edit contact</h2>
     <label class="field">Email address (required)
       <input type="email" autocomplete="off" required class="input" value="family@example.test">
     </label>
@@ -441,10 +348,10 @@ window.referencePatterns = [
       "Confirmed completion includes a reference and a next step",
     ],
     preview: String.raw`
-<div class="demo-grid">
-  <section class="panel demo-stack" aria-label="Payment review example">
+<div class="wb-split">
+  <section class="demo-stack" aria-label="Payment review example">
     <p class="muted">Step 4 of 4</p>
-    <h3 class="task-title">Review your registration</h3>
+    <h1 class="task-title">Review your registration</h1>
     <dl class="demo-stack">
       <div class="demo-row"><dt>Athlete</dt><dd>Avery Lane</dd></div>
       <div class="demo-row"><dt>Clinic</dt><dd>March 14 · Spring skills clinic</dd></div>
@@ -457,7 +364,7 @@ window.referencePatterns = [
   </section>
   <section class="panel demo-stack" aria-label="Registration confirmation example">
     <div class="notice notice--success"><strong>Registration confirmed</strong></div>
-    <h3 class="demo-title">Spring skills clinic</h3>
+    <h2 class="demo-title">Spring skills clinic</h2>
     <p>Avery Lane · March 14 · North Gym</p>
     <p class="muted">Reference NS–1048 · $35.00 paid</p>
     <div>
@@ -486,7 +393,8 @@ window.referencePatterns = [
       "A parent can see Avery’s schedule with limited billing access. Hiding Avery entirely or showing another payer’s balance would misrepresent that access.",
     ],
     preview: String.raw`
-<div class="demo-grid">
+<h1>Payment recovery</h1>
+<div class="wb-states">
   <section class="panel demo-stack" aria-label="Payment pending example">
     <div class="notice notice--warn"><strong>We’re checking your payment</strong></div>
     <p>Keep reference NS–1048. Check the status before trying another payment.</p>
@@ -502,7 +410,7 @@ window.referencePatterns = [
     </div>
   </section>
   <section class="panel demo-stack" aria-label="Restricted payer access example">
-    <h3 class="demo-title">Avery’s billing</h3>
+    <h2 class="demo-title">Avery’s billing</h2>
     <p>Billing is available to the assigned payer. You can still view Avery’s team and schedule.</p>
     <div>
       <button type="button" class="btn btn--quiet" data-demo="Avery’s schedule would open.">View schedule</button>
@@ -531,38 +439,39 @@ window.referencePatterns = [
       "Confirmed read-only or denied access gets its own message; on phones keep the recovery action easy to reach",
     ],
     preview: String.raw`
-<div class="demo-grid">
+<h1>Page states</h1>
+<div class="wb-states">
   <section class="panel demo-stack" aria-label="Loading example">
     <p class="muted">Loading</p>
-    <h3 class="demo-title">Getting your teams…</h3>
+    <h2 class="demo-title">Getting your teams…</h2>
     <p>Keep the list frame and current filters visible while results load.</p>
   </section>
   <section class="panel demo-stack" aria-label="Empty list example">
     <p class="muted">Empty list</p>
-    <h3 class="demo-title">No teams yet</h3>
+    <h2 class="demo-title">No teams yet</h2>
     <p>Add the first team for this season.</p>
     <div><button type="button" class="btn btn--primary" data-demo="The add team form would open.">Add team</button></div>
   </section>
   <section class="panel demo-stack" aria-label="No matching results example">
     <p class="muted">Filtered results</p>
-    <h3 class="demo-title">No teams match</h3>
+    <h2 class="demo-title">No teams match</h2>
     <p>Try a different search or clear the current filters.</p>
     <div><button type="button" class="btn btn--outline" data-demo="The filters would be reset.">Clear filters</button></div>
   </section>
   <section class="panel demo-stack" aria-label="Retryable failure example">
     <p class="muted">Retryable error</p>
-    <h3 class="demo-title">Couldn’t load teams</h3>
+    <h2 class="demo-title">Couldn’t load teams</h2>
     <p>Your search and selected filters are still available.</p>
     <div><button type="button" class="btn btn--outline" data-demo="The same search would be retried.">Retry</button></div>
   </section>
   <section class="panel demo-stack" aria-label="Read-only example">
     <p class="muted">Read-only</p>
-    <h3 class="demo-title">You can view this roster</h3>
+    <h2 class="demo-title">You can view this roster</h2>
     <p>A team administrator can make changes.</p>
   </section>
   <section class="panel demo-stack" aria-label="Saving example">
     <p class="muted">Saving</p>
-    <h3 class="demo-title">Saving your changes…</h3>
+    <h2 class="demo-title">Saving your changes…</h2>
     <p>Your selections stay on screen while the save finishes.</p>
     <div><button type="button" class="btn btn--outline" disabled>Saving…</button></div>
   </section>

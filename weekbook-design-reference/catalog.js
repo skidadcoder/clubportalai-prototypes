@@ -5,7 +5,12 @@ const examples = document.getElementById('examples');
 const topic = document.getElementById('topic');
 const navigation = document.getElementById('catalog-nav');
 const index = document.querySelector('.index');
-const browse = index.querySelector('.browse');
+const browse = document.getElementById('all-topics');
+const layout = document.querySelector('.workspace');
+for (const el of document.querySelectorAll('[data-icon]')) {
+  el.insertAdjacentHTML('afterbegin', connected.icon(el.dataset.icon));
+}
+const isPage = entry => ['Page patterns', 'Workflows'].includes(entry?.group);
 const search = document.getElementById('find-pattern');
 const searchState = document.getElementById('search-state');
 const main = document.getElementById('main');
@@ -125,15 +130,17 @@ const groups = ['Start here', 'Actions', 'Inputs', 'Navigation', 'Content', 'Ove
 const destinations = [ ...basics, ...entries ];
 const menu = groups.map(group => {
   const heading = element('h2', '', group);
-  navigation.append(heading);
+  const section = element('div','topic-group');
+  navigation.append(section);
+  section.append(heading);
   const items = destinations.filter(item => (item.group ?? 'Start here') === group).map(item => {
     const anchor = link('#' + item.id, item.title);
     const sources = (item.source || []).flatMap(source => [source.label, source.path.split('/').at(-1)]);
     const text = [item.title, group, item.description, ...item.covers, ...sources].join(' ').toLowerCase();
-    navigation.append(anchor);
+    section.append(anchor);
     return { anchor, text, id: item.id };
   });
-  return { heading, items };
+  return { section, heading, items };
 });
 const resetSearch = element('button', 'btn btn--quiet', 'Clear search');
 resetSearch.type = 'button';
@@ -142,13 +149,13 @@ navigation.append(noResults, resetSearch);
 function filterNavigation() {
   const words = search.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
   let count = 0;
-  for (const { heading, items } of menu) {
+  for (const { section, items } of menu) {
     let matches = 0;
     for (const { anchor, text } of items) {
       anchor.hidden = !words.every(word => text.includes(word));
       if (!anchor.hidden) matches++;
     }
-    heading.hidden = !matches;
+    section.hidden = !matches;
     count += matches;
   }
   noResults.hidden = count > 0;
@@ -156,12 +163,45 @@ function filterNavigation() {
   searchState.textContent = words.length ? count + ' matching topics' : '';
 }
 
-function toggleIndex(open) {
-  index.classList.toggle('open', open);
-  browse.setAttribute('aria-expanded', String(open));
-  browse.textContent = open ? 'Close' : 'Browse';
+function inlineIndex() {
+  return layout.classList.contains('page-mode') || narrow.matches;
 }
-browse.addEventListener('click', () => toggleIndex(!index.classList.contains('open')));
+function toggleIndex(open) {
+  const expanded = open && inlineIndex();
+  if (expanded !== index.classList.contains('open')) {
+    const pages = menu.filter(group => ['Page patterns','Workflows'].includes(group.heading.textContent));
+    const last = expanded ? menu[0] : menu.find(group => group.heading.textContent === 'Feedback');
+    last.section.after(...pages.map(group => group.section));
+  }
+  index.classList.toggle('open', expanded);
+  browse.setAttribute('aria-expanded', String(open || !inlineIndex()));
+}
+function closeIndex() {
+  clearSearch();
+  toggleIndex(false);
+  browse.focus();
+}
+function showIndex() {
+  toggleIndex(true);
+  search.focus();
+  search.select();
+  navigation.scrollTop = 0;
+}
+narrow.addEventListener('change', () => toggleIndex(index.contains(document.activeElement)));
+browse.addEventListener('click', () => index.classList.contains('open') ? closeIndex() : showIndex());
+index.querySelector('.browse').addEventListener('click', closeIndex);
+index.addEventListener('keydown', event => {
+  if (event.key === 'Escape') {
+    event.preventDefault();
+    closeIndex();
+  }
+});
+document.addEventListener('keydown', event => {
+  if (event.key !== '/' || event.ctrlKey || event.metaKey || event.altKey ||
+      event.target.closest('input, textarea, select, dialog, [contenteditable]')) return;
+  event.preventDefault();
+  showIndex();
+});
 search.addEventListener('input', () => {
   filterNavigation();
   toggleIndex(true);
@@ -176,22 +216,20 @@ resetSearch.addEventListener('click', () => {
   search.focus();
 });
 search.addEventListener('keydown', event => {
-  const first = navigation.querySelector('a:not([hidden])');
+  const first = navigation.querySelector('.topic-group:not([hidden]) a:not([hidden])');
   if (event.key === 'Enter' && first) first.click();
   if (event.key === 'ArrowDown' && first) {
     event.preventDefault();
     toggleIndex(true);
     first.focus();
   }
-  if (event.key === 'Escape') {
-    clearSearch();
-    toggleIndex(false);
-  }
 });
 
 function renderEntry(entry) {
   const article = element('article', 'entry');
   article.id = entry.id;
+  const page = isPage(entry);
+  if (page) article.classList.add('page-example');
   const header = element('header');
   header.append(element('h1', '', entry.title), element('p', 'lede', entry.description));
   const bar = element('div', 'entry-bar');
@@ -209,11 +247,11 @@ function renderEntry(entry) {
   toggle.setAttribute('aria-controls', code.id);
   toggle.setAttribute('aria-expanded', 'false');
   toggle.addEventListener('click', () => {
-    preview.hidden = !preview.hidden;
-    code.hidden = !preview.hidden;
-    toggle.setAttribute('aria-expanded', String(preview.hidden));
-    title.textContent = preview.hidden ? 'Example HTML' : 'Preview';
-    toggle.textContent = preview.hidden ? 'View preview' : 'View HTML';
+    if (!page) preview.hidden = !preview.hidden;
+    code.hidden = !code.hidden;
+    toggle.setAttribute('aria-expanded', String(!code.hidden));
+    if (!page) title.textContent = code.hidden ? 'Preview' : 'Example HTML';
+    toggle.textContent = code.hidden ? 'View HTML' : page ? 'Hide HTML' : 'View preview';
   });
   copyButton.addEventListener('click', () => copy(code.textContent, 'Example HTML copied.'));
   tools.append(toggle, copyButton);
@@ -231,27 +269,39 @@ function renderEntry(entry) {
   sources.append(element('summary', '', 'Implementation and app sources'));
   const common = element('div', 'source-list');
   common.append(link('styles.css', 'Shared CSS'), link('catalog.js', 'Preview behavior'));
+  if (page) common.append(link('connected.js', 'Connected pages'), link('patterns.js', 'Page patterns'), link('../weekbook-connected/', 'Original Connected'));
   if (entry.id === 'segmented-switch') common.append(link('controls.js', 'Switch examples'));
   if (preview.querySelector('.action-menu')) common.append(link('action-menu.js', 'Menu behavior'));
   const app = element('div', 'source-list');
   for (const source of entry.source) app.append(link(repository + source.path, source.label));
   sources.append(element('p', 'muted', 'Copy the preview HTML with its shared styles. The app links point to existing React components and behavior.'), common, app);
-  article.append(header, bar, preview, code, rules, sources);
+  if (page) {
+    title.textContent = entry.title + ' · Design notes';
+    const pages = element('nav', 'page-links');
+    pages.setAttribute('aria-label', 'All page examples');
+    for (const item of entries.filter(isPage)) {
+      const anchor = link('#' + item.id, item.title);
+      if (entry === item) anchor.setAttribute('aria-current','page');
+      pages.append(anchor);
+    }
+    article.append(preview, bar, element('p','lede',entry.description), code, rules, sources, pages);
+  } else article.append(header, bar, preview, code, rules, sources);
   topic.replaceChildren(article);
   wirePreview(preview);
 }
 
 function openTopic() {
-  const key = location.hash.slice(1);
+  const key = location.hash.slice(1).split('?')[0];
   if (key === 'main') return;
   const legacy = menu.find(group => 'group-' + group.heading.textContent.toLowerCase().replaceAll(' ', '-') === key);
-  const id = key === 'catalog' ? 'buttons' : legacy?.items[0]?.id || key || 'foundations';
+  const id = key === 'catalog' ? 'buttons' : legacy?.items[0]?.id || key || 'dashboard-priority';
   const entry = entries.find(item => item.id === id);
   const subheading = ['decisions', 'typography', 'color', 'spacing'].includes(id) && document.getElementById(id);
   if (!entry && topic.contains(document.getElementById(id))) return;
   const active = entry ? entry.id : id === 'examples' || id === 'decisions' ? id : 'foundations';
-  const section = entry ? (['Page patterns', 'Workflows'].includes(entry.group) ? 'staff-workspace' : 'buttons') :
+  const section = entry ? (isPage(entry) ? 'dashboard-priority' : 'buttons') :
     (id === 'examples' ? 'examples' : 'foundations');
+  layout.classList.toggle('page-mode', isPage(entry));
   foundations.hidden = !!entry || id === 'examples';
   examples.hidden = id !== 'examples';
   if (entry) renderEntry(entry);
@@ -265,7 +315,7 @@ function openTopic() {
   document.title = (entry?.title || (id === 'examples' ? 'Weekbook screens' : 'Foundations')) + ' · ClubPortalAI design reference';
   clearSearch();
   toggleIndex(false);
-  if (!narrow.matches) {
+  if (!inlineIndex()) {
     const selected = navigation.querySelector('[aria-current]');
     if (selected) {
       const top = selected.getBoundingClientRect().top - navigation.getBoundingClientRect().top;
@@ -284,7 +334,7 @@ window.addEventListener('load', () => {
 });
 navigation.addEventListener('click', event => {
   const anchor = event.target.closest('a');
-  if (anchor?.hash === location.hash) {
+  if (anchor && anchor.hash === (location.hash || '#dashboard-priority')) {
     event.preventDefault();
     clearSearch();
     toggleIndex(false);
@@ -425,6 +475,7 @@ function wireTeamExample(example) {
 }
 
 function wirePreview(preview) {
+  if (preview.closest('.page-example')) connected.wire(preview);
   preview.querySelectorAll('[aria-haspopup="menu"][popovertarget]').forEach(wireActionMenu);
   const teamExample = preview.querySelector('.team-example');
   if (teamExample) wireTeamExample(teamExample);
@@ -509,12 +560,6 @@ function wirePreview(preview) {
       if (contact.returnValue === 'save') current.textContent = email.value;
       contact.returnValue = '';
       email.value = current.textContent;
-    });
-  }
-  const schedule = preview.querySelector('#activity-scope');
-  if (schedule) {
-    schedule.addEventListener('change', () => {
-      for (const line of preview.querySelectorAll('.schedule-line')) line.hidden = schedule.selectedIndex !== 0 && !line.textContent.includes(schedule.value);
     });
   }
   const clearFile = preview.querySelector('[data-clear-file]');
