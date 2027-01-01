@@ -58,7 +58,7 @@ async function copy(text, confirmation) {
 const colorRoles = [
   ['paper', 'Page'], ['card', 'Panel'], ['ink', 'Text'], ['muted', 'Supporting text'],
   ['featured', 'Featured panel'], ['orange', 'Primary action'], ['orange-ink', 'On orange'],
-  ['action', 'Links and default focus'], ['field-focus', 'Text field focus'], ['field-focus-bg', 'Focused field fill'],
+  ['action', 'Links and action focus'], ['field-focus', 'Input focus'], ['field-focus-bg', 'Focused input fill'],
   ['line', 'Divider'], ['trim', 'Control border'],
   ['segment-track', 'Segmented track'], ['segment-fill', 'Selected segment']
 ];
@@ -117,7 +117,7 @@ summarySwitch.addEventListener('change', updateSummary);
 updateSummary();
 
 const basics = [
-  { id: 'foundations', title: 'Foundations', covers: ['Typography fonts page size color spacing radius focus width CSS variables system light dark mode theme appearance contrast'] },
+  { id: 'foundations', title: 'Foundations', covers: ['Typography fonts page size color spacing radius input focus width CSS variables system light dark mode theme appearance contrast'] },
   { id: 'decisions', title: 'Choosing a pattern', covers: ['Usage rules'] },
   { id: 'examples', title: 'Weekbook screens', covers: ['Connected Registration annotations screenshots'] }
 ];
@@ -220,7 +220,9 @@ function renderEntry(entry) {
   bar.append(title, tools);
 
   const rules = element('dl', 'specs');
-  for (const [label, instruction] of entry.rules) {
+  const inputFocus = ['Input focus', 'Use one 3 px soft orange outline (#C77949) with a −1 px offset. Tint the focused control #FFF7F1 in light mode and #322A29 in dark mode.'];
+  const instructions = entry.group === 'Inputs' ? [...entry.rules, inputFocus] : entry.rules;
+  for (const [label, instruction] of instructions) {
     const row = element('div');
     row.append(element('dt', '', label), element('dd', '', instruction));
     rules.append(row);

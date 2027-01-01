@@ -99,7 +99,7 @@ button, summary, select { cursor: pointer; }
 button:disabled, input:disabled, select:disabled { cursor: not-allowed; }
 button:disabled { opacity: .55; }
 /* Overlap the 1 px border so focus draws a single line without resizing the control. */
-:focus-visible, .view-switch label:has(:focus-visible) {
+:focus-visible {
   outline: var(--focus-width) solid var(--action);
   outline-offset: var(--focus-offset);
 }
@@ -120,16 +120,7 @@ summary + * { margin-top: 8px; }
   padding: 10px 12px; border: 1px solid var(--trim); border-radius: var(--radius-control);
   background: var(--card); font: 400 var(--type-body)/var(--leading-body) var(--body);
 }
-.input:where(textarea, input:not([type]), input[type=text], input[type=search], input[type=email],
-  input[type=number], input[type=tel], input[type=url], input[type=password]):focus {
-  outline: var(--focus-width) solid var(--field-focus);
-  outline-offset: var(--focus-offset);
-  background-color: var(--field-focus-bg);
-}
-.input[readonly] { background: var(--paper); }
 .input::placeholder { color: var(--muted); opacity: 1; }
-.input[aria-invalid="true"] { border-color: var(--danger); }
-.input[aria-invalid="true"]:focus { outline-color: var(--danger); background-color: var(--card); }
 .input:disabled { color: var(--muted); background: var(--line); }
 textarea { resize: vertical; }
 .btn {
@@ -143,7 +134,7 @@ textarea { resize: vertical; }
 .btn--danger { background: var(--danger); color: var(--card); border-color: transparent; }
 .btn--danger-outline { border-color: var(--danger); color: var(--danger); }
 .btn--icon { width: var(--control-height); padding: 0; }
-.btn:not(:disabled, :focus-visible):hover { box-shadow: inset 0 0 0 1px currentColor; }
+.btn:not(:disabled, :focus-visible, :where([aria-pressed]):focus):hover { box-shadow: inset 0 0 0 1px currentColor; }
 .btn--quiet:not(:disabled):hover { box-shadow: none; text-decoration: underline; text-underline-offset: 3px; }
 .btn[aria-pressed="true"], .btn[aria-current="page"] { background: var(--warm); color: var(--action); border-color: var(--action); }
 .btn[aria-pressed="true"]::before { content: '✓'; }
@@ -162,7 +153,7 @@ textarea { resize: vertical; }
   border: 0; border-radius: var(--radius-control); background: transparent;
   color: var(--muted); font: 400 var(--type-body)/var(--leading-body) var(--body);
 }
-.view-switch :is([role=tab][aria-selected=true], label:has(:checked)) {
+.view-switch :is([aria-selected=true], label:has(:checked)) {
   background: var(--segment-fill); color: var(--ink); font-weight: 600;
   box-shadow: 0 1px 3px #20212521, 0 0 0 1px #2021250d;
 }
@@ -170,9 +161,9 @@ textarea { resize: vertical; }
   content: ""; width: 14px; height: 8px; flex: none;
   border-left: 2px solid; border-bottom: 2px solid; transform: translateY(-2px) rotate(-45deg);
 }
-.view-switch :is([aria-selected=false]:enabled, label:not(:has(:checked))):hover { color: var(--ink); background: var(--line); }
-.view-switch :is([role=tab]:focus-visible, label:has(:focus-visible)) {
-  position: relative; z-index: 1; box-shadow: none;
+.view-switch :where([aria-selected=false]:enabled, label:not(:has(:checked))):hover { color: var(--ink); background: var(--line); }
+.view-switch :is([role=tab]:focus, label:has(:focus)) {
+  position: relative; z-index: 1;
 }
 @media (forced-colors: active) {
   .view-switch { border-color: ButtonText; }
@@ -219,6 +210,26 @@ textarea { resize: vertical; }
   .switch:disabled::before { background: GrayText; }
 }
 
+/* Use the whole target for focus so the checkmark, thumb or track stays visible. */
+label:has(> input:is([type=checkbox], [type=radio]):not(.sr-only)) {
+  padding-inline: var(--space-2); margin-inline: calc(-1 * var(--space-2));
+  border-radius: var(--radius-control);
+}
+.range-control { display: grid; padding-inline: var(--space-2); border-radius: var(--radius-control); }
+.range-control > input { min-width: 0; min-height: var(--control-height); margin: 0; }
+.input:focus, .range-control:focus-within, .btn[aria-pressed]:focus, .view-switch [role=tab]:focus,
+label:has(> input:is([type=checkbox], [type=radio]):focus) {
+  outline: var(--focus-width) solid var(--field-focus);
+  outline-offset: var(--focus-offset);
+  background-color: var(--field-focus-bg);
+  box-shadow: none;
+}
+.range-control:focus-within > input:focus,
+label:has(> input:focus) > input:is([type=checkbox], [type=radio]):focus { outline: none; }
+.input[readonly] { background: var(--paper); }
+.input[aria-invalid="true"] { border-color: var(--danger); }
+.input[aria-invalid="true"]:focus { outline-color: var(--danger); background-color: var(--card); }
+
 /* Reference navigation */
 .masthead { background: var(--mast); color: var(--on-dark); border-bottom: 2px solid var(--orange); }
 .masthead-inner { display: flex; min-height: 82px; align-items: center; gap: 24px; justify-content: space-between; }
@@ -227,7 +238,7 @@ textarea { resize: vertical; }
 .masthead a { color: inherit; text-decoration: none; }
 .masthead :focus-visible, .panel--featured :focus-visible, pre:focus-visible { outline-color: var(--orange); }
 /* Keep the edge visible against an orange fill in both themes. */
-.btn--primary:focus-visible, .switch:checked:focus-visible { outline-color: var(--ink); }
+.btn--primary:focus-visible { outline-color: var(--ink); }
 .panel--featured .btn--primary:focus-visible { outline-color: var(--on-dark); }
 .brand { font: 600 28px/1.1 var(--display); }
 .brand span { margin-left: 12px; padding-left: 16px; border-left: 1px solid var(--trim); font: 400 16px/1.5 var(--body); vertical-align: 2px; }

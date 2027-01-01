@@ -184,7 +184,7 @@ window.referenceControls = [
     description: "Put a visible label above every field. Place help or an error directly below it.",
     rules: [
       ["Dimensions", "Use a 46 px minimum height, 8 px corners and 12 px horizontal padding. Leave 8 px between label, input and hint."],
-      ["Focus", "Use one 3 px soft orange outline (#C77949) with a −1 px offset. Tint editable fields #FFF7F1 in light mode and #322A29 in dark mode. Keep the read-only fill unchanged and invalid fields outlined in red."],
+      ["Field states", "Keep read-only fills unchanged. Use a red outline for an invalid field. Skip disabled fields when tabbing."],
       ["Validation", "Mark required fields. Preserve entered values, summarize errors above the form and focus the first blocking field."],
       ["Read-only", "Allow selection and copying. Disable a field only when the choice is unavailable."],
     ],
@@ -236,6 +236,7 @@ window.referenceControls = [
     description: "Use checkboxes for independent form choices and radio buttons for one choice within a group.",
     rules: [
       ["Selection", "Use a 20 px control in a labeled row at least 46 px tall. Show a mixed state when only part of a group is selected."],
+      ["Focus target", "Highlight the whole checkbox or radio label, the slider area or the individual filter button. Keep the current value visible."],
       ["Filters", "Use separate pressed buttons when people can combine filters. Use a segmented switch to show one view at a time."],
       ["Range", "Show the current numeric value and its unit beside the slider."],
     ],
@@ -264,7 +265,9 @@ window.referenceControls = [
   </div>
   <div class="field">
     <label for="controls-radius">Search radius · <output for="controls-radius">25</output> miles</label>
-    <input type="range" id="controls-radius" min="5" max="50" step="5" value="25">
+    <div class="range-control">
+      <input type="range" id="controls-radius" min="5" max="50" step="5" value="25">
+    </div>
   </div>
 </div>`,
     source: [
@@ -285,7 +288,7 @@ window.referenceControls = [
       ["Track", "Use the segmented track color (#EBEBE8 in light mode, #151619 in dark mode) with a 1 px border, 14 px corners, 4 px padding and 4 px between options."],
       ["Options", "Use equal widths, 48 px height, 8 px corners and 16 px Barlow. Mark the selection with a checkmark, 600 weight and a raised surface (#FFFFFF in light mode, #373940 in dark mode). Use 400 for the other labels."],
       ["More options", "Add one tab and matching panel per view. Always keep one selected. If the longest label and checkmark cannot fit on one line, use a labeled select."],
-      ["Keyboard", "Tab enters at the selected option. Left and Right switch views. Home and End select the first and last options."],
+      ["Keyboard", "Tab highlights the selected option. Keep its checkmark visible. Left and Right switch views. Home and End select the first and last options."],
     ],
     covers: ["Segmented controls", "Segmented buttons", "View switcher", "Toggle group", "Billing", "Statement", "Transactions", "Two options", "Multiple options", "Schedule", "Day week month"],
     preview: `<div class="demo-grid view-examples">
@@ -316,7 +319,7 @@ ${viewSwitch('schedule', 'Schedule view', [
     rules: [
       ["Size", "Use a 44 × 24 px track with fully rounded ends and a 20 px thumb. Make the entire label row clickable and at least 46 px tall."],
       ["State", "Move the thumb to the right and use #FF9655 when on. Use the muted color when off (#62636A in light mode, #B8BAC2 in dark mode). Keep the label fixed and show On or Off."],
-      ["Keyboard", "Tab to focus and press Space to switch. Use the shared 3 px outline with a −1 px offset so it covers the track border."],
+      ["Keyboard", "Tab highlights the whole label row. Keep the track color and thumb position unchanged until Space switches the setting."],
       ["Commitment", "Use a checkbox for consent submitted with a form. For payment authorization, show a separate review and confirmation."],
     ],
     covers: ["Billing","Switch","Immediate preference","On off","Disabled switch","Paid charges","Keyboard focus"],
@@ -354,10 +357,10 @@ ${viewSwitch('schedule', 'Schedule view', [
     group: "Inputs",
     description: "Use a select for a short, fixed set. Use a searchable picker when users need to find an item by name.",
     rules: [
-      ["Value", "Display the current choice. Name the reason for a disabled option."],
+      ["Value", "Display the current choice. Name the reason for a disabled option. Highlight the focused field and let the browser style the open list."],
       ["Commands", "Filter available actions as the user types and show a clear message for zero matches."],
     ],
-    covers: ["Select", "Placeholder option", "Disabled option", "Datalist autocomplete", "Command search", "Commands menu"],
+    covers: ["Select", "Dropdown", "Placeholder option", "Disabled option", "Datalist autocomplete", "Command search", "Commands menu"],
     preview: String.raw`
 <div class="demo-stack">
   <div class="demo-grid">
@@ -408,6 +411,7 @@ ${viewSwitch('schedule', 'Schedule view', [
     description: "Keep date and time together. Include the time zone in the label when people may be in different locations.",
     rules: [
       ["Day selection", "Keep the displayed date and chosen day synchronized. Explain why a date is unavailable."],
+      ["Pickers", "Highlight the date or time field as a whole. Let the device style the native picker."],
       ["Mobile", "Stack the fields and keep their labels visible. Use a native date or time input for direct entry."],
     ],
     covers: ["Date picker","Time picker","Calendar","Day","Unavailable dates"],
