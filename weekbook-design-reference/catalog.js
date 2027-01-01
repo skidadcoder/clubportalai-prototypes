@@ -58,7 +58,7 @@ async function copy(text, confirmation) {
 const colorRoles = [
   ['paper', 'Page'], ['card', 'Panel'], ['ink', 'Text'], ['muted', 'Supporting text'],
   ['featured', 'Featured panel'], ['orange', 'Primary action'], ['orange-ink', 'On orange'],
-  ['rust', 'Text action'], ['line', 'Divider'], ['focus', 'Focus']
+  ['rust', 'Text action'], ['line', 'Divider'], ['segment-track', 'Segmented switch'], ['focus', 'Focus']
 ];
 const theme = getComputedStyle(document.documentElement);
 for (const [name, label] of colorRoles) {
@@ -94,6 +94,8 @@ document.getElementById('copy-tokens').addEventListener('click', () => {
   }
   copy(rules.join('\n\n'), 'CSS variables copied for desktop and mobile.');
 });
+const billingViews = document.getElementById('billing-views');
+billingViews.innerHTML = billingViewSwitch('summary-billing');
 const summarySwitch = document.querySelector('.sample-billing .switch');
 function updateSummary() {
   document.getElementById('summary-state').textContent = summarySwitch.checked ? '2 charges' : '1 charge';
@@ -214,6 +216,7 @@ function renderEntry(entry) {
   sources.append(element('summary', '', 'Implementation and app sources'));
   const common = element('div', 'source-list');
   common.append(link('styles.css', 'Shared CSS'), link('catalog.js', 'Preview behavior'));
+  if (entry.id === 'segmented-switch') common.append(link('controls.js', 'Switch examples'));
   const app = element('div', 'source-list');
   for (const source of entry.source) app.append(link(repository + source.path, source.label));
   sources.append(element('p', 'muted', 'Copy the preview HTML with its shared styles. The app links point to existing React components and behavior.'), common, app);
@@ -360,6 +363,11 @@ function wireDirectory(list) {
 }
 
 function wirePreview(preview) {
+  if (preview.querySelector('.view-switch')) {
+    const active = billingViews.querySelector('[aria-selected="true"]');
+    const matchingTab = preview.querySelector('#' + active.id.replace('summary-', ''));
+    if (matchingTab) setActiveTab(matchingTab);
+  }
   const paidSwitch = preview.querySelector('[data-billing-display]');
   if (paidSwitch) {
     paidSwitch.checked = summarySwitch.checked;
@@ -452,7 +460,7 @@ function wirePreview(preview) {
   });
 }
 
-function selectTab(tab) {
+function setActiveTab(tab) {
   const tablist = tab.closest('[role="tablist"]');
   if (!tablist) return;
   for (const item of tablist.querySelectorAll('[data-tab]')) {
@@ -464,7 +472,13 @@ function selectTab(tab) {
   }
 }
 
-topic.addEventListener('click', event => {
+function selectTab(tab) {
+  setActiveTab(tab);
+  const summary = document.getElementById('summary-' + tab.id);
+  if (summary) setActiveTab(summary);
+}
+
+main.addEventListener('click', event => {
   const control = event.target.closest('[data-dialog], [data-demo], [data-toggle], [data-tab]');
   if (!control) return;
   if (control.dataset.dialog) document.getElementById(control.dataset.dialog)?.showModal();
@@ -475,7 +489,7 @@ topic.addEventListener('click', event => {
     showMessage(control.dataset.demo);
   }
 });
-topic.addEventListener('keydown', event => {
+main.addEventListener('keydown', event => {
   const tab = event.target.closest('[role="tab"][data-tab]');
   if (!tab || !['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(event.key)) return;
   const tablist = tab.closest('[role="tablist"]');

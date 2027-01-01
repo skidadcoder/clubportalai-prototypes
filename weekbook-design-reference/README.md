@@ -5,7 +5,7 @@
 ## Building from a pattern
 
 1. Start with [Foundations](https://skidadcoder.github.io/clubportalai-prototypes/weekbook-design-reference/#foundations). Use its CSS variables for sizing, color, spacing and focus. The Connected and Registration measurements under Screens document the original prototypes.
-2. Use one primary action per task. For immediate reversible preferences, use [Switch](https://skidadcoder.github.io/clubportalai-prototypes/weekbook-design-reference/#billing-switch). Use a checkbox for a choice submitted with a form.
+2. Use one primary action per task. Use the [segmented switch](https://skidadcoder.github.io/clubportalai-prototypes/weekbook-design-reference/#segmented-switch) to change views inside a section. Use [tabs](https://skidadcoder.github.io/clubportalai-prototypes/weekbook-design-reference/#tabs) for the main sections of a record. Use an [on/off switch](https://skidadcoder.github.io/clubportalai-prototypes/weekbook-design-reference/#billing-switch) for one reversible setting and a checkbox for a choice submitted with a form.
 3. Keep a simple filter inline. Use a centered dialog for several filters, a short edit or a short review. Use a full page for a record or multi-step workflow. Apply the same choices on phones.
 4. Open a control or pattern for its example, rules and source links. Copy HTML copies the sample markup. See [styles.css](styles.css) for presentation and [catalog.js](catalog.js) for local preview behavior. Use the existing React components in the app and follow the owning Issue and app contracts for actual behavior.
 

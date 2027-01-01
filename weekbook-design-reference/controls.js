@@ -1,3 +1,30 @@
+// Use stable, distinct IDs for each instance, including the Foundations sample.
+function viewSwitch(id, label, views) {
+  const tabs = views.map(([key, name], index) => {
+    const panel = id + '-' + key;
+    return `    <button type="button" role="tab" id="${panel}-tab" aria-selected="${index === 0}" aria-controls="${panel}" data-tab="${panel}"${index ? ' tabindex="-1"' : ''}>${name}</button>`;
+  });
+  const panels = views.map(([key, , detail, value], index) => {
+    const panel = id + '-' + key;
+    return `  <div role="tabpanel" id="${panel}" aria-labelledby="${panel}-tab" tabindex="0"${index ? ' hidden' : ''}>
+    <span>${detail}</span><strong>${value}</strong>
+  </div>`;
+  });
+  return `<div class="view-example">
+  <div class="view-switch" role="tablist" aria-label="${label}">
+${tabs.join('\n')}
+  </div>
+${panels.join('\n')}
+</div>`;
+}
+
+function billingViewSwitch(id) {
+  return viewSwitch(id, 'Billing view', [
+    ['statement', 'Statement', 'Season tuition', '$260.00 due'],
+    ['transactions', 'Transactions', 'Skills clinic payment', '$35.00 paid'],
+  ]);
+}
+
 window.referenceControls = [
   {
     id: "buttons",
@@ -129,10 +156,10 @@ window.referenceControls = [
     description: "Use checkboxes for independent form choices and radio buttons for one choice within a group.",
     rules: [
       ["Selection", "Use a 20 px control in a labeled row at least 46 px tall. Show a mixed state when only part of a group is selected."],
-      ["Views", "Use pressed buttons for filters that can be combined. Use a switch for one immediate, reversible setting."],
+      ["Filters", "Use separate pressed buttons when people can combine filters. Use a segmented switch to show one view at a time."],
       ["Range", "Show the current numeric value and its unit beside the slider."],
     ],
-    covers: ["Checkbox","Radio group","Mixed","Toggle group","Slider","Multiple selection","Segmented controls"],
+    covers: ["Checkbox","Radio group","Mixed","Toggle group","Slider","Multiple selection"],
     preview: String.raw`
 <div class="demo-stack">
   <div class="demo-grid">
@@ -169,10 +196,43 @@ window.referenceControls = [
     ]
   },
   {
-    id: "billing-switch",
-    title: "Switch",
+    id: "segmented-switch",
+    title: "Segmented switch",
     group: "Inputs",
-    description: "Use a switch for an immediate, reversible setting. Show or hide the paid clinic charge below.",
+    description: "Choose one view at a time. Only the content below the switch changes.",
+    rules: [
+      ["When to use", "Switch between two or more views inside a section. Use underlined tabs for the main sections of a record. Use an on/off switch for one setting."],
+      ["Track", "Use a light gray track (#EBEBE8) with a 1 px border, 14 px corners, 4 px padding and 4 px between options."],
+      ["Options", "Use equal widths, 48 px height, 8 px corners and 16 px Barlow. The selected option has a white background, a checkmark and 600 weight. Use 400 for the others."],
+      ["More options", "Add one tab and matching panel per view. Always keep one selected. If the longest label and checkmark cannot fit on one line, use a labeled select."],
+      ["Keyboard", "Tab enters at the selected option. Left and Right switch views. Home and End select the first and last options."],
+    ],
+    covers: ["Segmented controls", "Segmented buttons", "View switcher", "Toggle group", "Billing", "Statement", "Transactions", "Two options", "Multiple options", "Schedule", "Day week month"],
+    preview: `<div class="demo-grid view-examples">
+  <section class="demo-stack">
+    <h3>Billing</h3>
+${billingViewSwitch('billing').replace(/^/gm, '    ')}
+  </section>
+  <section class="demo-stack">
+    <h3>Schedule</h3>
+${viewSwitch('schedule', 'Schedule view', [
+  ['day', 'Day', 'Thursday, March 12', '1 practice'],
+  ['week', 'Week', 'March 8–14', '3 events'],
+  ['month', 'Month', 'March', '12 events'],
+]).replace(/^/gm, '    ')}
+  </section>
+</div>`,
+    source: [
+      { label: "Player billing views", path: "src/pages/org/PlayerBillingStatement.tsx" },
+      { label: "Billing styles", path: "src/components/finance/player-billing.css" },
+      { label: "App Tabs component", path: "src/components/ui/tabs.tsx" },
+    ]
+  },
+  {
+    id: "billing-switch",
+    title: "On/off switch",
+    group: "Inputs",
+    description: "Turn one reversible setting on or off immediately. Try showing or hiding the paid clinic charge below.",
     rules: [
       ["Size", "Use a 44 × 24 px track with fully rounded ends and a 20 px thumb. Make the entire label row clickable and at least 46 px tall."],
       ["State", "Move the thumb to the right and use #FF9655 when on. Use #62636A when off. Keep the label fixed and show On or Off."],
@@ -418,7 +478,7 @@ window.referenceControls = [
     id: "tabs",
     title: "Tabs",
     group: "Navigation",
-    description: "Use tabs for related views of the same record. Use a link when moving to a new destination.",
+    description: "Use underlined tabs for the main sections of a record. Use a segmented switch for views inside one section.",
     rules: [
       ["Active tab", "Use a 3 px rust underline. Keep the selected text visible when the tab list scrolls."],
       ["Keyboard", "Use Left and Right to change tabs. Home and End select the first and last available tabs."],
@@ -439,8 +499,6 @@ window.referenceControls = [
 </div>`,
     source: [
       { label: "Tabs", path: "src/components/ui/tabs.tsx" },
-      { label: "Toggle group for view controls", path: "src/components/ui/toggle-group.tsx" },
-      { label: "Breadcrumb", path: "src/components/ui/breadcrumb.tsx" }
     ]
   },
   {

@@ -46,19 +46,27 @@
         </div>
         <p class="lede">Shared defaults for staff, family and public screens.</p>
         <div class="specimen">
-          <div>
-            <h2>Switch</h2>
-            <p class="muted">44 × 24 px track · 46 px minimum row</p>
-          </div>
-          <div class="sample-billing">
-            <label class="setting">
-              <span id="paid-summary-label">Show paid charges</span>
-              <input class="switch" type="checkbox" role="switch" aria-labelledby="paid-summary-label" checked>
-              <span class="switch-state" aria-hidden="true"><span>Off</span><span>On</span></span>
-            </label>
-            <small id="summary-state" class="caption" role="status"></small>
-          </div>
-          <a class="btn btn--primary" href="#billing-switch">View billing example <span aria-hidden="true">→</span></a>
+          <section>
+            <div>
+              <h2><a href="#segmented-switch">Segmented switch <span aria-hidden="true">→</span></a></h2>
+              <p class="muted">Choose one of two or more views.</p>
+            </div>
+            <div id="billing-views"></div>
+          </section>
+          <section>
+            <div>
+              <h2><a href="#billing-switch">On/off switch <span aria-hidden="true">→</span></a></h2>
+              <p class="muted">Change one reversible setting.</p>
+            </div>
+            <div class="sample-billing">
+              <label class="setting">
+                <span id="paid-summary-label">Show paid charges</span>
+                <input class="switch" type="checkbox" role="switch" aria-labelledby="paid-summary-label" checked>
+                <span class="switch-state" aria-hidden="true"><span>Off</span><span>On</span></span>
+              </label>
+              <small id="summary-state" class="caption" role="status"></small>
+            </div>
+          </section>
         </div>
         <div class="token-columns">
           <section id="typography" class="rule-section">
@@ -97,7 +105,8 @@
         <section class="rule-section" id="decisions">
           <h2>Choosing a pattern</h2>
           <dl class="specs">
-            <div><dt><a href="#billing-switch">Switch</a></dt><dd>Change one reversible setting immediately. Use a <a href="#choices">checkbox</a> for a choice submitted with a form.</dd></div>
+            <div><dt><a href="#segmented-switch">Segmented switch</a></dt><dd>Switch views inside a section, such as Statement and Transactions in Billing. Use <a href="#tabs">underlined tabs</a> for the main sections of a record.</dd></div>
+            <div><dt><a href="#billing-switch">On/off switch</a></dt><dd>Change one reversible setting immediately. Use a <a href="#choices">checkbox</a> for a choice submitted with a form.</dd></div>
             <div><dt><a href="#buttons">Actions</a></dt><dd>Give the main action one orange button. Use an outline for an alternative and a quiet button for Cancel. Use a <a href="#links">link</a> to change destinations.</dd></div>
             <div><dt><a href="#directory-controls">Filters</a></dt><dd>Keep search and a single filter in the page. Group multiple filters in a centered dialog with Clear and Apply.</dd></div>
             <div><dt><a href="#modal-dialogs">Dialog</a></dt><dd>Use a centered dialog for one short edit or review. Use an alert dialog for a consequential choice. Keep a visible title and reachable actions on phones.</dd></div>
