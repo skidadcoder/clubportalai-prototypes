@@ -17,6 +17,8 @@ The header defaults to System and follows changes to the device theme. Light and
 
 Keep primary buttons orange with dark text. Use `--action` for underlined links and focus outlines. It resolves to ink on light surfaces and orange on dark surfaces. Keep the same sizing, layout and interactions across modes.
 
+Use one 3 px focus outline. On controls, a −1 px offset covers the existing border without resizing the control. Suppress hover shadows while keyboard focus is visible. Use the surface text color on orange controls and the error color for invalid fields. On inline links, replace the underline with the outline at a 2 px offset.
+
 ## Maintaining the reference
 
 The static page uses the Barlow fonts from the sibling Registration prototype. Serve the gallery root when previewing locally.

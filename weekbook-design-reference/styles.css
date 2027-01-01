@@ -49,7 +49,7 @@
   --leading-body: 24px;
   --leading-small: 20px;
   --focus-width: 3px;
-  --focus-offset: 3px;
+  --focus-offset: -1px;
 }
 :root[data-theme="dark"], [data-surface="dark"] {
   color-scheme: dark;
@@ -94,7 +94,13 @@ button, input, textarea, select { font: inherit; color: inherit; }
 button, summary, select { cursor: pointer; }
 button:disabled, input:disabled, select:disabled { cursor: not-allowed; }
 button:disabled { opacity: .55; }
-:focus-visible { outline: var(--focus-width) solid var(--action); outline-offset: var(--focus-offset); }
+/* Overlap the 1 px border so focus draws a single line without resizing the control. */
+:focus-visible, .view-switch label:has(:focus-visible) {
+  outline: var(--focus-width) solid var(--action);
+  outline-offset: var(--focus-offset);
+}
+/* Give unboxed link text room inside the same single focus ring. */
+a:not(.btn, .masthead a):focus-visible { outline-offset: 2px; text-decoration: none; }
 main:focus { outline: none; }
 small, .caption, .muted, .field-error { font-size: var(--type-small); line-height: var(--leading-small); }
 .muted, .caption { color: var(--muted); font-weight: 400; }
@@ -113,6 +119,7 @@ summary + * { margin-top: 8px; }
 .input[readonly] { background: var(--paper); }
 .input::placeholder { color: var(--muted); opacity: 1; }
 .input[aria-invalid="true"] { border-color: var(--danger); }
+.input[aria-invalid="true"]:focus-visible { outline-color: var(--danger); }
 .input:disabled { color: var(--muted); background: var(--line); }
 textarea { resize: vertical; }
 .btn {
@@ -126,7 +133,7 @@ textarea { resize: vertical; }
 .btn--danger { background: var(--danger); color: var(--card); border-color: transparent; }
 .btn--danger-outline { border-color: var(--danger); color: var(--danger); }
 .btn--icon { width: var(--control-height); padding: 0; }
-.btn:not(:disabled):hover { box-shadow: inset 0 0 0 1px currentColor; }
+.btn:not(:disabled, :focus-visible):hover { box-shadow: inset 0 0 0 1px currentColor; }
 .btn--quiet:not(:disabled):hover { box-shadow: none; text-decoration: underline; text-underline-offset: 3px; }
 .btn[aria-pressed="true"], .btn[aria-current="page"] { background: var(--warm); color: var(--action); border-color: var(--action); }
 .btn[aria-pressed="true"]::before { content: '✓'; }
@@ -155,8 +162,7 @@ textarea { resize: vertical; }
 }
 .view-switch :is([aria-selected=false]:enabled, label:not(:has(:checked))):hover { color: var(--ink); background: var(--line); }
 .view-switch :is([role=tab]:focus-visible, label:has(:focus-visible)) {
-  position: relative; z-index: 1;
-  outline: var(--focus-width) solid var(--action); outline-offset: var(--focus-offset);
+  position: relative; z-index: 1; box-shadow: none;
 }
 @media (forced-colors: active) {
   .view-switch { border-color: ButtonText; }
@@ -210,6 +216,9 @@ textarea { resize: vertical; }
 .appearance label { cursor: pointer; }
 .masthead a { color: inherit; text-decoration: none; }
 .masthead :focus-visible, .panel--featured :focus-visible, pre:focus-visible { outline-color: var(--orange); }
+/* Keep the edge visible against an orange fill in both themes. */
+.btn--primary:focus-visible, .switch:checked:focus-visible { outline-color: var(--ink); }
+.panel--featured .btn--primary:focus-visible { outline-color: var(--on-dark); }
 .brand { font: 600 28px/1.1 var(--display); }
 .brand span { margin-left: 12px; padding-left: 16px; border-left: 1px solid var(--trim); font: 400 16px/1.5 var(--body); vertical-align: 2px; }
 .masthead nav { display: flex; gap: 24px; }
@@ -281,7 +290,6 @@ main { padding-block: var(--space-8); min-width: 0; }
 .entry-preview .demo-stack > .notice > button { margin-top: 8px; }
 .entry-preview small { font-weight: 400; }
 .entry-code { padding: 20px; max-height: 65dvh; overflow: auto; color: var(--on-dark); background: var(--featured); margin: 0; border-radius: var(--radius-card); }
-.entry-code:focus-visible { outline-offset: -6px; }
 .entry-foot { margin-top: 24px; }
 .source-list { justify-content: flex-start; font-size: 14px; margin-top: 8px; }
 .detail-block { margin-top: 20px; border-top: 1px solid var(--line); padding-top: 8px; }
@@ -338,6 +346,7 @@ main { padding-block: var(--space-8); min-width: 0; }
 .demo-row[role=tablist] { gap: 4px; border-bottom: 1px solid var(--line); }
 .btn[role=tab] { border: 0; border-bottom: 3px solid transparent; border-radius: 0; color: var(--muted); padding: 8px 12px; }
 .btn[role=tab][aria-selected=true] { border-color: var(--action); color: var(--action); }
+.btn[role=tab][aria-selected=true]:focus-visible { border-color: transparent; }
 .btn[role=tab]:hover:not(:disabled) { color: var(--ink); box-shadow: none; }
 .reference-hint { position: relative; }
 .reference-hint-tip { visibility: hidden; position: absolute; top: 100%; right: 0; z-index: 2; padding: 8px 12px; border-radius: 8px; width: max-content; max-width: min(210px, 60vw); color: var(--on-dark); border: 1px solid var(--trim); background: var(--featured); }

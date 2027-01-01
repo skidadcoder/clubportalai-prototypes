@@ -236,7 +236,7 @@ ${viewSwitch('schedule', 'Schedule view', [
     rules: [
       ["Size", "Use a 44 × 24 px track with fully rounded ends and a 20 px thumb. Make the entire label row clickable and at least 46 px tall."],
       ["State", "Move the thumb to the right and use #FF9655 when on. Use the muted color when off (#62636A in light mode, #B8BAC2 in dark mode). Keep the label fixed and show On or Off."],
-      ["Keyboard", "Tab to focus and press Space to switch. Use the shared 3 px focus outline with a 3 px gap."],
+      ["Keyboard", "Tab to focus and press Space to switch. Use the shared 3 px outline with a −1 px offset so it covers the track border."],
       ["Commitment", "Use a checkbox for consent submitted with a form. For payment authorization, show a separate review and confirmation."],
     ],
     covers: ["Billing","Switch","Immediate preference","On off","Disabled switch","Paid charges","Keyboard focus"],
