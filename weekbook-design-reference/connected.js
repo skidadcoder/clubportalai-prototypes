@@ -15,6 +15,7 @@ const connected = (() => {
     left: 'M15 5l-7 7 7 7',
     arrow: 'M4 12h16M13 5l7 7-7 7',
     people: 'M14 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM3 21a7 7 0 0 1 14 0m0-17a4 4 0 0 1 0 8m2 3q3 1 3 6',
+    megaphone: 'M4 9h5l10-5v15L9 14H4a2 2 0 0 1-2-2v-1a2 2 0 0 1 2-2ZM9 9v5m-4 0 1.5 6h3l-1.4-6M22 10v3',
     message: 'M3 4h18v13H8l-5 4ZM7 9h10m-10 4h6'
   };
   function icon(name) {
@@ -30,10 +31,31 @@ const connected = (() => {
     [10, '8:00', 'Florida Challenge', 'Game Point Event Center', 1, 'Team tournament'],
     [11, '9:00', 'Fall Skills Clinic', 'WPVC Fieldhouse', 2, 'Skills clinic']
   ];
+  const announcement = `<span class="badge badge--information">${icon('megaphone')}Announcement</span>`;
+  function unreadCount(count, kind = 'announcement') {
+    if (!Number.isInteger(count) || count < 1) return '';
+    return `<span class="unread-count">${count}<span class="sr-only"> unread ${kind}${count === 1 ? '' : 's'}</span></span>`;
+  }
   const messages = [
-    ['Boys 16 Armour Black', 'Sunshine Classic arrival update', 'Check-in is now 7:30 AM.', 'Yesterday', 'Please meet your team at the west entrance of the Orange County Convention Center.'],
-    ['Winter Park Volleyball Club', 'A new season. A team behind you.', 'A few useful things before we get started.', 'Oct 3', 'Check your family schedule for upcoming events. Contact your coach if a check-in time changes.']
+    {
+      team: 'Boys 16 Armour Black', subject: 'Sunshine Classic arrival update', body: 'Check-in is now 7:30 AM.', date: 'Yesterday',
+      detail: 'Please meet your team at the west entrance of the Orange County Convention Center.', kind: 'chat', count: 0
+    },
+    {
+      team: 'Winter Park Volleyball Club', subject: 'A new season. A team behind you.', body: 'A few useful things before we get started.', date: 'Oct 3',
+      detail: 'Check your family schedule for upcoming events. Contact your coach if a check-in time changes.', kind: 'announcement', count: 1
+    },
+    {
+      team: '14 Elite Black', subject: 'Saturday carpool', body: 'We have room for two more.', date: 'Oct 2',
+      detail: 'Meet at the fieldhouse at 7 AM if you need a ride.', kind: 'chat', count: 3
+    }
   ];
+  // The example shares read state across reference pages until reload.
+  const unread = messages.map(message => message.count);
+  function announcementTotal() {
+    return unread.reduce((total, count, i) => messages[i].kind === 'announcement' ? total + count : total, 0);
+  }
+  const headerCount = `<span data-announcement-total>${unreadCount(announcementTotal())}</span>`;
   const portrait = i => `<img class="portrait" src="../parent-portal/portraits/${athletes[i][0].toLowerCase()}.png" width="48" height="48" alt="">`;
   const forward = (id, label) => `<a class="wb-forward" href="#${id}">${label}${icon('right')}</a>`;
   const row = (id, label) => `<a class="wb-row" href="#${id}">${label}${icon('right')}</a>`;
@@ -61,10 +83,22 @@ const connected = (() => {
   </span>${icon('right')}
 </button>`;
   }
-  function messageRow([team, title, teaser, date], i, inbox = false) {
-    const label = `<span><span class="wb-detail">${team}</span><strong>${title}</strong><span class="wb-detail">${teaser}</span></span><span class="wb-detail">${date}</span>`;
-    return inbox ? `<button type="button" class="wb-message" data-message="${i}" aria-controls="thread-${i}"><span class="wb-unread">Unread</span>${label}</button>` :
-      `<a href="#inbox-and-thread?message=${i}" class="wb-message"><span class="wb-unread">Unread</span>${label}</a>`;
+  function messageRow({ team, subject, body, date, kind, count }, i, inbox = false) {
+    const sender = kind === 'announcement'
+      ? `<span class="badge-line">${announcement}${unreadCount(count)}</span><span class="wb-detail">${team}</span>`
+      : `<span class="badge-line">${team}${unreadCount(count, 'chat message')}</span>`;
+    const label = `<span>${sender}<span class="message-subject">${subject}</span><span class="wb-detail">${body}</span></span><span class="wb-detail">${date}</span>`;
+    return inbox ? `<button type="button" class="wb-message" data-message="${i}" aria-controls="thread-${i}">${label}</button>` :
+      `<a href="#inbox-and-thread?message=${i}" data-message="${i}" class="wb-message">${label}</a>`;
+  }
+  function refreshCounts(root) {
+    for (const header of root.querySelectorAll('[data-announcement-total]')) {
+      header.innerHTML = unreadCount(announcementTotal());
+    }
+    for (const row of root.querySelectorAll('[data-message]')) {
+      const number = row.querySelector('.unread-count');
+      if (number) number.hidden = !unread[row.dataset.message];
+    }
   }
 
   const dashboard = `<div class="wb-home">
@@ -97,7 +131,7 @@ const connected = (() => {
           <div data-date="11" hidden>${activity(events[2],2)}</div>
         </div>
       </section>
-      <section>${section('Latest messages',forward('inbox-and-thread','All messages'))}
+      <section>${section('Latest messages ' + headerCount,forward('inbox-and-thread','All messages'))}
         ${messages.map((m,i)=>messageRow(m,i)).join('\n        ')}
       </section>
     </div>
@@ -143,7 +177,7 @@ const connected = (() => {
     <a href="#dashboard-priority">${icon('home')}Home</a>
     <a aria-current="page" href="#family-workspace">${icon('people')}Athletes</a>
     <a href="#schedule-and-calendar">${icon('calendar')}Schedule</a>
-    <a href="#inbox-and-thread">${icon('message')}Messages</a>
+    <a href="#inbox-and-thread">${icon('message')}<span>Messages ${headerCount}</span></a>
   </nav>
   <div class="wb-family">
     <div aria-label="Choose an athlete" role="group">
@@ -186,13 +220,14 @@ const connected = (() => {
 
   const inbox = `<div class="wb-reading">
   ${back}
-  ${heading('Messages', 'Updates from your teams and club.')}
+  ${heading('Messages ' + headerCount, 'Updates from your teams and club.')}
   <div class="wb-inbox">
     <section aria-label="Conversations" class="wb-list">
       ${messages.map((m,i)=>messageRow(m,i,true)).join('\n      ')}
     </section>
-    ${messages.map(([team,subject,body,date,detail],i)=>`<section class="wb-thread" id="thread-${i}" aria-labelledby="subject-${i}"${i?' hidden':''}>
+    ${messages.map(({team,subject,body,date,detail,kind},i)=>`<section class="wb-thread" id="thread-${i}" aria-labelledby="subject-${i}"${i?' hidden':''}>
       <button type="button" class="wb-back" data-inbox>${icon('left')}Back to messages</button>
+      ${kind === 'announcement' ? announcement : ''}
       <h2 id="subject-${i}" tabindex="-1">${subject}</h2>
       <p class="muted">${team} · ${date}</p>
       <p>${body} ${detail}</p>
@@ -213,8 +248,9 @@ const connected = (() => {
     for (const button of box.querySelectorAll('[data-message]')) {
       const current = button.dataset.message === key;
       button.setAttribute('aria-current',String(current));
-      if (current) button.querySelector('.wb-unread').hidden = true;
     }
+    unread[key] = 0;
+    refreshCounts(root);
     if (focus) box.querySelector('.wb-thread:not([hidden]) h2').focus();
   }
   function wire(root) {
@@ -237,12 +273,10 @@ const connected = (() => {
     if (root.querySelector('[data-pick]') && /^[0-2]$/.test(key)) showPerson(root,key);
     const thread = value.get('message');
     if (root.querySelector('.wb-inbox')) {
-      if (/^[01]$/.test(thread)) showThread(root,thread,false);
-      else {
-        showThread(root,'0',false);
-        root.querySelector('.wb-inbox').classList.remove('reading');
-      }
+      if (messages.some((_, i) => String(i) === thread)) showThread(root,thread,false);
+      else root.querySelector('[data-message="0"]').setAttribute('aria-current','true');
     }
+    refreshCounts(root);
     root.addEventListener('click', e => {
       const b = e.target.closest('button');
       if (!b) return;
@@ -262,5 +296,5 @@ const connected = (() => {
       }
     });
   }
-  return { icon, portrait, dashboard, family, schedule, inbox, wire };
+  return { icon, announcement, unreadCount, portrait, dashboard, family, schedule, inbox, wire };
 })();

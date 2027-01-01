@@ -67,20 +67,30 @@ const colorRoles = [
   ['line', 'Divider'], ['trim', 'Control border'],
   ['segment-track', 'Segmented track'], ['segment-fill', 'Selected segment']
 ];
+const badgeColors = [];
+for (const role of ['Success', 'Attention', 'Information', 'Neutral', 'Danger']) {
+  const name = 'badge-' + role.toLowerCase();
+  badgeColors.push([name, role + ' text'], [name + '-bg', role + ' fill']);
+}
+badgeColors.push(['orange-ink', 'Unread text'], ['orange', 'Unread fill']);
 const theme = getComputedStyle(document.documentElement);
-const swatches = colorRoles.map(([name, label]) => {
-  const swatch = element('button', 'swatch', label);
-  swatch.type = 'button';
-  const code = element('code');
-  swatch.style.setProperty('--sample', 'var(--' + name + ')');
-  swatch.append(code);
-  swatch.addEventListener('click', () => copy(code.textContent, code.textContent + ' copied'));
-  document.getElementById('palette').append(swatch);
-  return { name, label, swatch, code };
-});
+function makeSwatches(roles, palette) {
+  return roles.map(([name, label]) => {
+    const swatch = element('button', 'swatch', label);
+    swatch.type = 'button';
+    const code = element('code');
+    swatch.style.setProperty('--sample', 'var(--' + name + ')');
+    swatch.append(code);
+    swatch.addEventListener('click', () => copy(code.textContent, code.textContent + ' copied'));
+    document.getElementById(palette).append(swatch);
+    return { name, label, swatch, code };
+  });
+}
+const swatches = [...makeSwatches(colorRoles, 'palette'), ...makeSwatches(badgeColors, 'badge-palette')];
 function updatePalette() {
   const dark = document.documentElement.dataset.theme === 'dark';
   document.getElementById('palette-mode').textContent = dark ? '· Dark' : '· Light';
+  document.getElementById('badge-mode').textContent = dark ? '· Dark' : '· Light';
   for (const { name, label, swatch, code } of swatches) {
     const value = theme.getPropertyValue('--' + name).trim().toUpperCase();
     swatch.setAttribute('aria-label', 'Copy ' + label + ' ' + value);
@@ -270,6 +280,7 @@ function renderEntry(entry) {
   const common = element('div', 'source-list');
   common.append(link('styles.css', 'Shared CSS'), link('catalog.js', 'Preview behavior'));
   if (page) common.append(link('connected.js', 'Connected pages'), link('patterns.js', 'Page patterns'), link('../weekbook-connected/', 'Original Connected'));
+  if (entry.id === 'alerts-and-status') common.append(link('feedback.js', 'Badge examples'), link('connected.js', 'Unread behavior'), link('#badge-colors', 'Copy color values'));
   if (entry.id === 'segmented-switch') common.append(link('controls.js', 'Switch examples'));
   if (preview.querySelector('.action-menu')) common.append(link('action-menu.js', 'Menu behavior'));
   const app = element('div', 'source-list');
@@ -296,7 +307,7 @@ function openTopic() {
   const legacy = menu.find(group => 'group-' + group.heading.textContent.toLowerCase().replaceAll(' ', '-') === key);
   const id = key === 'catalog' ? 'buttons' : legacy?.items[0]?.id || key || 'dashboard-priority';
   const entry = entries.find(item => item.id === id);
-  const subheading = ['decisions', 'typography', 'color', 'spacing'].includes(id) && document.getElementById(id);
+  const subheading = ['decisions', 'typography', 'color', 'badge-colors', 'spacing'].includes(id) && document.getElementById(id);
   if (!entry && topic.contains(document.getElementById(id))) return;
   const active = entry ? entry.id : id === 'examples' || id === 'decisions' ? id : 'foundations';
   const section = entry ? (isPage(entry) ? 'dashboard-priority' : 'buttons') :
@@ -324,6 +335,7 @@ function openTopic() {
   }
   window.scrollTo(0, 0);
   if (location.hash) main.focus({ preventScroll: true });
+  if (id === 'badge-colors') subheading.open = true;
   if (subheading) subheading.scrollIntoView({ block: 'start' });
 }
 window.addEventListener('hashchange', openTopic);
@@ -477,6 +489,15 @@ function wireTeamExample(example) {
 function wirePreview(preview) {
   if (preview.closest('.page-example')) connected.wire(preview);
   preview.querySelectorAll('[aria-haspopup="menu"][popovertarget]').forEach(wireActionMenu);
+  const readExample = preview.querySelector('[data-read-example]');
+  if (readExample) {
+    const count = preview.querySelector('.message-sample .unread-count');
+    readExample.addEventListener('click', () => {
+      count.hidden = !count.hidden;
+      preview.querySelector('[data-read-state]').textContent = count.hidden ? 'Read' : '';
+      readExample.textContent = count.hidden ? 'Reset example' : 'Mark as read';
+    });
+  }
   const teamExample = preview.querySelector('.team-example');
   if (teamExample) wireTeamExample(teamExample);
   if (preview.querySelector('.view-switch')) {

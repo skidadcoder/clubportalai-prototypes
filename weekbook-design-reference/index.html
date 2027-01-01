@@ -102,9 +102,10 @@
                 <tr><th scope="row" class="sample-section">Section</th><td>28 px</td><td>26 px</td></tr>
                 <tr><th scope="row" class="sample-body">Body text</th><td>16 px</td><td>16 px</td></tr>
                 <tr><th scope="row" class="sample-small">Label or hint</th><td>14 px</td><td>14 px</td></tr>
+                <tr><th scope="row" class="sample-badge">Badge or count</th><td>12 px</td><td>12 px</td></tr>
               </tbody>
             </table>
-            <p class="caption">Use 1.1 line height for headings, 24 px for body text and 20 px for labels and hints. Use mobile sizes at 760 px and below.</p>
+            <p class="caption">Use 1.1 line height for headings, 24 px for body text, 20 px for labels and hints, and 16 px for badges and counts. Use mobile sizes at 760 px and below.</p>
           </section>
           <section id="color" class="rule-section">
             <h2>Color <span id="palette-mode"></span></h2>
@@ -113,6 +114,12 @@
             <p class="caption">Copying CSS variables includes both themes. <a href="theme.js">View theme code</a></p>
           </section>
         </div>
+        <details class="detail-block" id="badge-colors">
+          <summary>Badge colors <span id="badge-mode"></span></summary>
+          <p class="caption">Choose a value to copy it. Switch themes in the header to see the other palette.</p>
+          <div id="badge-palette"></div>
+          <p class="caption"><a href="#alerts-and-status">See all five badge colors and unread counts</a></p>
+        </details>
         <section class="rule-section" id="spacing">
           <h2>Space and shape</h2>
           <div class="space-scale" aria-label="Spacing scale in pixels"></div>
@@ -139,6 +146,7 @@
             <div><dt><a href="#directory-controls">Filters</a></dt><dd>Keep search and a single filter in the page. Group multiple filters in a centered dialog with Clear and Apply.</dd></div>
             <div><dt><a href="#modal-dialogs">Dialog</a></dt><dd>Use a centered dialog for one short edit or review. Use an alert dialog for a consequential choice. Keep a visible title and reachable actions on phones.</dd></div>
             <div><dt><a href="#forms-and-overlays">Full page</a></dt><dd>Use a page for multiple steps or a long task. Show progress and preserve earlier answers. Give a <a href="#record-detail">record</a> its own page if people need to return to it.</dd></div>
+            <div><dt><a href="#alerts-and-status">Badges and counts</a></dt><dd>Choose green for success, soft orange for attention, blue for information, gray for neutral and red for danger. Keep the blue Announcement label after reading. Hide the orange unread count at zero.</dd></div>
             <div><dt><a href="#system-states">Feedback</a></dt><dd>Show errors and recovery beside the work. Use a brief notification for a completed action. Keep pending results visible until confirmed.</dd></div>
           </dl>
         </section>

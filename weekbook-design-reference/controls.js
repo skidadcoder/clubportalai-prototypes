@@ -334,7 +334,7 @@ ${viewSwitch('schedule', 'Schedule view', [
     </label>
   </div>
   <ul class="demo-list" aria-label="Charges for Avery Lane">
-    <li class="demo-row-item"><span>Season tuition</span><strong class="amount">$260.00</strong><span class="badge badge--warning">Due</span></li>
+    <li class="demo-row-item"><span>Season tuition</span><strong class="amount">$260.00</strong><span class="badge badge--attention">Due</span></li>
     <li class="demo-row-item" data-settled><span>Skills clinic</span><strong class="amount">$35.00</strong><span class="badge badge--success">Paid</span></li>
   </ul>
   <details>

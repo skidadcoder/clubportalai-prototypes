@@ -180,15 +180,15 @@ window.referencePatterns = [
     </tr></thead>
     <tbody>
       <tr data-season="Spring 2027" data-status="Active">
-        <th scope="row">13U Blue</th><td data-label="Coach">Morgan Lee</td><td data-label="Season">Spring 2027</td><td>Active</td>
+        <th scope="row">13U Blue</th><td data-label="Coach">Morgan Lee</td><td data-label="Season">Spring 2027</td><td><span class="badge badge--success">Active</span></td>
         <td><button type="button" class="btn btn--quiet" aria-label="View 13U Blue" data-demo="The 13U Blue record would open.">View</button></td>
       </tr>
       <tr data-season="Spring 2027" data-status="Active">
-        <th scope="row">14U Silver</th><td data-label="Coach">Sam Rivera</td><td data-label="Season">Spring 2027</td><td>Active</td>
+        <th scope="row">14U Silver</th><td data-label="Coach">Sam Rivera</td><td data-label="Season">Spring 2027</td><td><span class="badge badge--success">Active</span></td>
         <td><button type="button" class="btn btn--quiet" aria-label="View 14U Silver" data-demo="The 14U Silver record would open.">View</button></td>
       </tr>
       <tr data-season="Fall 2026" data-status="Archived">
-        <th scope="row">15U Gold</th><td data-label="Coach">Kai Brooks</td><td data-label="Season">Fall 2026</td><td>Archived</td>
+        <th scope="row">15U Gold</th><td data-label="Coach">Kai Brooks</td><td data-label="Season">Fall 2026</td><td><span class="badge">Archived</span></td>
         <td><button type="button" class="btn btn--quiet" aria-label="View 15U Gold" data-demo="The 15U Gold record would open.">View</button></td>
       </tr>
     </tbody>
@@ -266,16 +266,20 @@ window.referencePatterns = [
     group: "Page patterns",
     description: "Show who sent a message, which team it concerns and when it arrived.",
     rules: [
-      ["Inbox", "Use an Unread label alongside any visual marker. Open the selected conversation beside the list on wide screens."],
+      ["Announcement", "Keep the blue label and megaphone on the message after reading. The orange number beside Messages counts unread announcements only."],
+      ["Group chat", "Show unread chat messages on their own group row. Exclude chats from the Messages header total."],
+      ["Reading", "Bold unread subjects and name the count for screen readers. Opening the conversation clears its unread count and returns the subject to regular weight. Hide counts at zero."],
+      ["Inbox", "Open the selected conversation beside the list on wide screens. Reload this example to reset read status."],
       ["Phone", "Open the conversation in a single column with a clear path back to messages."],
     ],
     covers: [
       "Scannable message rows and a clearly titled conversation",
-      "Unread appears in text alongside any visual indicator",
+      "Announcement badges, unread counts and separate group chat totals",
       "On a phone, the conversation has a clear way back to the inbox",
     ],
     preview: connected.inbox,
     source: [
+      { label: "Group message behavior", path: "docs/help/articles/portal/use-group-messages.md" },
       { label: "Staff message shell", path: "src/layouts/AppShellLayout.tsx" },
       { label: "Family message shell", path: "src/layouts/PortalShellLayout.tsx" },
       { label: "Responsive and accessibility standards", path: "docs/domain/product.md#interaction-standards" },

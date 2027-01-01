@@ -255,23 +255,68 @@ window.referenceFeedback = [
   },
   {
     id: "alerts-and-status",
-    title: "Status and identity",
+    title: "Badges, alerts and identity",
     group: "Feedback",
-    description: "Use a short text badge for record status. Use an alert when someone needs an explanation or action.",
+    description: "Use a short label for a status or message type. Choose the color by meaning and keep actions separate.",
     rules: [
-      ["Color", "Use green for active or successful, warm orange for draft or attention, neutral for history and red for failure."],
+      ["Badge", "Use Barlow 600 at 12 px with a 16 px line height. Add 4 px above and below, 8 px on each side and a 5 px radius. The badge is 24 px tall with no border or shadow."],
+      ["Announcement", "Use a 14 px megaphone with a 5 px gap before the label. Keep both visible after reading."],
+      ["Unread count", "Use the same type on brand orange with dark text in both themes. Start at 20 × 20 px with fully rounded ends. Allow 2 px vertical and 5 px horizontal padding. Expand to fit the exact number."],
+      ["Accessible text", "Name the quantity and what it counts for screen readers, such as “1 unread announcement” or “3 unread chat messages”. Hide decorative icons."],
+      ["Alert", "Explain what happened and include the next step when action is needed."],
       ["Identity", "Use a 40 px circular photo with an initials fallback. Keep the person’s name next to it."],
     ],
-    covers: ["Alert","Badge","LifecycleBadge","Avatar","DirectoryResultAvatar","StatusBadge"],
+    covers: ["Alert","Badge","Badge colors","Unread counts","LifecycleBadge","Avatar","DirectoryResultAvatar","StatusBadge","Announcement","Unread count","Messages","Success","Attention","Information","Neutral","Danger","Draft","Due","Overdue","Paid","Archived","Failed","Closed","Active"],
     preview: String.raw`
 <div class="demo-stack">
-  <div class="notice notice--warn"><strong>Review needed</strong><p>One registration still needs an agreement.</p></div>
-  <div class="notice notice--success"><strong>Attendance recorded</strong><p>12 athletes are checked in.</p></div>
-  <div class="demo-row">
-    <span class="badge badge--success">Active</span>
-    <span class="badge badge--warning">Draft</span>
-    <span class="badge">Archived</span>
-    <span class="badge badge--danger">Failed</span>
+  <dl class="badge-guide">
+    <div>
+      <dt>Success</dt>
+      <dd class="badge-line"><span class="badge badge--success">Active</span><span class="badge badge--success">Paid</span></dd>
+      <dd>Use green for an active record or a confirmed result.</dd>
+    </div>
+    <div>
+      <dt>Attention</dt>
+      <dd class="badge-line"><span class="badge badge--attention">Draft</span><span class="badge badge--attention">Due</span></dd>
+      <dd>Use soft orange for unfinished work, pending decisions or payments still due.</dd>
+    </div>
+    <div>
+      <dt>Information</dt>
+      <dd class="badge-line">${connected.announcement}</dd>
+      <dd>Use blue for a type or category that stays the same after reading.</dd>
+    </div>
+    <div>
+      <dt>Neutral</dt>
+      <dd class="badge-line"><span class="badge">Archived</span><span class="badge">Closed</span></dd>
+      <dd>Use gray for inactive or historical records that need no action.</dd>
+    </div>
+    <div>
+      <dt>Danger</dt>
+      <dd class="badge-line"><span class="badge badge--danger">Failed</span><span class="badge badge--danger">Overdue</span></dd>
+      <dd>Use red for a confirmed failure, declined payment or missed deadline.</dd>
+    </div>
+  </dl>
+  <p class="caption">Use the same five meanings in light and dark mode. <a href="#badge-colors">Copy badge colors in Foundations</a></p>
+  <section class="demo-stack" aria-labelledby="unread-heading">
+    <div class="badge-line">
+      <h2 id="unread-heading">Unread counts</h2>
+      ${connected.unreadCount(1)} ${connected.unreadCount(3)} ${connected.unreadCount(12)}
+    </div>
+    <p>The Messages header counts unread announcements only. Show unread chat messages on their own group row. Hide the count at zero.</p>
+    <div class="message-sample">
+      <div role="status">
+        <div class="badge-line">${connected.announcement}${connected.unreadCount(1)}</div>
+        <span class="message-subject">New check-in time</span>
+        <span class="sr-only" data-read-state></span>
+      </div>
+      <button type="button" class="btn btn--outline" data-read-example>Mark as read</button>
+    </div>
+    <p class="muted">Use bold text for an unread subject. After reading, return it to regular weight and keep the blue label. <a href="#inbox-and-thread">Try it in Messages</a></p>
+  </section>
+  <div class="demo-stack">
+    <h2>Alerts and identity</h2>
+    <div class="notice notice--warn"><strong>Review needed</strong><p>One registration still needs an agreement.</p></div>
+    <div class="notice notice--success"><strong>Attendance recorded</strong><p>12 athletes are checked in.</p></div>
   </div>
   <div class="demo-row">
     <span aria-hidden="true" class="indicator">RH</span>

@@ -25,6 +25,14 @@ Use the [vertical ellipsis menu](https://skidadcoder.github.io/clubportalai-prot
 
 For a static preview, give each trigger and menu unique IDs, load [action-menu.js](action-menu.js) and call `wireActionMenu(trigger)` once per button. The edit and archive dialogs in [catalog.js](catalog.js) change only sample data. Use the app’s shared dropdown menu for application code.
 
+## Badges and unread counts
+
+The [badge guide](https://skidadcoder.github.io/clubportalai-prototypes/weekbook-design-reference/#alerts-and-status) shows all five colors, a read-state example and exact measurements. Expand **Badge colors** in Foundations to copy each theme’s text and fill values.
+
+- Use `.badge` alone for neutral history (Archived, Closed). Add `.badge--success` for active or confirmed results, `.badge--attention` for drafts and pending work, `.badge--information` for context or type, and `.badge--danger` for confirmed failures or missed deadlines. Due becomes Overdue only after the deadline.
+- Keep the blue Announcement label and icon after reading. The orange `.unread-count` shows a positive number with a screen reader description. At zero, hide the number and return the subject to regular weight.
+- The Messages header counts only unread announcements. Each group shows its own unread chat count. The examples in [connected.js](connected.js) share simulated read state until reload.
+
 ## Light and dark mode
 
 The header defaults to System and follows changes to the device theme. Light and Dark save a preference for this reference in the current browser. Choosing System clears it. The original Weekbook screenshots keep their source colors.
