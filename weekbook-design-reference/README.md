@@ -1,18 +1,18 @@
 # ClubPortalAI design reference
 
-This is a standalone draft reference for the [prototype gallery](https://skidadcoder.github.io/clubportalai-prototypes/). The [Connected](https://skidadcoder.github.io/clubportalai-prototypes/weekbook-connected/) and [Registration](https://skidadcoder.github.io/clubportalai-prototypes/weekbook-registration/) prototypes supply the visual examples. The [app interaction standards](https://github.com/clubportalai/club-ops/blob/main/docs/domain/product.md#interaction-standards) supply the behavior rules.
+[Open the reference](https://skidadcoder.github.io/clubportalai-prototypes/weekbook-design-reference/) to find the shared styling defaults and illustrated interaction patterns. The examples use local synthetic data.
 
-## Use the reference
+## Building from a pattern
 
-Start with the foundation measurements in `index.html`. The comparison records the prototypes' observed values. Shared sizing choices are draft defaults. In the catalog, open **View example code** to copy the exact preview markup. Use the app source links to find the React component to reuse in the application.
+1. Start with [Foundations](https://skidadcoder.github.io/clubportalai-prototypes/weekbook-design-reference/#foundations). Use its CSS variables for sizing, color, spacing and focus. The Connected and Registration measurements under Screens document the original prototypes.
+2. Use one primary action per task. For immediate reversible preferences, use [Switch](https://skidadcoder.github.io/clubportalai-prototypes/weekbook-design-reference/#billing-switch). Use a checkbox for a choice submitted with a form.
+3. Keep a simple filter inline. Use a centered dialog for several filters, a short edit or a short review. Use a full page for a record or multi-step workflow. Apply the same choices on phones.
+4. Open a control or pattern for its example, rules and source links. Copy HTML copies the sample markup. See [styles.css](styles.css) for presentation and [catalog.js](catalog.js) for local preview behavior. Use the existing React components in the app and follow the owning Issue and app contracts for actual behavior.
 
-The public examples use synthetic data. The site uses static files and local preview interactions. The same-repository Registration prototype supplies the Barlow fonts.
+## Maintaining the reference
 
-## Browse or maintain the code
+The static page uses the Barlow fonts from the sibling Registration prototype. Serve the gallery root when previewing locally.
 
-- `styles.css` defines the design values and styles the example markup.
-- `controls.js`, `feedback.js`, and `patterns.js` define the examples for their catalog groups.
-- `catalog.js` renders the gallery and handles search, copy, and preview interactions.
-- `assets/` contains screenshots captured from the published Weekbook prototypes.
+Add examples to [controls.js](controls.js), [feedback.js](feedback.js) or [patterns.js](patterns.js). Each entry has a stable ID for direct links, a title, a group, a decision rule, sizing or interaction guidance, search terms, synthetic preview markup and source links. Reuse the existing variables and controls. Keep the gallery easy to search by including common names in the search terms.
 
-To add an example, give it a stable ID, plain-language guidance, searchable names for the controls it covers, synthetic preview markup, and links to the shared app components. Include the states and mobile changes that affect how a person completes the task. Open the page from a static server, try the preview, and read the copied markup before publishing.
+Verify search, direct links, keyboard behavior, narrow widths, error and disabled states, and copied code before publishing.

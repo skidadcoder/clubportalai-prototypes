@@ -1,9 +1,13 @@
 window.referenceFeedback = [
   {
     id: "record-cards",
-    title: "Cards and management cards",
+    title: "Cards",
     group: "Content",
-    description: "Group one related set of facts. Give a management card a titled action area for work on that record.",
+    description: "Use a card when a group of facts belongs to one record. Use dividers for repeated rows.",
+    rules: [
+      ["Shape", "Use a white surface, 1 px divider color border, 14 px corners and 24 px padding."],
+      ["Actions", "Place the record title first and put management actions inside the same card. Use a single link for navigation."],
+    ],
     covers: ["Card","ManagementCard"],
     preview: String.raw`
 <div class="demo-grid">
@@ -16,7 +20,7 @@ window.referenceFeedback = [
   <article class="panel demo-stack" aria-labelledby="reference-card-roster">
     <div class="demo-row"><h4 class="demo-title" id="reference-card-roster">Manage roster</h4><span class="badge badge--success">Active</span></div>
     <p class="muted">Spring 14 Elite · 12 athletes</p>
-    <div class="demo-row"><button type="button" class="btn btn--secondary" data-demo="Opened the sample roster.">Manage roster</button></div>
+    <div class="demo-row"><button type="button" class="btn btn--outline" data-demo="Opened the sample roster.">Manage roster</button></div>
   </article>
 </div>`,
     source: [
@@ -27,9 +31,13 @@ window.referenceFeedback = [
   },
   {
     id: "disclosure-and-layout",
-    title: "Disclosure, dividers, and split panels",
+    title: "Expandable sections",
     group: "Content",
-    description: "Use disclosure for optional detail, a divider between related regions, and adjustable space when two work areas need to stay visible.",
+    description: "Use a disclosure for optional details and an accordion for a set of related questions.",
+    rules: [
+      ["Expansion", "Show the section name and current state. Keep essential instructions and errors visible."],
+      ["Split layout", "Divide related panes with one thin line. Stack them when the content becomes cramped."],
+    ],
     covers: ["Accordion","Collapsible","Separator","Resizable"],
     preview: String.raw`
 <div class="demo-stack">
@@ -65,9 +73,13 @@ window.referenceFeedback = [
   },
   {
     id: "media-and-scroll",
-    title: "Scroll areas, aspect ratio, and carousels",
+    title: "Media and scrolling",
     group: "Content",
-    description: "Keep predictable media proportions. Make overflow and the next items discoverable by keyboard, touch, and scrolling.",
+    description: "Reserve space for media and show that more items are available in a scrolling row.",
+    rules: [
+      ["Media", "Reserve the source aspect ratio before loading. Use 16∶9 for a landscape preview."],
+      ["Scrolling", "Make the region keyboard reachable. Keep a portion of the following item visible."],
+    ],
     covers: ["ScrollArea","AspectRatio","Carousel"],
     preview: String.raw`
 <div class="demo-stack">
@@ -110,12 +122,16 @@ window.referenceFeedback = [
     id: "table-and-chart",
     title: "Tables and charts",
     group: "Content",
-    description: "Use tables for exact values and charts for comparisons. Keep labels and values available without hovering or interpreting color.",
+    description: "Use a table to look up exact values and a chart to compare them.",
+    rules: [
+      ["Table", "Left-align names and right-align amounts and counts. Use tabular digits and 1 px row dividers."],
+      ["Chart", "Label every value in text. Give related bars the same scale and color."],
+    ],
     covers: ["Table","Chart","ReportTableTools"],
     preview: String.raw`
 <div class="demo-stack">
   <div style="overflow-x:auto">
-    <table class="demo-table">
+    <table class="demo-table numeric">
       <caption style="text-align:left;font-weight:600;padding:0 0 .4rem">Clinic attendance</caption>
       <thead><tr><th scope="col">Session</th><th scope="col">Reserved</th><th scope="col">Checked in</th></tr></thead>
       <tbody><tr><th scope="row">Serving</th><td>16</td><td>12</td></tr><tr><th scope="row">Passing</th><td>16</td><td>10</td></tr></tbody>
@@ -124,8 +140,8 @@ window.referenceFeedback = [
   <figure class="panel demo-stack" style="margin:0">
     <figcaption class="demo-title">Checked-in athletes by session</figcaption>
     <div class="demo-stack">
-      <div><strong>Serving · 12 of 16</strong><div aria-hidden="true" class="demo-inset" style="background:#ff9655;width:75%;height:10px;margin-top:.3rem;padding:0"></div></div>
-      <div><strong>Passing · 10 of 16</strong><div aria-hidden="true" class="demo-inset" style="background:#ff9655;width:62.5%;height:10px;margin-top:.3rem;padding:0"></div></div>
+      <div><strong>Serving · 12 of 16</strong><div aria-hidden="true" class="demo-inset" style="background:var(--orange);width:75%;height:10px;margin-top:.3rem;padding:0"></div></div>
+      <div><strong>Passing · 10 of 16</strong><div aria-hidden="true" class="demo-inset" style="background:var(--orange);width:62.5%;height:10px;margin-top:.3rem;padding:0"></div></div>
     </div>
   </figure>
 </div>`,
@@ -137,20 +153,25 @@ window.referenceFeedback = [
   },
   {
     id: "modal-dialogs",
-    title: "Standard, public, and alert dialogs",
+    title: "Dialogs",
     group: "Overlays",
-    description: "Use a focused modal for a short task, a public modal for a guest audience, and an alert dialog for a consequential yes-or-no choice.",
+    description: "Center a single short edit or review. Use an alert dialog to confirm a consequential action.",
+    rules: [
+      ["Layout", "Use a 480 px maximum width, 14 px corners and 24 px padding. Leave 20 px around the dialog on phones. Use one scrolling body with visible title and actions."],
+      ["Focus", "Move focus inside when opened and return it to the trigger when closed. Start a destructive choice on the safe action."],
+      ["Long tasks", "Move multi-step or extended work to a full page. Keep changes recoverable when a save fails."],
+    ],
     covers: ["Dialog","StandardModal","PublicModal","AlertDialog"],
     preview: String.raw`
 <div class="demo-row">
-  <button type="button" class="btn btn--secondary" data-dialog="reference-standard-modal">Open editor</button>
-  <button type="button" class="btn btn--secondary" data-dialog="reference-public-modal">Open guest details</button>
-  <button type="button" class="btn btn--outline" data-dialog="reference-alert-modal">Review removal</button>
+  <button type="button" class="btn btn--primary" data-dialog="reference-standard-modal">Open editor</button>
+  <button type="button" class="btn btn--outline" data-dialog="reference-public-modal">Open guest details</button>
+  <button type="button" class="btn btn--danger-outline" data-dialog="reference-alert-modal">Remove draft</button>
 </div>
 <dialog id="reference-standard-modal" class="demo-dialog" aria-labelledby="reference-standard-title" aria-describedby="reference-standard-copy">
   <form method="dialog" class="demo-stack">
     <h4 class="demo-title" id="reference-standard-title">Edit clinic title</h4>
-    <p class="muted" id="reference-standard-copy">This preview uses sample details.</p>
+    <p class="muted" id="reference-standard-copy">Choose the name families will see.</p>
     <label class="field">Clinic title<input class="input" value="Spring skills clinic"></label>
     <div class="demo-row"><button class="btn btn--quiet" value="cancel">Cancel</button><button class="btn btn--primary" value="save" data-demo="Sample change confirmed.">Save title</button></div>
   </form>
@@ -166,7 +187,7 @@ window.referenceFeedback = [
   <form method="dialog" class="demo-stack">
     <h4 class="demo-title" id="reference-alert-title">Remove this draft?</h4>
     <p id="reference-alert-copy">The draft notice will be discarded. Published notices are unaffected.</p>
-    <div class="demo-row"><button class="btn btn--secondary" value="keep" autofocus>Keep draft</button><button class="btn btn--danger" value="remove" data-demo="Sample removal confirmed.">Remove draft</button></div>
+    <div class="demo-row"><button class="btn btn--outline" value="keep" autofocus>Keep draft</button><button class="btn btn--danger" value="remove" data-demo="Sample removal confirmed.">Remove draft</button></div>
   </form>
 </dialog>`,
     source: [
@@ -177,47 +198,14 @@ window.referenceFeedback = [
     ],
   },
   {
-    id: "contextual-drawers",
-    title: "Drawers, sheets, and profile panels",
-    group: "Overlays",
-    description: "Keep a contextual edit or reference panel close to its originating record, with a clear title and visible exit.",
-    covers: ["Drawer","Sheet","SlideOver","ProfileDrawer"],
-    preview: String.raw`
-<div class="demo-row">
-  <button type="button" class="btn btn--secondary" data-dialog="reference-edit-drawer">Edit clinic in a drawer</button>
-  <button type="button" class="btn btn--secondary" data-dialog="reference-profile-drawer">Open athlete profile</button>
-</div>
-<dialog id="reference-edit-drawer" class="demo-dialog demo-drawer" aria-labelledby="reference-drawer-title" aria-describedby="reference-drawer-copy">
-  <form method="dialog" class="demo-stack">
-    <h4 class="demo-title" id="reference-drawer-title">Edit clinic</h4>
-    <p class="muted" id="reference-drawer-copy">Spring skills clinic · March 14</p>
-    <label class="field">Venue<input class="input" value="Pine Ridge Gym"></label>
-    <label class="field">Court<input class="input" value="Court 2"></label>
-    <div class="demo-row"><button class="btn btn--quiet" value="cancel">Cancel</button><button class="btn btn--primary" value="save" data-demo="Sample clinic details confirmed.">Save changes</button></div>
-  </form>
-</dialog>
-<dialog id="reference-profile-drawer" class="demo-dialog demo-drawer" aria-labelledby="reference-profile-title">
-  <form method="dialog" class="demo-stack">
-    <h4 class="demo-title" id="reference-profile-title">Riley Hart</h4>
-    <p class="muted">Spring 14 Elite · Sample athlete</p>
-    <div class="demo-inset"><strong>Season status</strong><p>Enrolled</p></div>
-    <button class="btn btn--secondary" value="close">Close profile</button>
-  </form>
-</dialog>`,
-    source: [
-      { label: "Drawer primitive", path: "src/components/ui/drawer.tsx" },
-      { label: "Common drawer", path: "src/components/common/Drawer.tsx" },
-      { label: "Sheet", path: "src/components/ui/sheet.tsx" },
-      { label: "Sheet panel options", path: "src/components/ui/sheetPanel.ts" },
-      { label: "SlideOver", path: "src/components/common/SlideOver.tsx" },
-      { label: "ProfileDrawer", path: "src/components/common/ProfileDrawer.tsx" },
-    ],
-  },
-  {
     id: "menus-and-hints",
-    title: "Menus, popovers, hover cards, and tooltips",
+    title: "Menus and hints",
     group: "Overlays",
-    description: "Use menus for actions and hints for supporting information. Provide a visible keyboard and touch entry to details and context actions.",
+    description: "Use a named menu for actions. Put supporting facts in a popover and brief hints in a tooltip.",
+    rules: [
+      ["Access", "Give context actions and hover details a visible button or disclosure that also works by keyboard and touch."],
+      ["Hints", "Show optional hints on focus and hover. Keep essential instructions in the page."],
+    ],
     covers: ["DropdownMenu","ContextMenu","Popover","HoverCard","Tooltip"],
     preview: String.raw`
 <div class="demo-stack">
@@ -238,7 +226,7 @@ window.referenceFeedback = [
     </details>
   </div>
   <div class="demo-row">
-    <button type="button" class="btn btn--secondary" popovertarget="reference-venue-popover">Venue information</button>
+    <button type="button" class="btn btn--outline" popovertarget="reference-venue-popover">Venue information</button>
     <div class="reference-hint">
       <button type="button" class="btn btn--quiet" aria-describedby="reference-check-in-hint">Check-in help ⓘ</button>
       <span class="reference-hint-tip" role="tooltip" id="reference-check-in-hint">Check-in opens 20 minutes before the session.</span>
@@ -248,18 +236,13 @@ window.referenceFeedback = [
     <div class="panel demo-stack">
       <strong id="reference-venue-popover-title">Pine Ridge Gym</strong>
       <p>Use the east doors for Court 2.</p>
-      <button type="button" class="btn btn--secondary" popovertarget="reference-venue-popover" popovertargetaction="hide">Close venue information</button>
+      <button type="button" class="btn btn--outline" popovertarget="reference-venue-popover" popovertargetaction="hide">Close venue information</button>
     </div>
   </div>
   <details class="panel">
     <summary>Riley Hart · quick profile</summary>
     <p class="muted">Spring 14 Elite · Libero</p>
   </details>
-  <style>
-    .reference-hint { position: relative; }
-    .reference-hint-tip { visibility: hidden; position: absolute; inset: 100% auto auto 0; z-index: 2; padding: .55rem .7rem; border-radius: 7px; width: max-content; max-width: min(220px, 62vw); color: #fff; background: #222327; }
-    .reference-hint:is(:hover, :focus-within) > .reference-hint-tip { visibility: visible; }
-  </style>
 </div>`,
     source: [
       { label: "Dropdown menu", path: "src/components/ui/dropdown-menu.tsx" },
@@ -271,9 +254,13 @@ window.referenceFeedback = [
   },
   {
     id: "alerts-and-status",
-    title: "Alerts, lifecycle badges, and avatars",
+    title: "Status and identity",
     group: "Feedback",
-    description: "Use words for status, color for emphasis, and initials as a fallback when a person has no photograph.",
+    description: "Use a short text badge for record status. Use an alert when someone needs an explanation or action.",
+    rules: [
+      ["Color", "Use green for active or successful, warm orange for draft or attention, neutral for history and red for failure."],
+      ["Identity", "Use a 40 px circular photo with an initials fallback. Keep the person’s name next to it."],
+    ],
     covers: ["Alert","Badge","LifecycleBadge","Avatar","DirectoryResultAvatar","StatusBadge"],
     preview: String.raw`
 <div class="demo-stack">
@@ -286,7 +273,7 @@ window.referenceFeedback = [
     <span class="badge badge--danger">Failed</span>
   </div>
   <div class="demo-row">
-    <span aria-hidden="true" class="demo-inset" style="border-radius:50%;display:grid;place-items:center;width:42px;height:42px;padding:0;font-weight:600">RH</span>
+    <span aria-hidden="true" class="indicator">RH</span>
     <div><strong>Riley Hart</strong><p class="muted">Spring 14 Elite</p></div>
   </div>
 </div>`,
@@ -301,20 +288,24 @@ window.referenceFeedback = [
   },
   {
     id: "toasts-and-refresh",
-    title: "Toasts and refresh",
+    title: "Notifications",
     group: "Feedback",
-    description: "A toast acknowledges a local action. Keep the authoritative status and any necessary recovery action visible on the page.",
+    description: "Use a brief toast to acknowledge success. Keep failures and recovery actions visible inline.",
+    rules: [
+      ["Refresh", "Leave prior results visible and mark them as out of date when a refresh fails."],
+      ["Recovery", "Put Retry beside the failure. Keep the previous query and filters."],
+    ],
     covers: ["Toast","Toaster","Sonner","Notification","Refresh","Inline feedback"],
     preview: String.raw`
 <div class="demo-stack">
   <div class="demo-row">
     <button type="button" class="btn btn--primary" data-demo="Sample preferences saved.">Show a success toast</button>
-    <button type="button" class="btn btn--secondary" data-demo="Refreshed the sample list.">Refresh list</button>
+    <button type="button" class="btn btn--outline" data-demo="Refreshed the sample list.">Refresh list</button>
   </div>
   <div class="notice notice--danger">
     <strong>Couldn’t load the updated roster</strong>
     <p>The previous results are still visible. Try refreshing for the latest version.</p>
-    <button type="button" class="btn btn--secondary" data-demo="Retried the sample refresh.">Retry refresh</button>
+    <button type="button" class="btn btn--outline" data-demo="Retried the sample refresh.">Retry refresh</button>
   </div>
 </div>`,
     source: [
@@ -328,27 +319,31 @@ window.referenceFeedback = [
   },
   {
     id: "loading-empty-access",
-    title: "Loading, progress, empty, and permission states",
+    title: "Loading and access",
     group: "Feedback",
-    description: "Say what is happening and what the user can do next. Keep loading placeholders separate from meaningful empty states.",
+    description: "Match the message to what the system knows. Give users a clear next action.",
+    rules: [
+      ["Loading", "Reserve the layout with placeholders. Use a progress bar when the total is known."],
+      ["Access", "Show a confirmed denial separately from a failed check. A failed check needs a retry."],
+    ],
     covers: ["AppLoader","Skeleton","Progress","Empty state","AccessDenied","FriendlyAccessDenied","RequirePermission"],
     preview: String.raw`
 <div class="demo-grid">
   <section class="panel demo-stack" aria-labelledby="reference-loading-title">
     <h4 class="demo-title" id="reference-loading-title">Loading athlete details</h4>
-    <span class="demo-inset" aria-hidden="true" style="display:block;opacity:.55;height:14px;max-width:60%;padding:0"></span>
-    <span class="demo-inset" aria-hidden="true" style="display:block;opacity:.55;height:14px;max-width:85%;padding:0"></span>
-    <label class="field">Sample import · 6 of 10 records<progress value="6" max="10" style="width:100%;accent-color:#ad3a0a">6 of 10</progress></label>
+    <span class="demo-inset" aria-hidden="true" style="display:block;height:16px;max-width:60%;padding:0;background:var(--line)"></span>
+    <span class="demo-inset" aria-hidden="true" style="display:block;height:16px;max-width:85%;padding:0;background:var(--line)"></span>
+    <label class="field">Sample import · 6 of 10 records<progress value="6" max="10" style="width:100%;accent-color:var(--rust)">6 of 10</progress></label>
   </section>
   <section class="panel demo-stack" aria-labelledby="reference-empty-title">
     <h4 class="demo-title" id="reference-empty-title">No clinics match your filters</h4>
     <p class="muted">Clear the filters to see every upcoming clinic.</p>
-    <button type="button" class="btn btn--secondary" data-demo="Cleared the sample filters.">Clear filters</button>
+    <button type="button" class="btn btn--outline" data-demo="Cleared the sample filters.">Clear filters</button>
   </section>
   <section class="panel demo-stack" aria-labelledby="reference-denied-title">
     <h4 class="demo-title" id="reference-denied-title">You don’t have access to this roster</h4>
     <p class="muted">Contact a club administrator if your responsibilities have changed.</p>
-    <button type="button" class="btn btn--secondary" data-demo="Returned to the sample teams list.">Back to teams</button>
+    <button type="button" class="btn btn--outline" data-demo="Returned to the sample teams list.">Back to teams</button>
   </section>
 </div>`,
     source: [
@@ -362,9 +357,13 @@ window.referenceFeedback = [
   },
   {
     id: "attention-and-prerequisites",
-    title: "Unsaved changes, attention, and prerequisites",
+    title: "Pending work",
     group: "Feedback",
-    description: "Keep unsaved edits visible until resolved. Give ongoing issues a clear next step, and name the exact prerequisite that blocks a task.",
+    description: "Keep unresolved work visible until the issue has been resolved.",
+    rules: [
+      ["Unsaved changes", "Show Save changes and Discard near the edit until it succeeds or the user chooses to discard."],
+      ["Prerequisites", "Name what is missing and provide a direct route to resolve it."],
+    ],
     covers: ["UnsavedChangesBar","StaffAttentionNotice","FeaturePrerequisitesDialog"],
     preview: String.raw`
 <div class="demo-stack">
@@ -378,9 +377,9 @@ window.referenceFeedback = [
   <section class="notice notice--warn" aria-labelledby="reference-attention-title">
     <strong id="reference-attention-title">One registration needs review</strong>
     <p>Riley Hart’s agreement is still pending.</p>
-    <button type="button" class="btn btn--secondary" data-demo="Opened the sample registration.">Review registration</button>
+    <button type="button" class="btn btn--outline" data-demo="Opened the sample registration.">Review registration</button>
   </section>
-  <div class="demo-row"><button type="button" class="btn btn--secondary" data-dialog="reference-prerequisites">View setup requirements</button></div>
+  <div class="demo-row"><button type="button" class="btn btn--outline" data-dialog="reference-prerequisites">View setup requirements</button></div>
 </div>
 <dialog id="reference-prerequisites" class="demo-dialog" aria-labelledby="reference-prerequisites-title" aria-describedby="reference-prerequisites-copy">
   <form method="dialog" class="demo-stack">
@@ -397,38 +396,34 @@ window.referenceFeedback = [
   },
   {
     id: "contextual-help",
-    title: "Help and contextual guidance",
+    title: "Contextual help",
     group: "Feedback",
-    description: "Place a short explanation next to the task and open longer guidance on demand. Give tables help about the information they show.",
-    covers: ["StaffHelpDrawer","DataTableHelpDialog","Contextual guidance"],
+    description: "Place short instructions next to the task. Use a centered dialog for definitions that take longer to read.",
+    rules: [
+      ["Inline", "Keep important requirements visible. Expand optional steps below the relevant control."],
+      ["Table help", "Describe how to interpret the data. Return focus to the trigger when the dialog closes."],
+    ],
+    covers: ["Staff help","Table help","Contextual guidance"],
     preview: String.raw`
 <div class="demo-stack">
-  <section class="panel demo-stack" aria-labelledby="reference-help-area-title">
-    <h4 class="demo-title" id="reference-help-area-title">Clinic registrations</h4>
-    <p class="muted">Archived entries remain available through the status filter.</p>
-    <div class="demo-row">
-      <button type="button" class="btn btn--secondary" data-dialog="reference-help-modal">About this table</button>
-      <button type="button" class="btn btn--quiet" data-dialog="reference-help-drawer">Open staff help</button>
-    </div>
-  </section>
+  <div class="demo-heading">
+    <h3>Clinic registrations</h3>
+    <button type="button" class="btn btn--outline" data-dialog="reference-help-modal">About this table</button>
+  </div>
+  <p class="muted">Use the status filter to include archived registrations.</p>
+  <details>
+    <summary>How do I review an agreement?</summary>
+    <p>Open the registration and choose the agreement under Required documents.</p>
+  </details>
 </div>
-<dialog id="reference-help-modal" class="demo-dialog" aria-labelledby="reference-help-modal-title">
+<dialog id="reference-help-modal" class="demo-dialog" aria-labelledby="reference-help-title">
   <form method="dialog" class="demo-stack">
-    <h4 class="demo-title" id="reference-help-modal-title">About the registrations table</h4>
+    <h3 id="reference-help-title">Registration status</h3>
     <p>Confirmed registrations have a completed agreement. Pending registrations still need attention.</p>
-    <button class="btn btn--secondary" value="close">Close</button>
-  </form>
-</dialog>
-<dialog id="reference-help-drawer" class="demo-dialog demo-drawer" aria-labelledby="reference-help-drawer-title">
-  <form method="dialog" class="demo-stack">
-    <h4 class="demo-title" id="reference-help-drawer-title">Staff help</h4>
-    <details open><summary>Find a registration</summary><p>Use the athlete’s name or filter by session.</p></details>
-    <details><summary>Review an agreement</summary><p>Open the registration and select the agreement under Required documents.</p></details>
-    <button class="btn btn--secondary" value="close">Close help</button>
+    <button class="btn btn--primary" value="close">Done</button>
   </form>
 </dialog>`,
     source: [
-      { label: "Staff help drawer", path: "src/components/help/StaffHelpDrawer.tsx" },
       { label: "Table help dialog", path: "src/components/ui/DataTableHelpDialog.tsx" },
       { label: "Enrollment help note", path: "src/components/acceptance/EnrollmentProcessHelpNote.tsx" },
     ],

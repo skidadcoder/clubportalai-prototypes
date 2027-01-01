@@ -1,30 +1,41 @@
 window.referenceControls = [
   {
     id: "buttons",
-    title: "Buttons and action hierarchy",
+    title: "Buttons",
     group: "Actions",
-    description: "Give the next action a filled primary button. Use secondary, outline, or quiet actions for alternatives. Use destructive styling only for consequences the label names. Tab through the Weekbook examples for focus states. The existing app Button supports 36 px small, 40 px regular, 44 px large, and a 40 × 40 px icon size.",
-    covers: ["Primary", "Secondary", "Outline", "Quiet", "Destructive", "Destructive outline", "Remembered choice", "Disabled", "Pending", "Icon button", "Link variant", "Small, regular, large and icon sizes"],
+    description: "Give each task one filled orange action. Name the result, such as Save team.",
+    rules: [
+      ["Primary", "46 px minimum height, 8 px corners, 16 px horizontal padding. Use 16 px Barlow 600 and dark text on orange."],
+      ["Supporting", "Outline an alternative action. Use a quiet text button for Cancel. Use a 46 × 46 px icon button only when space is tight and label it for screen readers."],
+      ["Removal", "Use a red outline to start a destructive action. Reserve solid red for the final confirmation."],
+      ["Saving", "Keep the label clear and prevent duplicate submissions until the outcome is known."],
+    ],
+    covers: ["Primary","Secondary outline","Quiet","Destructive","Disabled","Pending","Icon","Cancel","Save","Delete","Remembered choice"],
     preview: String.raw`
 <div class="demo-stack">
   <div class="demo-row">
-    <button type="button" class="btn btn--primary" data-demo="Team saved in this example.">Save team</button>
-    <button type="button" class="btn btn--secondary" data-demo="Draft saved in this example.">Save draft</button>
-    <button type="button" class="btn btn--outline" data-demo="Preview opened.">Preview</button>
-    <button type="button" class="btn btn--quiet" data-demo="Changes discarded in this example.">Cancel</button>
+    <button type="button" class="btn btn--primary" data-demo="Sample team saved.">Save team</button>
+    <button type="button" class="btn btn--outline" data-demo="Sample draft saved.">Save draft</button>
+    <button type="button" class="btn btn--quiet" data-demo="Sample edit canceled.">Cancel</button>
   </div>
   <div class="demo-row">
-    <button type="button" class="btn btn--danger" data-demo="A permanent removal would require confirmation.">Remove player</button>
-    <button type="button" class="btn btn--outline btn--danger-outline" data-demo="A move to archive would require confirmation.">Archive team</button>
-    <button type="button" class="btn btn--secondary" data-demo="An existing family contact would be reused.">Use saved contact</button>
-  </div>
-  <div class="demo-row">
-    <button type="button" class="btn btn--primary" disabled>Save team</button>
+    <button type="button" class="btn btn--outline" disabled>Unavailable</button>
     <button type="button" class="btn btn--primary" disabled aria-busy="true">Saving…</button>
-    <button type="button" class="btn btn--outline" aria-label="Add a player" data-demo="An add player form would open."><span aria-hidden="true">+</span></button>
-    <a href="#action-schedule" class="btn btn--quiet">Jump to schedule note</a>
+    <button type="button" class="btn btn--icon" aria-label="Add a player" data-demo="An add player form would open.">+</button>
   </div>
-  <small id="action-schedule" class="muted">Use a link when the destination is known.</small>
+  <div class="demo-row">
+    <button type="button" class="btn btn--danger-outline" data-dialog="remove-draft">Remove draft</button>
+  </div>
+  <dialog class="demo-dialog" id="remove-draft" aria-labelledby="remove-title" role="alertdialog">
+    <form class="demo-stack" method="dialog">
+      <h3 id="remove-title">Remove this draft?</h3>
+      <p>You’ll lose the changes in this sample draft.</p>
+      <div class="demo-row">
+        <button class="btn btn--outline" autofocus>Keep draft</button>
+        <button class="btn btn--danger" data-demo="Sample draft removed.">Remove draft</button>
+      </div>
+    </form>
+  </dialog>
 </div>`,
     source: [
       { label: "Button variants and sizes", path: "src/components/ui/button.tsx" },
@@ -33,9 +44,13 @@ window.referenceControls = [
   },
   {
     id: "links",
-    title: "Links and shareable destinations",
+    title: "Links",
     group: "Actions",
-    description: "Use an internal link for a known record the viewer can open. Show the name as plain text when permission is absent. Keep external destinations and downloads explicit. Use a button for an action that changes state.",
+    description: "Use a link for navigation and a button for an action.",
+    rules: [
+      ["Record access", "Use the record name as the link. If access is denied, show its name as plain text when permitted."],
+      ["Destination", "Name downloads, announce new tabs and keep shareable URLs selectable."],
+    ],
     covers: ["Internal record link", "Plain text for missing permission", "External destination", "Shareable link", "Download affordance"],
     preview: String.raw`
 <div class="demo-stack">
@@ -58,13 +73,18 @@ window.referenceControls = [
   },
   {
     id: "text-fields",
-    title: "Text fields and validation",
+    title: "Text fields",
     group: "Inputs",
-    description: "Keep the label visible and place help beside the field. Surface a form summary plus the specific field error for multi-field errors. Preserve input while saving or retrying. Editable fields need different treatment from read-only data and unavailable actions.",
+    description: "Put a visible label above every field. Place help or an error directly below it.",
+    rules: [
+      ["Dimensions", "Use a 46 px minimum height, 8 px corners and 12 px horizontal padding. Leave 8 px between label, input and hint."],
+      ["Validation", "Mark required fields. Preserve entered values, summarize errors above the form and focus the first blocking field."],
+      ["Read-only", "Allow selection and copying. Disable a field only when the choice is unavailable."],
+    ],
     covers: ["Text", "Email", "Number", "Textarea", "Required", "Optional", "Help text", "Invalid", "Read-only", "Disabled", "Error summary"],
     preview: String.raw`
 <div class="demo-stack">
-  <div class="notice" role="status">Check the team name before saving. <a href="#controls-team-name">Go to team name</a>.</div>
+  <div class="notice notice--danger" role="status">Check the team name before saving. <a href="#controls-team-name">Go to team name</a>.</div>
   <div class="demo-grid">
     <div class="field">
       <label for="controls-team-name">Team name (required)</label>
@@ -73,7 +93,7 @@ window.referenceControls = [
     </div>
     <div class="field">
       <label for="controls-coach-email">Coach email</label>
-      <input class="input" id="controls-coach-email" type="email" autocomplete="email" aria-describedby="controls-coach-help" placeholder="coach@example.test">
+      <input class="input" id="controls-coach-email" type="email" autocomplete="off" aria-describedby="controls-coach-help" placeholder="coach@example.test">
       <small id="controls-coach-help" class="muted">The club uses this for schedule updates.</small>
     </div>
     <div class="field">
@@ -104,10 +124,15 @@ window.referenceControls = [
   },
   {
     id: "choices",
-    title: "Checkboxes, radio buttons, switches, and toggles",
+    title: "Choices and toggles",
     group: "Inputs",
-    description: "Use checkboxes for independent choices, radio buttons for one choice in a group, and switches for settings that take effect immediately. Use toggle buttons to switch a display or view, with the selected state conveyed visually and to assistive technology.",
-    covers: ["Checkbox off/on/mixed/disabled", "Exclusive radio group", "Immediate switch", "Pressed toggle", "Segmented toggle group", "Slider"],
+    description: "Use checkboxes for independent form choices and radio buttons for one choice within a group.",
+    rules: [
+      ["Selection", "Use a 20 px control in a labeled row at least 46 px tall. Show a mixed state when only part of a group is selected."],
+      ["Views", "Use pressed buttons for filters that can be combined. Use a switch for one immediate, reversible setting."],
+      ["Range", "Show the current numeric value and its unit beside the slider."],
+    ],
+    covers: ["Checkbox","Radio group","Mixed","Toggle group","Slider","Multiple selection","Segmented controls"],
     preview: String.raw`
 <div class="demo-stack">
   <div class="demo-grid">
@@ -125,25 +150,19 @@ window.referenceControls = [
       <label class="demo-row"><input type="radio" name="controls-format" disabled> Private lesson (unavailable)</label>
     </fieldset>
   </div>
-  <label class="billing-switch">
-    <span>Send schedule updates</span>
-    <input class="billing-switch__input" type="checkbox" role="switch" checked>
-    <span class="billing-switch__track" aria-hidden="true"></span>
-  </label>
   <div class="demo-row" role="group" aria-label="Calendar overlays">
     <button type="button" class="btn btn--outline" aria-pressed="true" data-toggle>Practices</button>
     <button type="button" class="btn btn--outline" aria-pressed="false" data-toggle>Matches</button>
     <button type="button" class="btn btn--outline" aria-pressed="false" data-toggle>Reminders</button>
   </div>
   <div class="field">
-    <label for="controls-radius">Search radius in miles</label>
+    <label for="controls-radius">Search radius · <output for="controls-radius">25</output> miles</label>
     <input type="range" id="controls-radius" min="5" max="50" step="5" value="25">
   </div>
 </div>`,
     source: [
       { label: "Checkbox", path: "src/components/ui/checkbox.tsx" },
       { label: "Radio group", path: "src/components/ui/radio-group.tsx" },
-      { label: "Switch", path: "src/components/ui/switch.tsx" },
       { label: "Toggle", path: "src/components/ui/toggle.tsx" },
       { label: "Toggle group", path: "src/components/ui/toggle-group.tsx" },
       { label: "Slider", path: "src/components/ui/slider.tsx" }
@@ -151,39 +170,38 @@ window.referenceControls = [
   },
   {
     id: "billing-switch",
-    title: "Billing switch",
+    title: "Switch",
     group: "Inputs",
-    description: "Use Account Billing V4’s orange and focus outline with the app’s 44 × 24 px switch. This example shows or hides paid charges in a fictional billing view.",
-    covers: ["Billing display preference", "Switch on and off", "Disabled switch", "Keyboard focus", "46 px minimum touch row"],
+    description: "Use a switch for an immediate, reversible setting. Show or hide the paid clinic charge below.",
+    rules: [
+      ["Size", "Use a 44 × 24 px track with fully rounded ends and a 20 px thumb. Make the entire label row clickable and at least 46 px tall."],
+      ["State", "Move the thumb to the right and use #FF9655 when on. Use #62636A when off. Keep the label fixed and show On or Off."],
+      ["Keyboard", "Tab to focus and press Space to switch. Use the shared 3 px focus outline with a 3 px gap."],
+      ["Commitment", "Use a checkbox for consent submitted with a form. For payment authorization, show a separate review and confirmation."],
+    ],
+    covers: ["Billing","Switch","Immediate preference","On off","Disabled switch","Paid charges","Keyboard focus"],
     preview: String.raw`
-<section class="panel demo-stack billing-switch-preview" aria-label="Billing display example">
-  <h3 class="demo-title">Charges</h3>
-  <label class="billing-switch">
-    <span>
-      <strong id="billing-paid-label">Show paid charges</strong>
-      <small class="muted" id="billing-paid-help">Include settled charges in this view.</small>
-    </span>
-    <input class="billing-switch__input" type="checkbox" role="switch" aria-labelledby="billing-paid-label" aria-describedby="billing-paid-help" data-billing-display>
-    <span class="billing-switch__track" aria-hidden="true"></span>
-    <span class="billing-switch__state" aria-hidden="true"><span>Off</span><span>On</span></span>
-  </label>
-  <ul class="demo-list" aria-label="Sample charges">
-    <li class="demo-row-item"><span>Season tuition</span><span class="badge">Due</span></li>
-    <li class="demo-row-item billing-switch-preview__paid"><span>Clinic registration</span><span class="badge badge--success">Paid</span></li>
+<section class="charges demo-stack" aria-label="Sample billing">
+  <div class="demo-heading">
+    <h3>Charges</h3>
+    <label class="setting">
+      <span id="billing-paid-label">Show paid charges</span>
+      <input class="switch" type="checkbox" role="switch" aria-labelledby="billing-paid-label" data-billing-display checked>
+      <span class="switch-state" aria-hidden="true"><span>Off</span><span>On</span></span>
+    </label>
+  </div>
+  <ul class="demo-list" aria-label="Charges for Avery Lane">
+    <li class="demo-row-item"><span>Season tuition</span><strong class="amount">$260.00</strong><span class="badge badge--warning">Due</span></li>
+    <li class="demo-row-item" data-settled><span>Skills clinic</span><strong class="amount">$35.00</strong><span class="badge badge--success">Paid</span></li>
   </ul>
-  <details class="demo-inset">
+  <details>
     <summary>Read-only state</summary>
-    <label class="billing-switch">
-      <span>
-        <strong id="billing-locked-label">Show paid charges</strong>
-        <small class="muted" id="billing-locked-help">This view has a fixed display setting.</small>
-      </span>
-      <input class="billing-switch__input" type="checkbox" role="switch" aria-labelledby="billing-locked-label" aria-describedby="billing-locked-help" checked disabled>
-      <span class="billing-switch__track" aria-hidden="true"></span>
-      <span class="billing-switch__state" aria-hidden="true"><span>Off</span><span>On</span></span>
+    <label class="setting">
+      <span><strong id="locked-label">Show paid charges</strong><small class="muted" id="locked-help">This sample view always includes paid charges.</small></span>
+      <input class="switch" type="checkbox" role="switch" aria-labelledby="locked-label" aria-describedby="locked-help" checked disabled>
+      <span class="switch-state" aria-hidden="true"><span>Off</span><span>On</span></span>
     </label>
   </details>
-  <a href="https://skidadcoder.github.io/clubportalai-prototypes/account-billing/preview/">Account Billing V4 visual reference</a>
 </section>`,
     source: [
       { label: "App Switch component", path: "src/components/ui/switch.tsx" },
@@ -192,9 +210,13 @@ window.referenceControls = [
   },
   {
     id: "selects",
-    title: "Selects, autocomplete, and commands",
+    title: "Selects and search",
     group: "Inputs",
-    description: "Use a select for a short fixed list and a searchable picker for a larger set. Display current selection, disabled options, and a useful no-results response. Use the command pattern to surface named shortcuts and actions.",
+    description: "Use a select for a short, fixed set. Use a searchable picker when users need to find an item by name.",
+    rules: [
+      ["Value", "Display the current choice. Name the reason for a disabled option."],
+      ["Commands", "Filter available actions as the user types and show a clear message for zero matches."],
+    ],
     covers: ["Select", "Placeholder option", "Disabled option", "Datalist autocomplete", "Command search", "Commands menu"],
     preview: String.raw`
 <div class="demo-stack">
@@ -241,16 +263,20 @@ window.referenceControls = [
   },
   {
     id: "calendar-otp",
-    title: "Dates, time, and one-time codes",
+    title: "Date and time",
     group: "Inputs",
-    description: "Show the selected date, time zone where relevant, and unavailable choices. Keep dates and codes usable with the keyboard. For a one-time code, paste should work across the full value and errors should explain how to continue.",
-    covers: ["Date", "Time", "Calendar day selection", "Unavailable day", "One-time code entry", "Resend action"],
+    description: "Keep date and time together. Include the time zone in the label when people may be in different locations.",
+    rules: [
+      ["Day selection", "Keep the displayed date and chosen day synchronized. Explain why a date is unavailable."],
+      ["Mobile", "Stack the fields and keep their labels visible. Use a native date or time input for direct entry."],
+    ],
+    covers: ["Date picker","Time picker","Calendar","Day","Unavailable dates"],
     preview: String.raw`
 <div class="demo-stack">
   <div class="demo-grid">
     <div class="field">
       <label for="controls-practice-date">Practice date</label>
-      <input class="input" id="controls-practice-date" type="date" value="2027-03-11">
+      <input class="input" id="controls-practice-date" type="date" value="2027-03-11" min="2027-03-08" max="2027-03-12" aria-describedby="practice-day-status">
     </div>
     <div class="field">
       <label for="controls-practice-time">Start time (Eastern)</label>
@@ -258,7 +284,7 @@ window.referenceControls = [
     </div>
   </div>
   <fieldset class="demo-inset">
-    <legend>Week of March 8</legend>
+    <legend>Available days · March 8–12</legend>
     <div class="demo-row">
       <label><input type="radio" name="controls-calendar-day"> Mon 8</label>
       <label><input type="radio" name="controls-calendar-day"> Tue 9</label>
@@ -266,10 +292,29 @@ window.referenceControls = [
       <label><input type="radio" name="controls-calendar-day" checked> Thu 11</label>
       <label><input type="radio" name="controls-calendar-day"> Fri 12</label>
     </div>
+    <small id="practice-day-status" role="status"></small>
   </fieldset>
+</div>`,
+    source: [
+      { label: "Calendar", path: "src/components/ui/calendar.tsx" },
+      { label: "Input", path: "src/components/ui/input.tsx" }
+    ]
+  },
+  {
+    id: "one-time-code",
+    title: "One-time code",
+    group: "Inputs",
+    description: "Use one labeled input so the entire code can be pasted at once.",
+    rules: [
+      ["Entry", "Keep leading zeros. Show a numeric keyboard and allow pasting the full code."],
+      ["Recovery", "Explain invalid or expired codes inline. Keep the request for a new code next to the field."]
+    ],
+    covers: ["OTP", "Verification", "Login", "Sign-in", "Resend"],
+    preview: String.raw`
+<div class="demo-stack">
   <div class="field">
     <label for="controls-otp">Six-digit example code</label>
-    <input class="input" id="controls-otp" type="text" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" autocomplete="one-time-code" aria-describedby="controls-otp-help" placeholder="000000">
+    <input class="input" id="controls-otp" type="text" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" autocomplete="off" aria-describedby="controls-otp-help" placeholder="000000">
     <small id="controls-otp-help" class="muted">Use any six digits in this example.</small>
   </div>
   <div class="demo-row">
@@ -277,45 +322,92 @@ window.referenceControls = [
   </div>
 </div>`,
     source: [
-      { label: "Calendar", path: "src/components/ui/calendar.tsx" },
-      { label: "One-time code input", path: "src/components/ui/input-otp.tsx" },
-      { label: "Input", path: "src/components/ui/input.tsx" }
+      { label: "One-time code input", path: "src/components/ui/input-otp.tsx" }
+    ]
+  },
+  {
+    id: "amounts",
+    title: "Money and totals",
+    group: "Inputs",
+    description: "Show currency with every amount. Keep the payable total beside the action it affects.",
+    rules: [
+      ["Entry", "Place the currency symbol inside the field and label the currency in words. Accept decimals and keep invalid input available to correct."],
+      ["Display", "Use two decimal places and line up the digits at the right. Label credits explicitly and distinguish previous payments from the balance due."]
+    ],
+    covers: ["Finance", "Amount", "Currency", "USD", "Payment field", "Credit", "Balance", "Price"],
+    preview: String.raw`
+<div class="demo-grid">
+  <label class="field">Payment amount (USD)
+    <span class="amount-field"><span aria-hidden="true">$</span>
+      <input type="text" inputmode="decimal" class="input amount" value="35.00">
+    </span>
+  </label>
+  <dl class="amount">
+    <div class="demo-row-item"><dt>Clinic fee</dt><dd>$50.00</dd></div>
+    <div class="demo-row-item"><dt>Credit applied</dt><dd>−$15.00</dd></div>
+    <div class="demo-row-item"><dt><strong>Due today</strong></dt><dd><strong>$35.00</strong></dd></div>
+  </dl>
+</div>`,
+    source: [{ label: "Payment fields", path: "src/components/finance/ObligationPaymentFields.tsx" }]
+  },
+  {
+    id: "file-input",
+    title: "Files and imports",
+    group: "Inputs",
+    description: "Name the expected format before selection. Confirm the chosen file before importing.",
+    rules: [
+      ["Selection", "Keep a labeled file picker available to keyboard users. Show the chosen filename and a way to clear it."],
+      ["Import", "Show the affected rows and validation issues before committing. Keep failed rows available for correction."]
+    ],
+    covers: ["Upload", "File picker", "CSV", "Attachments", "Documents", "Import"],
+    preview: String.raw`
+<div class="demo-stack">
+  <label class="field">Roster CSV
+    <input type="file" class="input" accept=".csv,text/csv" aria-describedby="file-hint" id="sample-csv">
+    <small class="muted" id="file-hint">Use a sample CSV. This preview only displays the file name.</small>
+  </label>
+  <button type="button" class="btn btn--outline" data-clear-file="sample-csv">Clear file</button>
+</div>`,
+    source: [
+      { label: "CSV uploader", path: "src/components/staff/CsvUploader.tsx" },
+      { label: "Documents", path: "src/pages/org/DocumentsPage.tsx" }
     ]
   },
   {
     id: "directory-controls",
-    title: "Directory search and filter controls",
+    title: "Directory search",
     group: "Inputs",
-    description: "Keep search visible and distinguish search progress, no results, and failure. With a persisted directory, apply filters to the full dataset, update counts and paging, and keep actions available on mobile. This example filters a small fictional list.",
-    covers: ["Search", "Filters drawer trigger", "Removable filter", "Clear all", "Result rows", "Preparing/searching", "Empty results", "Error and retry"],
+    description: "Keep search and a single filter visible above the results. Update the count and list together.",
+    rules: [
+      ["Reset", "Clear all removes the query and the active filter. Keep both available when there are no matches."],
+      ["Results", "Apply filters to the full directory. Separate an empty result from a failed search or a list that has never had any records."],
+    ],
+    covers: ["Search","Filters","Clear all","Results","Directory","No matches"],
     preview: String.raw`
-<div class="demo-stack">
-  <div class="field">
-    <label for="controls-directory-search">Search players</label>
-    <input class="input" id="controls-directory-search" type="search" placeholder="Try Morgan" data-filter="#controls-directory-results">
-  </div>
+<section class="demo-stack" data-directory>
   <div class="demo-row">
-    <button type="button" class="btn btn--outline" data-demo="The filters drawer would show season, team, and player status.">Filters</button>
-    <button type="button" class="btn btn--secondary" aria-pressed="true" data-toggle>Active roster</button>
-    <button type="button" class="btn btn--quiet" data-demo="In the directory, clear all restores the unfiltered results.">Clear all</button>
+    <label class="field">Search players
+      <input class="input" type="search" placeholder="Name or team">
+    </label>
+    <label class="field">Team
+      <select class="input">
+        <option value="">All teams</option>
+        <option>Harbor 14 Navy</option>
+        <option>Harbor 15 White</option>
+      </select>
+    </label>
   </div>
-  <div id="controls-directory-results" class="demo-stack" aria-label="Player search results">
-    <div class="demo-row-item" data-filter-item><strong>Morgan Reed</strong> <small class="muted">Harbor 14 Navy</small></div>
-    <div class="demo-row-item" data-filter-item><strong>Casey Hale</strong> <small class="muted">Harbor 15 White</small></div>
-    <div class="demo-row-item" data-filter-item><strong>Jordan Kim</strong> <small class="muted">Harbor 14 Navy</small></div>
-    <p class="muted" role="status" data-filter-empty hidden>No matches. Try a different player or team name.</p>
+  <div class="demo-heading">
+    <span role="status" data-count>3 players</span>
+    <button type="button" class="btn btn--quiet" data-clear>Clear all</button>
   </div>
-  <details class="demo-inset">
-    <summary>Loading, empty, and error examples</summary>
-    <div class="demo-stack">
-      <div class="notice"><strong>Searching players…</strong> <small>Keep the search term visible.</small></div>
-      <div class="notice"><strong>No players match these filters.</strong> <small>Remove a filter to broaden the results.</small></div>
-      <div class="notice"><strong>Search failed.</strong> <small>Your filters are still selected.</small>
-        <button type="button" class="btn btn--quiet" data-demo="Retry would repeat the same search.">Retry</button>
-      </div>
-    </div>
-  </details>
-</div>`,
+  <ul class="demo-list">
+    <li class="demo-row-item" data-team="Harbor 14 Navy">Morgan Reed <span class="muted">Harbor 14 Navy</span></li>
+    <li class="demo-row-item" data-team="Harbor 15 White">Casey Hale <span class="muted">Harbor 15 White</span></li>
+    <li class="demo-row-item" data-team="Harbor 14 Navy">Jordan Kim <span class="muted">Harbor 14 Navy</span></li>
+  </ul>
+  <p data-empty hidden>No players match these filters. Clear all to see the full directory.</p>
+</section>`,
     source: [
       { label: "Directory search panel", path: "src/components/common/DirectorySearchPanel.tsx" },
       { label: "Result avatar", path: "src/components/common/DirectoryResultAvatar.tsx" },
@@ -324,9 +416,13 @@ window.referenceControls = [
   },
   {
     id: "tabs",
-    title: "Tabs and view selection",
+    title: "Tabs",
     group: "Navigation",
-    description: "Use tabs to switch among related sections while keeping the context fixed. Use links for separate destinations. A selected tab needs a text label, a clear active state, keyboard navigation, and an associated panel.",
+    description: "Use tabs for related views of the same record. Use a link when moving to a new destination.",
+    rules: [
+      ["Active tab", "Use a 3 px rust underline. Keep the selected text visible when the tab list scrolls."],
+      ["Keyboard", "Use Left and Right to change tabs. Home and End select the first and last available tabs."],
+    ],
     covers: ["Active tab", "Tab panel", "Disabled tab", "Page versus tab hierarchy"],
     preview: String.raw`
 <div class="demo-stack">
@@ -349,30 +445,26 @@ window.referenceControls = [
   },
   {
     id: "breadcrumbs-pagination",
-    title: "Breadcrumbs and pagination",
+    title: "Breadcrumbs and pages",
     group: "Navigation",
-    description: "Use breadcrumbs to show the current location and links back to known destinations. Pagination needs a current page, reachable previous and next actions, and an accurate result range. Reset or clamp the page when filtering reduces the result set.",
+    description: "Use breadcrumbs for location. Show the current result range beside page controls.",
+    rules: [
+      ["Location", "Link each available ancestor. Mark the current destination with plain text."],
+      ["Paging", "Keep the count accurate after filtering and reset the page when the filter changes. Disable unavailable directions."],
+    ],
     covers: ["Breadcrumb ancestry", "Current page", "Previous/next", "Disabled previous", "Result count", "Pagination overflow"],
     preview: String.raw`
 <div class="demo-stack">
   <nav class="demo-row" aria-label="Breadcrumb">
-    <a href="#controls-staff-landing">Club admin</a><span aria-hidden="true">/</span>
-    <a href="#controls-teams-landing">Teams</a><span aria-hidden="true">/</span>
+    <a href="#staff-workspace">Club admin</a><span aria-hidden="true">/</span>
+    <a href="#search-and-lists">Teams</a><span aria-hidden="true">/</span>
     <span aria-current="page">Harbor 14 Navy</span>
   </nav>
-  <div class="demo-row">
-    <span class="muted" id="controls-staff-landing">Club admin</span>
-    <span class="muted" id="controls-teams-landing">Team directory</span>
-  </div>
-  <nav class="demo-row" aria-label="Team directory pages">
-    <button type="button" class="btn btn--quiet" disabled>Previous</button>
-    <button type="button" class="btn btn--outline" aria-current="page" aria-label="Page 1, current page">1</button>
-    <button type="button" class="btn btn--quiet" aria-label="Page 2" data-demo="The next page of teams would load.">2</button>
-    <span aria-hidden="true">…</span>
-    <button type="button" class="btn btn--quiet" aria-label="Page 6" data-demo="The final page of teams would load.">6</button>
-    <button type="button" class="btn btn--quiet" data-demo="The next page of teams would load.">Next</button>
+  <nav class="demo-row" aria-label="Team directory pages" data-paging>
+    <button type="button" class="btn btn--outline" data-step="-1" disabled>Previous</button>
+    <span role="status">1–10 of 26 teams · Page 1 of 3</span>
+    <button type="button" class="btn btn--outline" data-step="1">Next</button>
   </nav>
-  <small class="muted">Showing 1–10 of 53 teams</small>
 </div>`,
     source: [
       { label: "Breadcrumb", path: "src/components/ui/breadcrumb.tsx" },
@@ -382,49 +474,29 @@ window.referenceControls = [
   },
   {
     id: "navigation-menus",
-    title: "Navigation menus and sidebar",
+    title: "Navigation",
     group: "Navigation",
-    description: "Keep current destination visible across wide and narrow layouts. Use navigation menus for destination groups, a sidebar for sustained workspace navigation, and a menu bar for grouped application commands. Use the app components for full keyboard behavior.",
+    description: "Keep destinations in a consistent order. Use persistent navigation on wide screens and an inline menu on phones.",
+    rules: [
+      ["Current location", "Mark the active destination in text and with aria-current. Keep account controls separate from page actions."],
+      ["Commands", "Keep page tools together. Collapse secondary actions behind a labeled menu."],
+    ],
     covers: ["Main navigation", "Current destination", "Sidebar", "Navigation menu", "Menu bar", "Narrow navigation disclosure", "Theme control reference"],
     preview: String.raw`
 <div class="demo-stack">
-  <nav class="demo-row" aria-label="Example workspace destinations">
-    <a href="#controls-nav-overview" aria-current="page">Overview</a>
-    <a href="#controls-nav-team">Teams</a>
-    <details>
-      <summary>More</summary>
-      <div class="demo-stack">
-        <a href="#controls-nav-schedule">Schedule</a>
-        <a href="#controls-nav-messages">Messages</a>
-      </div>
-    </details>
+  <nav class="demo-row" aria-label="Workspace">
+    <strong aria-current="page">Overview</strong>
+    <a href="#search-and-lists">Teams</a>
+    <a href="#schedule-and-calendar">Schedule</a>
+    <a href="#inbox-and-thread">Messages</a>
   </nav>
-  <div class="demo-grid">
-    <aside class="panel">
-      <nav class="demo-stack" aria-label="Example staff sidebar">
-        <strong>Coach workspace</strong>
-        <a href="#controls-nav-overview" aria-current="page">Overview</a>
-        <a href="#controls-nav-team">Teams</a>
-        <a href="#controls-nav-schedule">Schedule</a>
-        <a href="#controls-nav-messages">Messages</a>
-      </nav>
-    </aside>
-    <div class="demo-inset">
-      <details>
-        <summary>Schedule tools</summary>
-        <div class="demo-stack">
-          <button type="button" class="btn btn--quiet" data-demo="The schedule view is up to date.">Refresh schedule</button>
-          <button type="button" class="btn btn--quiet" data-demo="A schedule export would be prepared.">Export schedule</button>
-        </div>
-      </details>
-      <div class="demo-row" aria-label="Example navigation destinations">
-        <small id="controls-nav-overview">Overview</small>
-        <small id="controls-nav-team">Teams</small>
-        <small id="controls-nav-schedule">Schedule</small>
-        <small id="controls-nav-messages">Messages</small>
-      </div>
+  <details class="demo-inset">
+    <summary>Schedule tools</summary>
+    <div class="demo-row">
+      <button type="button" class="btn btn--outline" data-demo="Sample schedule refreshed.">Refresh schedule</button>
+      <button type="button" class="btn btn--quiet" data-demo="An export would be prepared.">Export schedule</button>
     </div>
-  </div>
+  </details>
 </div>`,
     source: [
       { label: "Navigation menu", path: "src/components/ui/navigation-menu.tsx" },
@@ -435,10 +507,14 @@ window.referenceControls = [
   },
   {
     id: "identity-and-next-steps",
-    title: "Club identity, availability, and next steps",
+    title: "Identity and next steps",
     group: "Navigation",
-    description: "Use a recognizable club mark with useful alternative text and a platform fallback. Give planned features clear availability copy and a route to something people can use now. A next-steps panel should name the remaining actions in order and disappear when there are no steps to show.",
-    covers: ["Brand logo and fallback", "Light and dark branding", "Logo heights 32/40/48 px", "Planned feature", "Available alternative", "Ordered next steps"],
+    description: "Anchor the page with the club mark and keep the next available action visible.",
+    rules: [
+      ["Identity", "Use a 40 px high club mark with its natural proportions and the club name as alternative text. Fall back to the club name."],
+      ["Availability", "Explain when an unavailable feature opens. List the actions people can take now."],
+    ],
+    covers: ["Logo","Brand","Availability","Coming soon","Next steps"],
     preview: String.raw`
 <div class="demo-stack">
   <div class="demo-row" aria-label="Club identity">

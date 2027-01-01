@@ -1,9 +1,13 @@
 window.referencePatterns = [
   {
     id: "staff-workspace",
-    title: "Staff and coach workspaces",
+    title: "Staff workspace",
     group: "Page patterns",
-    description: "Keep workspace navigation separate from the work on the page. Use a clear title and keep the task action near it.",
+    description: "Keep the workspace identity and navigation above the page title. Align the main action with the title.",
+    rules: [
+      ["Hierarchy", "Use the everyday page title size, 38 px on desktop and 34 px on mobile. Keep the season beside the work it scopes."],
+      ["Navigation", "Keep the current section clear. Wrap or expand navigation inline on a phone."],
+    ],
     covers: [
       "Persistent navigation and a visible workspace switcher",
       "Page heading, season context, and one primary action",
@@ -11,22 +15,21 @@ window.referencePatterns = [
     ],
     preview: String.raw`
 <div class="demo-stack">
-  <div class="demo-inset demo-row">
+  <div class="demo-heading">
     <strong>Northside Volleyball</strong>
-    <button type="button" class="btn btn--quiet" data-demo="Workspace choices would open here.">Staff workspace</button>
-    <button type="button" class="btn btn--outline" data-demo="Role-appropriate navigation would open here.">Open navigation</button>
+    <details>
+      <summary>Staff workspace</summary>
+      <a href="#family-workspace">Family workspace</a>
+    </details>
   </div>
-  <nav class="demo-row" aria-label="Staff workspace example">
-    <button type="button" class="btn btn--quiet" data-demo="The Overview page would open.">Overview</button>
-    <button type="button" class="btn btn--secondary" aria-current="page" data-demo="Teams is the current page.">Teams</button>
-    <button type="button" class="btn btn--quiet" data-demo="The Events page would open.">Events</button>
+  <nav class="demo-row" aria-label="Staff workspace">
+    <a href="#dashboard-priority">Overview</a>
+    <strong aria-current="page">Teams</strong>
+    <a href="#schedule-and-calendar">Events</a>
   </nav>
-  <div class="demo-row">
-    <div>
-      <p class="muted">Spring 2027</p>
-      <h3 class="demo-title">Teams</h3>
-    </div>
-    <button type="button" class="btn btn--primary" data-demo="The add team form would open.">Add team</button>
+  <div class="demo-heading">
+    <div><h3 class="page-title">Teams</h3><p class="muted">Spring 2027</p></div>
+    <button type="button" class="btn btn--primary" data-demo="The team form would open.">Add team</button>
   </div>
 </div>`,
     source: [
@@ -38,9 +41,13 @@ window.referencePatterns = [
   },
   {
     id: "family-workspace",
-    title: "Family and athlete workspaces",
+    title: "Family workspace",
     group: "Page patterns",
-    description: "Use a club-branded frame and keep the selected athlete visible when the information belongs to that athlete.",
+    description: "Keep the selected athlete visible near their activity, team and schedule.",
+    rules: [
+      ["Scope", "Keep account preferences at the family level. Show only billing information available to the payer."],
+      ["Mobile", "Stack identity and destinations, preserving the selected athlete."],
+    ],
     covers: [
       "Club identity, signed-in account controls, and visible active navigation",
       "Athlete context on details, schedules, and eligible billing views",
@@ -54,7 +61,7 @@ window.referencePatterns = [
   </div>
   <nav class="demo-row" aria-label="Family workspace example">
     <button type="button" class="btn btn--quiet" data-demo="Family home would open.">Home</button>
-    <button type="button" class="btn btn--secondary" aria-current="page" data-demo="Athletes is the current section.">Athletes</button>
+    <button type="button" class="btn btn--outline" aria-current="page" data-demo="Athletes is the current section.">Athletes</button>
     <button type="button" class="btn btn--quiet" data-demo="Family schedule would open.">Schedule</button>
   </nav>
   <div class="panel demo-stack">
@@ -77,9 +84,13 @@ window.referencePatterns = [
   },
   {
     id: "public-and-auth",
-    title: "Public pages and sign-in",
+    title: "Public entry and sign-in",
     group: "Page patterns",
-    description: "A public entry page explains the opportunity before someone starts. Sign-in provides one focused task and a clear return to the requested page.",
+    description: "Explain eligibility, time and cost before sign-in. Return people to the requested task after sign-in.",
+    rules: [
+      ["Public page", "Use the landing title for the main opportunity. Give the sign-in form its own guided task title."],
+      ["Access", "Offer retry when a check fails. Explain denied access only when it is confirmed."],
+    ],
     covers: [
       "Club identity, eligibility, date, cost, and a clear way to start",
       "Readable club colors and a compact, labeled sign-in form",
@@ -89,18 +100,18 @@ window.referencePatterns = [
 <div class="demo-grid">
   <section class="panel demo-stack" aria-label="Public registration entry">
     <p class="muted">Northside Volleyball</p>
-    <h3 class="demo-title">Spring skills clinic</h3>
+    <h3 class="landing-title">Spring skills clinic</h3>
     <p>March 14 · 10:00 AM<br>Grades 6–8 · $35 per athlete</p>
     <div>
       <button type="button" class="btn btn--primary" data-demo="The fictional registration journey would open.">Start registration</button>
     </div>
   </section>
   <section class="panel demo-stack" aria-label="Sign-in example">
-    <h3 class="demo-title">Continue with email</h3>
+    <h3 class="task-title">Continue with email</h3>
     <p class="muted">Return to the clinic registration after sign-in.</p>
     <label class="field">
       Email address
-      <input class="input" type="email" autocomplete="email" placeholder="family@example.test">
+      <input class="input" type="email" autocomplete="off" placeholder="family@example.test">
     </label>
     <div>
       <button type="button" class="btn btn--outline" data-demo="In the app, this would request a one-time sign-in code. This preview sends nothing.">Send sign-in code</button>
@@ -115,9 +126,13 @@ window.referencePatterns = [
   },
   {
     id: "dashboard-priority",
-    title: "Dashboard and attention",
+    title: "Dashboard",
     group: "Page patterns",
-    description: "Surface work that needs a decision first. Group related updates underneath, with one clearly featured next action.",
+    description: "Put the outstanding decision first. Reserve a charcoal panel for the featured action.",
+    rules: [
+      ["Hierarchy", "Use one everyday title, a thin priority row, then section headings. Keep general updates quieter."],
+      ["Responsive", "Stack sections on phones. Keep the next event accessible through the schedule."],
+    ],
     covers: [
       "Heading, time context, action-needed row, and quiet updates",
       "Featured panel with one primary action",
@@ -127,7 +142,7 @@ window.referencePatterns = [
 <div class="demo-stack">
   <div>
     <p class="muted">Saturday, March 14</p>
-    <h3 class="demo-title">Your weekend</h3>
+    <h3 class="page-title">Your weekend</h3>
   </div>
   <div class="notice notice--warn demo-row">
     <div>
@@ -144,7 +159,7 @@ window.referencePatterns = [
         <li class="demo-row-item">Spring practice calendar is available.</li>
       </ul>
     </div>
-    <div class="demo-stack demo-inset">
+    <div class="demo-stack panel panel--featured">
       <p class="muted">Next up · Tomorrow</p>
       <h4 class="demo-title">Spring Rally</h4>
       <p>Check-in at 8:00 AM · Court 3</p>
@@ -161,60 +176,66 @@ window.referencePatterns = [
   },
   {
     id: "search-and-lists",
-    title: "Tables, search, and filters",
+    title: "Filtered lists",
     group: "Page patterns",
-    description: "Keep search available, summarize active filters, and show accurate result counts. Preserve row information and actions when the table becomes cards.",
-    covers: [
-      "Search, a Filters drawer, removable filter labels, and Clear all",
-      "Sorting across the full result set, deterministic pagination, and accurate counts",
-      "An example of no matches is ‘No teams match these filters’. ‘No teams yet’ is misleading when filters hide existing teams.",
+    description: "Keep search visible. Open several filters together in a centered dialog and show applied filters beside the result count.",
+    rules: [
+      ["Results", "Filter and sort the full list before paging. Reset to the first valid page and report an accurate count."],
+      ["Phone", "Replace wide rows with stacked records. Keep the filter summary, sorting and the same actions."],
+      ["No matches", "Show the active filters and a way to clear them. Reserve “No teams yet” for an empty directory."],
     ],
+    covers: ["Filter dialog","Sort","Search","Chips","Table","Mobile cards","Clear all","Zero results"],
     preview: String.raw`
-<div class="demo-stack">
+<section class="demo-stack" data-teams>
+  <h3 class="page-title">Teams</h3>
   <div class="demo-row">
-    <h3 class="demo-title">Teams</h3>
-    <span class="muted">3 teams</span>
+    <input class="input" type="search" aria-label="Search teams" placeholder="Search teams or coaches">
+    <button type="button" class="btn btn--outline" data-dialog="team-filters">Filters</button>
   </div>
   <div class="demo-row">
-    <label class="field">Search teams <input class="input" type="search"></label>
-    <button type="button" class="btn btn--outline" data-demo="The filter drawer would open with Clear and Apply controls.">Filters</button>
+    <span role="status" data-count>3 teams</span>
+    <button class="btn btn--outline" data-chip="season" hidden></button>
+    <button class="btn btn--outline" data-chip="status" hidden></button>
+    <button class="btn btn--quiet" data-clear hidden>Clear all</button>
   </div>
-  <div class="demo-row" aria-label="Active team filters">
-    <button type="button" class="btn btn--secondary" aria-label="Remove season filter Spring 2027" data-demo="The Spring 2027 filter would be removed.">Spring 2027 ×</button>
-    <button type="button" class="btn btn--quiet" data-demo="Search and filters would be cleared.">Clear all</button>
-  </div>
-  <div class="table-frame" role="region" aria-label="Team table" tabindex="0">
-  <table class="demo-table" aria-label="Team results sorted by team name">
-    <thead>
-      <tr>
-        <th scope="col" aria-sort="ascending"><button type="button" class="btn btn--quiet" data-demo="All matching teams would be sorted in reverse name order.">Team ↑</button></th>
-        <th scope="col">Coach</th>
-        <th scope="col">Action</th>
-      </tr>
-    </thead>
+  <dialog class="demo-dialog" id="team-filters" aria-labelledby="team-filter-title">
+    <form method="dialog" class="demo-stack">
+      <h3 id="team-filter-title">Filter teams</h3>
+      <label class="field">Season
+        <select name="season" class="input"><option value="">All seasons</option><option>Spring 2027</option><option>Fall 2026</option></select>
+      </label>
+      <label class="field">Status
+        <select name="status" class="input"><option value="">All statuses</option><option>Active</option><option>Archived</option></select>
+      </label>
+      <div class="demo-row">
+        <button type="reset" class="btn btn--quiet">Clear</button>
+        <button type="submit" value="cancel" class="btn btn--outline">Cancel</button>
+        <button type="submit" value="apply" class="btn btn--primary">Apply</button>
+      </div>
+    </form>
+  </dialog>
+  <table class="demo-table" data-cards aria-label="Team results">
+    <thead><tr>
+      <th scope="col" aria-sort="ascending"><button class="btn btn--quiet" data-sort>Team ↑</button></th>
+      <th scope="col">Coach</th><th scope="col">Season</th><th scope="col">Status</th><th scope="col">Action</th>
+    </tr></thead>
     <tbody>
-      <tr><th scope="row">13U Blue</th><td>Morgan Lee</td><td><button type="button" class="btn btn--quiet" aria-label="View 13U Blue" data-demo="The 13U Blue team would open.">View</button></td></tr>
-      <tr><th scope="row">14U Silver</th><td>Sam Rivera</td><td><button type="button" class="btn btn--quiet" aria-label="View 14U Silver" data-demo="The 14U Silver team would open.">View</button></td></tr>
-      <tr><th scope="row">15U Gold</th><td>Kai Brooks</td><td><button type="button" class="btn btn--quiet" aria-label="View 15U Gold" data-demo="The 15U Gold team would open.">View</button></td></tr>
+      <tr data-season="Spring 2027" data-status="Active">
+        <th scope="row">13U Blue</th><td data-label="Coach">Morgan Lee</td><td data-label="Season">Spring 2027</td><td>Active</td>
+        <td><button type="button" class="btn btn--quiet" aria-label="View 13U Blue" data-demo="The 13U Blue record would open.">View</button></td>
+      </tr>
+      <tr data-season="Spring 2027" data-status="Active">
+        <th scope="row">14U Silver</th><td data-label="Coach">Sam Rivera</td><td data-label="Season">Spring 2027</td><td>Active</td>
+        <td><button type="button" class="btn btn--quiet" aria-label="View 14U Silver" data-demo="The 14U Silver record would open.">View</button></td>
+      </tr>
+      <tr data-season="Fall 2026" data-status="Archived">
+        <th scope="row">15U Gold</th><td data-label="Coach">Kai Brooks</td><td data-label="Season">Fall 2026</td><td>Archived</td>
+        <td><button type="button" class="btn btn--quiet" aria-label="View 15U Gold" data-demo="The 15U Gold record would open.">View</button></td>
+      </tr>
     </tbody>
   </table>
-  </div>
-  <div class="demo-row">
-    <span class="muted">Showing 1–3 of 3 · Page 1 of 1</span>
-    <button type="button" class="btn btn--outline" disabled>Previous</button>
-    <button type="button" class="btn btn--outline" disabled>Next</button>
-  </div>
-  <details class="demo-inset">
-    <summary>Phone layout example</summary>
-    <div class="demo-stack">
-      <p class="muted">The same filters, count, sort, and pagination are available above and below the cards.</p>
-      <div class="panel demo-row">
-        <div><strong>13U Blue</strong><p>Coach · Morgan Lee</p></div>
-        <button type="button" class="btn btn--quiet" aria-label="View 13U Blue" data-demo="The 13U Blue team would open.">View</button>
-      </div>
-    </div>
-  </details>
-</div>`,
+  <p data-empty hidden>No teams match these filters. Change a filter or clear all.</p>
+</section>`,
     source: [
       { label: "List interaction standards", path: "docs/domain/product.md#interaction-standards" },
       { label: "Existing filtered staff list", path: "src/pages/org/UniformFittingsPage.tsx" },
@@ -223,9 +244,13 @@ window.referencePatterns = [
   },
   {
     id: "record-detail",
-    title: "Record details and tabs",
+    title: "Record details",
     group: "Page patterns",
-    description: "Make the record identity and key facts easy to confirm. Put actions and related information in the context where they belong.",
+    description: "Open a full page for one record. Keep identity, key facts and related tabs together.",
+    rules: [
+      ["Context", "Keep the record name and its status above the tabs. Reserve the main action for the current record."],
+      ["Access", "Use a link for an accessible record. Use plain text when the person may see the name but cannot open it."],
+    ],
     covers: [
       "Stable record header, next actions, status text, and related sections",
       "Tabs for related sections, with a keyboard-accessible selected state",
@@ -233,25 +258,22 @@ window.referencePatterns = [
     ],
     preview: String.raw`
 <div class="demo-stack">
-  <div class="demo-row">
-    <div>
-      <p class="muted">Player record</p>
-      <h3 class="demo-title">Avery Lane</h3>
-    </div>
-    <span class="badge">Enrolled</span>
+  <div class="demo-heading">
+    <h3 class="page-title">Avery Lane</h3><span class="badge badge--success">Enrolled</span>
   </div>
-  <div class="demo-row" aria-label="Record sections">
-    <button type="button" class="btn btn--secondary" aria-current="page" data-demo="Overview is the current section.">Overview</button>
-    <button type="button" class="btn btn--quiet" data-demo="Avery’s participation history would open.">Participation</button>
-    <button type="button" class="btn btn--quiet" data-demo="Avery’s notes would open for authorized staff.">Notes</button>
+  <div class="demo-row" role="tablist" aria-label="Player sections">
+    <button class="btn" role="tab" id="player-summary" aria-selected="true" aria-controls="player-facts" data-tab="player-facts">Overview</button>
+    <button class="btn" role="tab" id="player-teams" aria-selected="false" aria-controls="player-history" data-tab="player-history" tabindex="-1">Participation</button>
+    <button class="btn" role="tab" id="player-notes" aria-selected="false" aria-controls="player-log" data-tab="player-log" tabindex="-1">Notes</button>
   </div>
-  <dl class="panel demo-grid">
-    <div><dt class="muted">Team</dt><dd>14U Silver</dd></div>
-    <div><dt class="muted">Season</dt><dd>Spring 2027</dd></div>
-  </dl>
-  <div>
-    <button type="button" class="btn btn--outline" data-demo="The team record would open for authorized staff.">View team record</button>
+  <div id="player-facts" role="tabpanel" aria-labelledby="player-summary">
+    <dl class="record-summary demo-grid">
+      <div><dt class="muted">Team</dt><dd>14U Silver</dd></div>
+      <div><dt class="muted">Season</dt><dd>Spring 2027</dd></div>
+    </dl>
   </div>
+  <div role="tabpanel" id="player-history" aria-labelledby="player-teams" hidden>Joined 14U Silver in January 2027.</div>
+  <div role="tabpanel" id="player-log" aria-labelledby="player-notes" hidden>No staff notes yet.</div>
 </div>`,
     source: [
       { label: "Existing player workspace", path: "src/pages/org/PlayerWorkspacePage.tsx" },
@@ -261,9 +283,13 @@ window.referencePatterns = [
   },
   {
     id: "schedule-and-calendar",
-    title: "Schedules and calendars",
+    title: "Schedule",
     group: "Page patterns",
-    description: "Organize upcoming activities around dates. Show time, location, and whose activity it is in the same order across calendar and list views.",
+    description: "Group events by date. Show time, title, athlete and location in the same order for each event.",
+    rules: [
+      ["Scope", "Keep the week and current athlete filter visible. Label unavailable activities in words."],
+      ["Rows", "Align times in the first column. Let details wrap on mobile without hiding the event action."],
+    ],
     covers: [
       "Period navigation, labeled scope filters, and a readable agenda",
       "Selected day and activity status are understandable without color",
@@ -279,18 +305,18 @@ window.referencePatterns = [
     </div>
   </div>
   <label class="field">Show activities for
-    <select class="input"><option>All athletes</option><option>Avery Lane</option><option>Jordan Lane</option></select>
+    <select id="activity-scope" class="input"><option>All athletes</option><option>Avery Lane</option><option>Jordan Lane</option></select>
   </label>
   <div class="panel demo-stack">
     <h4>Saturday, March 14</h4>
     <ul class="demo-list">
-      <li class="demo-row-item demo-row">
-        <span>8:00 AM</span>
+      <li class="demo-row-item demo-row schedule-line">
+        <span class="activity-time">8:00 AM</span>
         <div><strong>Spring Rally</strong><p class="muted">Avery Lane · Fieldhouse Court 3</p></div>
         <button type="button" class="btn btn--quiet" data-demo="Spring Rally details would open.">View event</button>
       </li>
-      <li class="demo-row-item demo-row">
-        <span>10:00 AM</span>
+      <li class="demo-row-item demo-row schedule-line">
+        <span class="activity-time">10:00 AM</span>
         <div><strong>Skills clinic</strong><p class="muted">Jordan Lane · North Gym</p></div>
         <button type="button" class="btn btn--quiet" data-demo="Skills clinic details would open.">View clinic</button>
       </li>
@@ -304,9 +330,13 @@ window.referencePatterns = [
   },
   {
     id: "inbox-and-thread",
-    title: "Inbox and conversations",
+    title: "Messages",
     group: "Page patterns",
-    description: "Keep the sender, recipient context, timestamp, and unread state visible. Use a split view when it fits and a separate conversation when space is limited.",
+    description: "Show who sent a message, which team it concerns and when it arrived.",
+    rules: [
+      ["Inbox", "Use an Unread label alongside any visual marker. Open the selected conversation beside the list on wide screens."],
+      ["Phone", "Open the conversation in a single column with a clear path back to messages."],
+    ],
     covers: [
       "Scannable message rows and a clearly titled conversation",
       "Unread appears in text alongside any visual indicator",
@@ -347,55 +377,64 @@ window.referencePatterns = [
   },
   {
     id: "forms-and-overlays",
-    title: "Forms, steps, and overlays",
+    title: "Guided forms",
     group: "Workflows",
-    description: "Use a routed page for extended work, a shared modal for a bounded form, a drawer for a focused contextual action, and a confirmation dialog for a short consequential choice.",
+    description: "Use a full page for a multi-step task. Keep progress visible and preserve answers when people return to an earlier step.",
+    rules: [
+      ["Steps", "Name the current step and what Continue does. Use the 42 px task title on desktop and 35 px on mobile."],
+      ["Edits", "Use a centered dialog for a short correction, then return to the current step. Keep any error next to the field."],
+      ["Recovery", "Preserve inputs on failed submits. Focus the first invalid field and show a summary when several fields need attention."],
+    ],
     covers: [
       "Show progress and let users review earlier steps on a longer form",
       "Keep a visible title and reachable completion actions around one scrolling body",
       "Preserve entered values after errors and put a summary above the form and a message beside each affected field",
     ],
     preview: String.raw`
-<div class="demo-grid">
-  <section class="panel demo-stack" aria-label="Multistep form example">
-    <p class="muted">Step 2 of 4 · Athlete</p>
-    <h3 class="demo-title">Who’s registering?</h3>
-    <fieldset class="demo-stack">
-      <legend>Choose an athlete</legend>
-      <label><input type="radio" name="reference-athlete" checked> Avery Lane</label>
-      <label><input type="radio" name="reference-athlete"> Jordan Lane</label>
-    </fieldset>
-    <div class="demo-row">
-      <button type="button" class="btn btn--quiet" data-demo="The contact information step would open.">Back</button>
-      <button type="button" class="btn btn--primary" data-demo="The agreements step would open.">Continue to agreements</button>
-    </div>
-  </section>
-  <section class="panel demo-stack" aria-label="Bounded modal form error example">
-    <h3 class="demo-title">Edit contact details</h3>
-    <div class="notice notice--danger">Check the email address before saving.</div>
-    <label class="field">
-      Email address (required)
-      <input class="input" type="email" value="family@" required aria-invalid="true" aria-describedby="reference-email-error">
-      <small id="reference-email-error">Enter a complete email address.</small>
+<div class="demo-stack">
+  <p class="muted">Step 2 of 4 · Athlete</p>
+  <h3 class="task-title">Who’s registering?</h3>
+  <fieldset class="demo-inset">
+    <legend>Choose an athlete</legend>
+    <label><input type="radio" name="reference-athlete" checked> Avery Lane</label>
+    <label><input type="radio" name="reference-athlete"> Jordan Lane</label>
+  </fieldset>
+  <div class="demo-heading">
+    <span id="reference-contact">family@example.test</span>
+    <button class="btn btn--quiet" data-dialog="contact-dialog">Edit contact</button>
+  </div>
+  <div class="demo-row">
+    <button type="button" class="btn btn--quiet" data-demo="The contact information step would open.">Back</button>
+    <button type="button" class="btn btn--primary" data-demo="The agreements step would open.">Continue to agreements</button>
+  </div>
+</div>
+<dialog id="contact-dialog" class="demo-dialog" aria-labelledby="edit-contact-title">
+  <form method="dialog" class="demo-stack">
+    <h3 id="edit-contact-title">Edit contact</h3>
+    <label class="field">Email address (required)
+      <input type="email" autocomplete="off" required class="input" value="family@example.test">
     </label>
     <div class="demo-row">
-      <button type="button" class="btn btn--quiet" data-demo="The current form would close after the applicable draft handling.">Cancel</button>
-      <button type="button" class="btn btn--primary" data-demo="The form would validate and retain the entered values.">Save changes</button>
+      <button class="btn btn--quiet" formnovalidate value="cancel">Cancel</button>
+      <button class="btn btn--primary" value="save">Save changes</button>
     </div>
-  </section>
-</div>`,
+  </form>
+</dialog>`,
     source: [
       { label: "Shared form and review modal", path: "src/components/ui/standard-modal.tsx" },
-      { label: "Contextual drawer", path: "src/components/common/Drawer.tsx" },
       { label: "Short confirmation", path: "src/components/ui/alert-dialog.tsx" },
       { label: "Form and focus standards", path: "docs/domain/product.md#interaction-standards" },
     ],
   },
   {
     id: "review-and-confirm",
-    title: "Review, payment, and confirmation",
+    title: "Review and confirmation",
     group: "Workflows",
-    description: "Before commitment, show what the family selected, what is due now, and how to correct it. Show a confirmation only after the outcome is verified.",
+    description: "Before a payment, show the payer what they selected, what is due now and how to make a correction.",
+    rules: [
+      ["Review", "Label the final action with the amount and the result. Prevent a second submission while the first is processing."],
+      ["Confirmation", "Show success only when confirmed. Include the amount paid, reference and next step."],
+    ],
     covers: [
       "Editable review summary with party, activity, date, and cost",
       "A clear final action that repeats the amount and the outcome",
@@ -405,7 +444,7 @@ window.referencePatterns = [
 <div class="demo-grid">
   <section class="panel demo-stack" aria-label="Payment review example">
     <p class="muted">Step 4 of 4</p>
-    <h3 class="demo-title">Review your registration</h3>
+    <h3 class="task-title">Review your registration</h3>
     <dl class="demo-stack">
       <div class="demo-row"><dt>Athlete</dt><dd>Avery Lane</dd></div>
       <div class="demo-row"><dt>Clinic</dt><dd>March 14 · Spring skills clinic</dd></div>
@@ -433,9 +472,14 @@ window.referencePatterns = [
   },
   {
     id: "payment-exceptions",
-    title: "Payment recovery and payer access",
+    title: "Payment recovery",
     group: "Workflows",
-    description: "Separate a confirmed failure from a result still being checked. Keep athlete access separate from authority to pay.",
+    description: "Keep pending, declined and restricted states distinct. Preserve the information needed to recover.",
+    rules: [
+      ["Pending", "Keep the reference visible. Offer a status check while the result is uncertain."],
+      ["Declined", "Allow a retry only after a confirmed failure. Keep previously entered information where permitted."],
+      ["Access", "An athlete’s schedule may be visible to a parent who cannot see another payer’s balance or actions."],
+    ],
     covers: [
       "A pending payment keeps its reference and has a status check without a second payment action",
       "A confirmed failure explains the outcome and offers the applicable recovery",
@@ -473,9 +517,14 @@ window.referencePatterns = [
   },
   {
     id: "system-states",
-    title: "Loading, empty, and recovery states",
+    title: "Page states",
     group: "Workflows",
-    description: "Use the state that reflects what actually happened. Keep recoverable work visible and give users a specific next action whenever one is available.",
+    description: "Use the state that reflects what actually happened. Keep recoverable work and an available action in view.",
+    rules: [
+      ["Empty", "An empty directory can offer creation. An empty search needs Clear filters."],
+      ["Errors", "Keep current values while retrying. Explain which action failed and how to retry."],
+      ["Access", "For read-only access, show permitted facts and explain who can make changes."],
+    ],
     covers: [
       "Initial loading, refresh over known data, and saving are distinct from completion",
       "A new empty view, filtered zero results, and failure have different explanations and actions",
@@ -515,7 +564,7 @@ window.referencePatterns = [
     <p class="muted">Saving</p>
     <h3 class="demo-title">Saving your changes…</h3>
     <p>Your selections stay on screen while the save finishes.</p>
-    <div><button type="button" class="btn btn--secondary" disabled>Saving…</button></div>
+    <div><button type="button" class="btn btn--outline" disabled>Saving…</button></div>
   </section>
 </div>`,
     source: [
