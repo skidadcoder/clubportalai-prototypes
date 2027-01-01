@@ -21,9 +21,11 @@ The header defaults to System and follows changes to the device theme. Light and
 
 [Foundations](https://skidadcoder.github.io/clubportalai-prototypes/weekbook-design-reference/#color) shows the active colors. Select **Copy CSS variables** to get both palettes and the mobile sizes. Use the named properties from [styles.css](styles.css) and set `data-theme="dark"` on the root for dark mode. Use `data-surface="dark"` for a dark region in a light page. [theme.js](theme.js) applies the preference before the first paint.
 
-Keep primary buttons orange with dark text. Use `--action` for underlined links and focus outlines. It resolves to ink on light surfaces and orange on dark surfaces. Keep the same sizing, layout and interactions across modes.
+Keep primary buttons orange with dark text. Use `--action` for underlined links and default focus outlines. It resolves to ink on light surfaces and orange on dark surfaces. Keep the same sizing, layout and interactions across modes.
 
 Use one 3 px focus outline. On controls, a −1 px offset covers the existing border without resizing the control. Suppress hover shadows while keyboard focus is visible. Use the surface text color on orange controls and the error color for invalid fields. On inline links, replace the underline with the outline at a 2 px offset.
+
+For [text fields](https://skidadcoder.github.io/clubportalai-prototypes/weekbook-design-reference/#text-fields), use `--field-focus` for the outline and `--field-focus-bg` for the editable fill. Keep read-only backgrounds unchanged and preserve the red outline for invalid fields.
 
 ## Maintaining the reference
 

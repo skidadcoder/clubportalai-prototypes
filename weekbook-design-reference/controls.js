@@ -184,10 +184,11 @@ window.referenceControls = [
     description: "Put a visible label above every field. Place help or an error directly below it.",
     rules: [
       ["Dimensions", "Use a 46 px minimum height, 8 px corners and 12 px horizontal padding. Leave 8 px between label, input and hint."],
+      ["Focus", "Use one 3 px soft orange outline (#C77949) with a −1 px offset. Tint editable fields #FFF7F1 in light mode and #322A29 in dark mode. Keep the read-only fill unchanged and invalid fields outlined in red."],
       ["Validation", "Mark required fields. Preserve entered values, summarize errors above the form and focus the first blocking field."],
       ["Read-only", "Allow selection and copying. Disable a field only when the choice is unavailable."],
     ],
-    covers: ["Text", "Email", "Number", "Textarea", "Required", "Optional", "Help text", "Invalid", "Read-only", "Disabled", "Error summary"],
+    covers: ["Text", "Email", "Number", "Textarea", "Required", "Optional", "Help text", "Invalid", "Read-only", "Disabled", "Error summary", "Text field focus", "Highlight"],
     preview: String.raw`
 <div class="demo-stack">
   <div class="notice notice--danger" role="status">Check the team name before saving. <a href="#controls-team-name">Go to team name</a>.</div>

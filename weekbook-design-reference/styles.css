@@ -11,6 +11,9 @@
   --orange: #ff9655;
   --orange-ink: #24190f;
   --action: var(--ink);
+  /* 75% orange over ink for the edge, 8% orange over the panel for the fill. */
+  --field-focus: #c77949;
+  --field-focus-bg: #fff7f1;
   --on-dark: #fafaf8;
   --warm: #fff0e7;
   --success: #216348;
@@ -61,6 +64,7 @@
   --trim: #898c95;
   --featured: #2b2c31;
   --action: var(--orange);
+  --field-focus-bg: #322a29;
   --warm: #402c21;
   --success: #8eddb5;
   --success-bg: #19392e;
@@ -116,10 +120,16 @@ summary + * { margin-top: 8px; }
   padding: 10px 12px; border: 1px solid var(--trim); border-radius: var(--radius-control);
   background: var(--card); font: 400 var(--type-body)/var(--leading-body) var(--body);
 }
+.input:where(textarea, input:not([type]), input[type=text], input[type=search], input[type=email],
+  input[type=number], input[type=tel], input[type=url], input[type=password]):focus {
+  outline: var(--focus-width) solid var(--field-focus);
+  outline-offset: var(--focus-offset);
+  background-color: var(--field-focus-bg);
+}
 .input[readonly] { background: var(--paper); }
 .input::placeholder { color: var(--muted); opacity: 1; }
 .input[aria-invalid="true"] { border-color: var(--danger); }
-.input[aria-invalid="true"]:focus-visible { outline-color: var(--danger); }
+.input[aria-invalid="true"]:focus { outline-color: var(--danger); background-color: var(--card); }
 .input:disabled { color: var(--muted); background: var(--line); }
 textarea { resize: vertical; }
 .btn {

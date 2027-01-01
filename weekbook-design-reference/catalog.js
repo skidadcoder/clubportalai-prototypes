@@ -58,7 +58,8 @@ async function copy(text, confirmation) {
 const colorRoles = [
   ['paper', 'Page'], ['card', 'Panel'], ['ink', 'Text'], ['muted', 'Supporting text'],
   ['featured', 'Featured panel'], ['orange', 'Primary action'], ['orange-ink', 'On orange'],
-  ['action', 'Links and focus'], ['line', 'Divider'], ['trim', 'Control border'],
+  ['action', 'Links and default focus'], ['field-focus', 'Text field focus'], ['field-focus-bg', 'Focused field fill'],
+  ['line', 'Divider'], ['trim', 'Control border'],
   ['segment-track', 'Segmented track'], ['segment-fill', 'Selected segment']
 ];
 const theme = getComputedStyle(document.documentElement);
