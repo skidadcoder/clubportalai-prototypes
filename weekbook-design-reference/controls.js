@@ -114,7 +114,8 @@ window.referenceControls = [
     group: "Actions",
     description: "Use the three dots for secondary actions on one row or card. Keep the main action visible.",
     rules: [
-      ["Placement", "Put the button at the right edge of the row or the top right of a card. Show only permitted actions. Hide the button when none are available."],
+      ["Placement", "Pin the button 8 px from the card’s top and right inner edges, even when the title wraps. Leave at least 12 px between the title and button. In a table, use the rightmost column."],
+      ["Access", "Show only permitted actions. Hide the button when none are available."],
       ["Button", "Center a 16 px vertical ellipsis in a 46 × 46 px button with 8 px corners. Name the record in the accessible label, such as “Team actions for 14U Silver”."],
       ["Menu", "Align the right edges with a 4 px gap. Use a 208 px panel with 14 px corners, 8 px padding and 46 px rows. Open above when space below is tight."],
       ["Order", "Use short verb labels. Separate Archive or Delete at the bottom, color it red and ask for confirmation in a centered dialog."],
@@ -122,12 +123,14 @@ window.referenceControls = [
     ],
     covers: ["Vertical ellipsis menu", "⋮", "Kebab menu", "More actions", "MoreVertical", "EllipsisVertical", "Three dots", "Three-dot menu", "3 dots", "Overflow menu", "Row actions", "Card actions", "Team actions", "Dropdown menu", "Edit team", "Archive team"],
     preview: String.raw`
-<section class="team-example" aria-labelledby="sample-team-name">
+<section class="panel action-card team-example" aria-labelledby="sample-team-name">
   <div class="team-heading">
-    <h3 id="sample-team-name">14U Silver</h3>
+    <div class="demo-row">
+      <h3 id="sample-team-name">14U Silver</h3>
+      <span class="badge badge--success" data-team-status>Active</span>
+    </div>
     <p class="muted">Spring 2027 · Coach Sam Rivera</p>
   </div>
-  <span class="badge badge--success" data-team-status>Active</span>
   ${rowActionButton('team', 'Team actions for 14U Silver')}
   <div class="action-menu" id="team-menu" popover role="menu" aria-labelledby="team-actions">
     <button type="button" role="menuitem" tabindex="-1" data-dialog="edit-sample-team">

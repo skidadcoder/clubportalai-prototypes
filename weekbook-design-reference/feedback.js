@@ -232,7 +232,7 @@ window.referenceFeedback = [
       <button type="button" class="btn btn--outline" popovertarget="reference-venue-popover" popovertargetaction="hide">Close venue information</button>
     </div>
   </div>
-  <div class="demo-heading panel">
+  <div class="panel action-card">
     <details>
       <summary>Riley Hart · quick profile</summary>
       <p class="muted">Spring 14 Elite · Libero</p>

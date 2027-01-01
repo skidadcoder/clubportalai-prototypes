@@ -67,8 +67,6 @@ function wireActionMenu(trigger) {
     event.preventDefault();
     items[next].focus();
   });
-  menu.addEventListener('click', event => {
-    // Return to the trigger before opening a dialog so closing it restores focus.
-    if (event.target.closest('[role="menuitem"]')) close();
-  });
+  // Keep the popover padding out of the touch targets. Restore focus before a dialog opens.
+  for (const item of items) item.addEventListener('click', close);
 }
