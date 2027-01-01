@@ -4,9 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#191a1d">
+  <meta name="color-scheme" content="light dark">
   <meta name="description" content="Weekbook design foundations, accessible controls, and reusable page patterns for ClubPortalAI.">
   <title>Design reference · ClubPortalAI</title>
   <link rel="icon" href="data:,">
+  <script src="theme.js"></script>
   <link rel="stylesheet" href="../weekbook-registration/assets/fonts.css">
   <link rel="stylesheet" href="styles.css">
   <script defer src="controls.js"></script>
@@ -16,7 +18,7 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to reference</a>
-  <header class="masthead">
+  <header class="masthead" data-surface="dark">
     <div class="wrap masthead-inner">
       <a class="brand" href="../">ClubPortalAI <span>Design reference</span></a>
       <nav aria-label="Sections">
@@ -26,6 +28,12 @@
         <a href="#examples">Screens</a>
       </nav>
       <a class="source-link" href="https://github.com/skidadcoder/clubportalai-prototypes/tree/main/weekbook-design-reference">Source code <span aria-hidden="true">↗</span></a>
+      <fieldset class="view-switch appearance">
+        <legend class="sr-only">Color theme</legend>
+        <label><input class="sr-only" type="radio" name="appearance" value="system" checked>System</label>
+        <label><input class="sr-only" type="radio" name="appearance" value="light">Light</label>
+        <label><input class="sr-only" type="radio" name="appearance" value="dark">Dark</label>
+      </fieldset>
     </div>
   </header>
   <div class="wrap workspace">
@@ -86,9 +94,10 @@
             <p class="caption">Use 1.1 line height for headings, 24 px for body text and 20 px for labels and hints. Use mobile sizes at 760 px and below.</p>
           </section>
           <section id="color" class="rule-section">
-            <h2>Color</h2>
-            <p class="muted">Use dark text on orange. Pair each status with words. Select a swatch to copy its value.</p>
+            <h2>Color <span id="palette-mode"></span></h2>
+            <p class="muted">System follows your device. Choose Light or Dark in the header to override it. Select a swatch to copy its value.</p>
             <div id="palette"></div>
+            <p class="caption">Copying CSS variables includes both themes. <a href="theme.js">View theme code</a></p>
           </section>
         </div>
         <section class="rule-section" id="spacing">
@@ -99,7 +108,7 @@
             <div><dt>Page width</dt><dd>Use a centered 1,340 px maximum for everyday work and 1,088 px for guided tasks. Use 40 px side gutters on desktop and 20 px on mobile.</dd></div>
             <div><dt>Controls</dt><dd>Buttons and text fields have a 46 px minimum height, 8 px corners and 16 px text. Use a 44 × 24 px switch track and 20 px checkboxes and radio buttons in 46 px rows.</dd></div>
             <div><dt>Surfaces</dt><dd>Separate rows with 1 px lines. Use a 14 px corner radius for a panel or dialog. Reserve charcoal panels for the featured action.</dd></div>
-            <div><dt>Focus</dt><dd>Use a 3 px outline with a 3 px gap. On charcoal, use the primary orange for contrast.</dd></div>
+            <div><dt>Links and focus</dt><dd>Use ink on light surfaces and primary orange on dark surfaces. Underline text links. Give keyboard focus a 3 px outline with a 3 px gap.</dd></div>
           </dl>
         </section>
         <section class="rule-section" id="decisions">
@@ -117,7 +126,7 @@
       </section>
       <section id="examples" aria-labelledby="examples-title" hidden>
         <h1 id="examples-title">Weekbook screens</h1>
-        <p class="lede">These are the original prototypes. For shared sizes and colors, use <a href="#foundations">Foundations</a>.</p>
+        <p class="lede">These screenshots keep the original Weekbook colors in both modes. For current sizes and colors, use <a href="#foundations">Foundations</a>.</p>
         <div id="screenshot-examples"></div>
         <details class="detail-block">
         <summary>Original measurements at 1,320 px and 390 px</summary>

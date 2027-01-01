@@ -58,19 +58,31 @@ async function copy(text, confirmation) {
 const colorRoles = [
   ['paper', 'Page'], ['card', 'Panel'], ['ink', 'Text'], ['muted', 'Supporting text'],
   ['featured', 'Featured panel'], ['orange', 'Primary action'], ['orange-ink', 'On orange'],
-  ['rust', 'Text action'], ['line', 'Divider'], ['segment-track', 'Segmented switch'], ['focus', 'Focus']
+  ['action', 'Links and focus'], ['line', 'Divider'], ['trim', 'Control border'],
+  ['segment-track', 'Segmented track'], ['segment-fill', 'Selected segment']
 ];
 const theme = getComputedStyle(document.documentElement);
-for (const [name, label] of colorRoles) {
-  const value = theme.getPropertyValue('--' + name).trim().toUpperCase();
+const swatches = colorRoles.map(([name, label]) => {
   const swatch = element('button', 'swatch', label);
   swatch.type = 'button';
-  swatch.style.setProperty('--sample', value);
-  swatch.append(element('code', '', value));
-  swatch.setAttribute('aria-label', 'Copy ' + label + ' ' + value);
-  swatch.addEventListener('click', () => copy(value, value + ' copied'));
+  const code = element('code');
+  swatch.style.setProperty('--sample', 'var(--' + name + ')');
+  swatch.append(code);
+  swatch.addEventListener('click', () => copy(code.textContent, code.textContent + ' copied'));
   document.getElementById('palette').append(swatch);
+  return { name, label, swatch, code };
+});
+function updatePalette() {
+  const dark = document.documentElement.dataset.theme === 'dark';
+  document.getElementById('palette-mode').textContent = dark ? '· Dark' : '· Light';
+  for (const { name, label, swatch, code } of swatches) {
+    const value = theme.getPropertyValue('--' + name).trim().toUpperCase();
+    swatch.setAttribute('aria-label', 'Copy ' + label + ' ' + value);
+    code.textContent = value;
+  }
 }
+document.addEventListener('themechange', updatePalette);
+updatePalette();
 for (const step of [1, 2, 3, 4, 5, 6, 8, 12]) {
   const spacing = theme.getPropertyValue('--space-' + step).trim();
   const sample = element('span', '', spacing);
@@ -83,16 +95,16 @@ document.getElementById('copy-tokens').addEventListener('click', () => {
     const declarations = [...rule.style].map(name =>
       indent + '  ' + name + ': ' + rule.style.getPropertyValue(name).trim() + ';'
     );
-    return [indent + ':root {', ...declarations, indent + '}'].join('\n');
+    return [indent + rule.selectorText + ' {', ...declarations, indent + '}'].join('\n');
   }
   const rules = [];
   for (const rule of styles.cssRules) {
-    if (rule.selectorText === ':root') rules.push(variables(rule));
+    if (rule.selectorText?.startsWith(':root')) rules.push(variables(rule));
     if (rule instanceof CSSMediaRule && rule.cssRules[0]?.selectorText === ':root') {
       rules.push('@media ' + rule.conditionText + ' {\n' + variables(rule.cssRules[0], '  ') + '\n}');
     }
   }
-  copy(rules.join('\n\n'), 'CSS variables copied for desktop and mobile.');
+  copy(rules.join('\n\n'), 'Light and dark CSS variables copied for desktop and mobile.');
 });
 const billingViews = document.getElementById('billing-views');
 billingViews.innerHTML = billingViewSwitch('summary-billing');
@@ -104,7 +116,7 @@ summarySwitch.addEventListener('change', updateSummary);
 updateSummary();
 
 const basics = [
-  { id: 'foundations', title: 'Foundations', covers: ['Typography fonts page size color spacing radius focus width CSS variables'] },
+  { id: 'foundations', title: 'Foundations', covers: ['Typography fonts page size color spacing radius focus width CSS variables system light dark mode theme appearance contrast'] },
   { id: 'decisions', title: 'Choosing a pattern', covers: ['Usage rules'] },
   { id: 'examples', title: 'Weekbook screens', covers: ['Connected Registration annotations screenshots'] }
 ];

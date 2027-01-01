@@ -9,6 +9,14 @@
 3. Keep a simple filter inline. Use a centered dialog for several filters, a short edit or a short review. Use a full page for a record or multi-step workflow. Apply the same choices on phones.
 4. Open a control or pattern for its example, rules and source links. Copy HTML copies the sample markup. See [styles.css](styles.css) for presentation and [catalog.js](catalog.js) for local preview behavior. Use the existing React components in the app and follow the owning Issue and app contracts for actual behavior.
 
+## Light and dark mode
+
+The header defaults to System and follows changes to the device theme. Light and Dark save a preference for this reference in the current browser. Choosing System clears it. The original Weekbook screenshots keep their source colors.
+
+[Foundations](https://skidadcoder.github.io/clubportalai-prototypes/weekbook-design-reference/#color) shows the active colors. Select **Copy CSS variables** to get both palettes and the mobile sizes. Use the named properties from [styles.css](styles.css) and set `data-theme="dark"` on the root for dark mode. Use `data-surface="dark"` for a dark region in a light page. [theme.js](theme.js) applies the preference before the first paint.
+
+Keep primary buttons orange with dark text. Use `--action` for underlined links and focus outlines. It resolves to ink on light surfaces and orange on dark surfaces. Keep the same sizing, layout and interactions across modes.
+
 ## Maintaining the reference
 
 The static page uses the Barlow fonts from the sibling Registration prototype. Serve the gallery root when previewing locally.

@@ -202,8 +202,8 @@ window.referenceControls = [
     description: "Choose one view at a time. Only the content below the switch changes.",
     rules: [
       ["When to use", "Switch between two or more views inside a section. Use underlined tabs for the main sections of a record. Use an on/off switch for one setting."],
-      ["Track", "Use a light gray track (#EBEBE8) with a 1 px border, 14 px corners, 4 px padding and 4 px between options."],
-      ["Options", "Use equal widths, 48 px height, 8 px corners and 16 px Barlow. The selected option has a white background, a checkmark and 600 weight. Use 400 for the others."],
+      ["Track", "Use the segmented track color (#EBEBE8 in light mode, #151619 in dark mode) with a 1 px border, 14 px corners, 4 px padding and 4 px between options."],
+      ["Options", "Use equal widths, 48 px height, 8 px corners and 16 px Barlow. Mark the selection with a checkmark, 600 weight and a raised surface (#FFFFFF in light mode, #373940 in dark mode). Use 400 for the other labels."],
       ["More options", "Add one tab and matching panel per view. Always keep one selected. If the longest label and checkmark cannot fit on one line, use a labeled select."],
       ["Keyboard", "Tab enters at the selected option. Left and Right switch views. Home and End select the first and last options."],
     ],
@@ -235,7 +235,7 @@ ${viewSwitch('schedule', 'Schedule view', [
     description: "Turn one reversible setting on or off immediately. Try showing or hiding the paid clinic charge below.",
     rules: [
       ["Size", "Use a 44 × 24 px track with fully rounded ends and a 20 px thumb. Make the entire label row clickable and at least 46 px tall."],
-      ["State", "Move the thumb to the right and use #FF9655 when on. Use #62636A when off. Keep the label fixed and show On or Off."],
+      ["State", "Move the thumb to the right and use #FF9655 when on. Use the muted color when off (#62636A in light mode, #B8BAC2 in dark mode). Keep the label fixed and show On or Off."],
       ["Keyboard", "Tab to focus and press Space to switch. Use the shared 3 px focus outline with a 3 px gap."],
       ["Commitment", "Use a checkbox for consent submitted with a form. For payment authorization, show a separate review and confirmation."],
     ],
@@ -480,7 +480,7 @@ ${viewSwitch('schedule', 'Schedule view', [
     group: "Navigation",
     description: "Use underlined tabs for the main sections of a record. Use a segmented switch for views inside one section.",
     rules: [
-      ["Active tab", "Use a 3 px rust underline. Keep the selected text visible when the tab list scrolls."],
+      ["Active tab", "Use a 3 px underline in the link color. Keep the selected text visible when the tab list scrolls."],
       ["Keyboard", "Use Left and Right to change tabs. Home and End select the first and last available tabs."],
     ],
     covers: ["Active tab", "Tab panel", "Disabled tab", "Page versus tab hierarchy"],

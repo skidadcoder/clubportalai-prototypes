@@ -5,7 +5,7 @@ window.referenceFeedback = [
     group: "Content",
     description: "Use a card when a group of facts belongs to one record. Use dividers for repeated rows.",
     rules: [
-      ["Shape", "Use a white surface, 1 px divider color border, 14 px corners and 24 px padding."],
+      ["Shape", "Use the panel color (#FFFFFF in light mode, #202125 in dark mode), a 1 px divider border, 14 px corners and 24 px padding."],
       ["Actions", "Place the record title first and put management actions inside the same card. Use a single link for navigation."],
     ],
     covers: ["Card","ManagementCard"],
@@ -333,7 +333,7 @@ window.referenceFeedback = [
     <h4 class="demo-title" id="reference-loading-title">Loading athlete details</h4>
     <span class="demo-inset" aria-hidden="true" style="display:block;height:16px;max-width:60%;padding:0;background:var(--line)"></span>
     <span class="demo-inset" aria-hidden="true" style="display:block;height:16px;max-width:85%;padding:0;background:var(--line)"></span>
-    <label class="field">Sample import · 6 of 10 records<progress value="6" max="10" style="width:100%;accent-color:var(--rust)">6 of 10</progress></label>
+    <label class="field">Sample import · 6 of 10 records<progress value="6" max="10" style="width:100%">6 of 10</progress></label>
   </section>
   <section class="panel demo-stack" aria-labelledby="reference-empty-title">
     <h4 class="demo-title" id="reference-empty-title">No clinics match your filters</h4>
@@ -420,7 +420,7 @@ window.referenceFeedback = [
   <form method="dialog" class="demo-stack">
     <h3 id="reference-help-title">Registration status</h3>
     <p>Confirmed registrations have a completed agreement. Pending registrations still need attention.</p>
-    <button class="btn btn--primary" value="close">Done</button>
+    <div class="demo-row"><button class="btn btn--primary" value="close">Done</button></div>
   </form>
 </dialog>`,
     source: [
