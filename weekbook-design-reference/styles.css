@@ -314,6 +314,38 @@ main { padding-block: var(--space-8); min-width: 0; }
 .field { display: grid; gap: 8px; font: 600 var(--type-small)/var(--leading-small) var(--body); min-width: 0; }
 .field-error { color: var(--danger); font-weight: 600; }
 [popover] { color: var(--ink); }
+.team-example {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center;
+  gap: var(--space-4);
+}
+.team-example .badge { align-self: center; justify-self: start; }
+.team-heading .muted { margin-top: var(--space-1); }
+.demo-heading:has(> .menu-trigger) { flex-wrap: nowrap; }
+.menu-trigger { flex: none; }
+.btn.menu-trigger { color: var(--ink); background: transparent; border-color: transparent; }
+.btn.menu-trigger:is(:enabled:hover, [aria-expanded=true]) { background: var(--segment-track); box-shadow: none; }
+.action-menu {
+  position: fixed; inset: auto; margin: 0; padding: var(--space-2);
+  width: min(208px, 100vw - 32px); max-height: calc(100dvh - 32px); overflow: auto;
+  background: var(--card); color: var(--ink); border: 1px solid var(--line);
+  border-radius: var(--radius-card); box-shadow: 0 6px 20px rgb(0 0 0 / 14%);
+}
+.action-menu [role=menuitem] {
+  display: flex; align-items: center; gap: var(--space-3); width: 100%;
+  min-height: var(--control-height); padding: var(--space-2) var(--space-3);
+  text-align: left; border: 0; border-radius: var(--radius-control);
+  color: var(--ink); background: transparent; font-weight: 600;
+}
+.action-menu [role=menuitem]:hover { background: var(--segment-track); }
+.action-menu [role=separator] { height: 1px; background: var(--line); margin: var(--space-1) 0; }
+.action-menu .menu-danger[role=menuitem] { color: var(--danger); }
+.action-menu .menu-danger[role=menuitem]:hover { background: var(--danger-bg); }
+@media (max-width: 560px) {
+  .team-example { grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-2); }
+  .team-example .badge { grid-column: 1; }
+  .team-example .menu-trigger, .team-example [data-reset-team] { grid-column: 2; grid-row: 1; align-self: start; }
+  .team-example [data-reset-team] { grid-row: 2; }
+}
 .entry-preview input:not(.input, .switch), progress { accent-color: var(--action); }
 .entry-preview :is([type=checkbox], [type=radio]):not(.switch) { width: 20px; height: 20px; margin: 0; vertical-align: middle; flex: none; }
 .entry-preview label:has(> :is([type=checkbox], [type=radio])):not(.setting) { display: flex; min-height: var(--control-height); gap: 8px; align-items: center; cursor: pointer; flex-wrap: nowrap; }

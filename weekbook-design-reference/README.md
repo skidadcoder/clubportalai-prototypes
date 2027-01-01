@@ -9,6 +9,12 @@
 3. Keep a simple filter inline. Use a centered dialog for several filters, a short edit or a short review. Use a full page for a record or multi-step workflow. Apply the same choices on phones.
 4. Open a control or pattern for its example, rules and source links. Copy HTML copies the sample markup. See [styles.css](styles.css) for presentation and [catalog.js](catalog.js) for local preview behavior. Use the existing React components in the app and follow the owning Issue and app contracts for actual behavior.
 
+## Row and card actions
+
+Use the [vertical ellipsis menu](https://skidadcoder.github.io/clubportalai-prototypes/weekbook-design-reference/#vertical-ellipsis) for secondary actions on one record. Keep the primary action visible. Name the record in the button label and omit actions the user cannot perform. Hide the trigger when the menu would be empty.
+
+For a static preview, give each trigger and menu unique IDs, load [action-menu.js](action-menu.js) and call `wireActionMenu(trigger)` once per button. The edit and archive dialogs in [catalog.js](catalog.js) change only sample data. Use the app’s shared dropdown menu for application code.
+
 ## Light and dark mode
 
 The header defaults to System and follows changes to the device theme. Light and Dark save a preference for this reference in the current browser. Choosing System clears it. The original Weekbook screenshots keep their source colors.

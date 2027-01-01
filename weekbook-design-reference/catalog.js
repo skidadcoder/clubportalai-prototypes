@@ -229,6 +229,7 @@ function renderEntry(entry) {
   const common = element('div', 'source-list');
   common.append(link('styles.css', 'Shared CSS'), link('catalog.js', 'Preview behavior'));
   if (entry.id === 'segmented-switch') common.append(link('controls.js', 'Switch examples'));
+  if (preview.querySelector('.action-menu')) common.append(link('action-menu.js', 'Menu behavior'));
   const app = element('div', 'source-list');
   for (const source of entry.source) app.append(link(repository + source.path, source.label));
   sources.append(element('p', 'muted', 'Copy the preview HTML with its shared styles. The app links point to existing React components and behavior.'), common, app);
@@ -374,7 +375,56 @@ function wireDirectory(list) {
   refresh();
 }
 
+function wireTeamExample(example) {
+  const trigger = example.querySelector('#team-actions');
+  const title = example.querySelector('#sample-team-name');
+  const original = title.textContent;
+  const status = example.querySelector('[data-team-status]');
+  const reset = example.querySelector('[data-reset-team]');
+  const edit = example.querySelector('#edit-sample-team');
+  const archive = example.querySelector('#archive-sample-team');
+  const input = edit.querySelector('input');
+
+  function rename(name) {
+    title.textContent = name;
+    input.value = name;
+    trigger.setAttribute('aria-label', 'Team actions for ' + name);
+    archive.querySelector('[data-team-name]').textContent = name;
+  }
+  function setArchived(archived) {
+    status.textContent = archived ? 'Archived' : 'Active';
+    status.classList.toggle('badge--success', !archived);
+    trigger.hidden = archived;
+    reset.hidden = !archived;
+    (archived ? reset : trigger).focus();
+  }
+  edit.querySelector('[data-cancel-edit]').addEventListener('click', () => edit.close('cancel'));
+  edit.addEventListener('close', () => {
+    if (edit.returnValue === 'save') {
+      rename(input.value.trim());
+      showMessage('Sample team updated.');
+    } else {
+      input.value = title.textContent;
+    }
+    edit.returnValue = '';
+  });
+  archive.addEventListener('close', () => {
+    if (archive.returnValue === 'archive') {
+      setArchived(true);
+      showMessage('Sample team archived.');
+    }
+    archive.returnValue = '';
+  });
+  reset.addEventListener('click', () => {
+    rename(original);
+    setArchived(false);
+  });
+}
+
 function wirePreview(preview) {
+  preview.querySelectorAll('[aria-haspopup="menu"][popovertarget]').forEach(wireActionMenu);
+  const teamExample = preview.querySelector('.team-example');
+  if (teamExample) wireTeamExample(teamExample);
   if (preview.querySelector('.view-switch')) {
     const active = billingViews.querySelector('[aria-selected="true"]');
     const matchingTab = preview.querySelector('#' + active.id.replace('summary-', ''));

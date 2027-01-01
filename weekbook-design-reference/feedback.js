@@ -201,7 +201,7 @@ window.referenceFeedback = [
     id: "menus-and-hints",
     title: "Menus and hints",
     group: "Overlays",
-    description: "Use a named menu for actions. Put supporting facts in a popover and brief hints in a tooltip.",
+    description: "Label page actions in words. Use the vertical ellipsis for one record, a popover for facts and a tooltip for a short hint.",
     rules: [
       ["Access", "Give context actions and hover details a visible button or disclosure that also works by keyboard and touch."],
       ["Hints", "Show optional hints on focus and hover. Keep essential instructions in the page."],
@@ -215,13 +215,6 @@ window.referenceFeedback = [
       <div class="demo-stack">
         <button type="button" class="btn btn--quiet" data-demo="Opened the sample clinic editor.">Edit clinic</button>
         <button type="button" class="btn btn--quiet" data-demo="Sample clinic link selected.">Share clinic</button>
-      </div>
-    </details>
-    <details class="panel">
-      <summary>Actions for Riley</summary>
-      <div class="demo-stack">
-        <button type="button" class="btn btn--quiet" data-demo="Opened the sample athlete details.">View athlete</button>
-        <button type="button" class="btn btn--quiet" data-demo="Opened the sample note form.">Add a note</button>
       </div>
     </details>
   </div>
@@ -239,10 +232,18 @@ window.referenceFeedback = [
       <button type="button" class="btn btn--outline" popovertarget="reference-venue-popover" popovertargetaction="hide">Close venue information</button>
     </div>
   </div>
-  <details class="panel">
-    <summary>Riley Hart · quick profile</summary>
-    <p class="muted">Spring 14 Elite · Libero</p>
-  </details>
+  <div class="demo-heading panel">
+    <details>
+      <summary>Riley Hart · quick profile</summary>
+      <p class="muted">Spring 14 Elite · Libero</p>
+    </details>
+    ${rowActionButton('player', 'Player actions for Riley Hart')}
+    <div class="action-menu" id="player-menu" popover role="menu" aria-labelledby="player-actions">
+      <button type="button" role="menuitem" tabindex="-1" data-demo="Opened the sample athlete details.">View athlete</button>
+      <button type="button" role="menuitem" tabindex="-1" data-demo="Opened the sample note form.">Add a note</button>
+    </div>
+  </div>
+  <a href="#vertical-ellipsis">Vertical ellipsis menu guidelines</a>
 </div>`,
     source: [
       { label: "Dropdown menu", path: "src/components/ui/dropdown-menu.tsx" },

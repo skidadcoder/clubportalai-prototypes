@@ -25,6 +25,16 @@ function billingViewSwitch(id) {
   ]);
 }
 
+// The same button is used in the team and player examples.
+function rowActionButton(id, label) {
+  return `<button class="btn btn--icon menu-trigger" type="button" aria-label="${label}"
+    aria-haspopup="menu" aria-expanded="false" aria-controls="${id}-menu" popovertarget="${id}-menu" id="${id}-actions">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+      <circle cx="8" cy="2.5" r="1.7"/><circle cx="8" cy="8" r="1.7"/><circle cx="8" cy="13.5" r="1.7"/>
+    </svg>
+  </button>`;
+}
+
 window.referenceControls = [
   {
     id: "buttons",
@@ -96,6 +106,72 @@ window.referenceControls = [
     source: [
       { label: "Internal link", path: "src/components/common/InternalLink.tsx" },
       { label: "Shareable link", path: "src/components/common/ShareableLink.tsx" }
+    ]
+  },
+  {
+    id: "vertical-ellipsis",
+    title: "Vertical ellipsis menu",
+    group: "Actions",
+    description: "Use the three dots for secondary actions on one row or card. Keep the main action visible.",
+    rules: [
+      ["Placement", "Put the button at the right edge of the row or the top right of a card. Show only permitted actions. Hide the button when none are available."],
+      ["Button", "Center a 16 px vertical ellipsis in a 46 × 46 px button with 8 px corners. Name the record in the accessible label, such as “Team actions for 14U Silver”."],
+      ["Menu", "Align the right edges with a 4 px gap. Use a 208 px panel with 14 px corners, 8 px padding and 46 px rows. Open above when space below is tight."],
+      ["Order", "Use short verb labels. Separate Archive or Delete at the bottom, color it red and ask for confirmation in a centered dialog."],
+      ["Keyboard", "Enter or Space opens the menu. Use ↑ and ↓ to move, then Enter to choose. Escape closes the menu and returns focus to the button."],
+    ],
+    covers: ["Vertical ellipsis menu", "⋮", "Kebab menu", "More actions", "MoreVertical", "EllipsisVertical", "Three dots", "Three-dot menu", "3 dots", "Overflow menu", "Row actions", "Card actions", "Team actions", "Dropdown menu", "Edit team", "Archive team"],
+    preview: String.raw`
+<section class="team-example" aria-labelledby="sample-team-name">
+  <div class="team-heading">
+    <h3 id="sample-team-name">14U Silver</h3>
+    <p class="muted">Spring 2027 · Coach Sam Rivera</p>
+  </div>
+  <span class="badge badge--success" data-team-status>Active</span>
+  ${rowActionButton('team', 'Team actions for 14U Silver')}
+  <div class="action-menu" id="team-menu" popover role="menu" aria-labelledby="team-actions">
+    <button type="button" role="menuitem" tabindex="-1" data-dialog="edit-sample-team">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
+        <path d="M2 14l1-4L11.5 1.5l3 3L6 13zM9.5 3.5l3 3"/>
+      </svg>
+      Edit team
+    </button>
+    <div role="separator"></div>
+    <button type="button" role="menuitem" tabindex="-1" data-dialog="archive-sample-team" class="menu-danger">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
+        <path d="M1 2h14v3H1zM2.5 5v9h11V5M6 8h4"/>
+      </svg>
+      Archive team
+    </button>
+  </div>
+  <button type="button" class="btn btn--quiet" data-reset-team hidden>Reset example</button>
+  <dialog class="demo-dialog" id="edit-sample-team" aria-labelledby="edit-team-title">
+    <form method="dialog" class="demo-stack">
+      <h3 id="edit-team-title">Edit team</h3>
+      <label class="field">Team name (required)
+        <input class="input" name="team" maxlength="60" required pattern=".*\S.*" value="14U Silver" autofocus>
+      </label>
+      <div class="demo-row">
+        <button class="btn btn--quiet" type="button" data-cancel-edit>Cancel</button>
+        <button class="btn btn--primary" value="save">Save changes</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog class="demo-dialog" id="archive-sample-team" role="alertdialog" aria-labelledby="archive-team-title" aria-describedby="archive-team-note">
+    <form method="dialog" class="demo-stack">
+      <h3 id="archive-team-title">Archive <span data-team-name>14U Silver</span>?</h3>
+      <p id="archive-team-note">Archiving hides this team from active season views. Its roster, staff assignments and schedule stay intact.</p>
+      <div class="demo-row">
+        <button class="btn btn--outline" value="cancel" autofocus>Keep team</button>
+        <button class="btn btn--danger" value="archive">Archive team</button>
+      </div>
+    </form>
+  </dialog>
+</section>`,
+    source: [
+      { label: "Team card", path: "src/components/teams/TeamCard.tsx" },
+      { label: "Player registration actions", path: "src/components/players/PlayerOverviewRegistrations.tsx" },
+      { label: "Shared dropdown menu", path: "src/components/ui/dropdown-menu.tsx" },
     ]
   },
   {
